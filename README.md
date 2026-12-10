@@ -1,0 +1,98 @@
+# Open Educator Web — agentic website prototype
+
+Open Educator Web helps language teachers turn one real classroom challenge into an evidence-based professional growth cycle.
+
+This folder is a static, self-contained Open Agentic Web prototype. It includes a public agent network, the official skill's browser runtime copy, BYOK model settings, site actions, and a bridge that shares only public de-identified reads with other agent websites.
+
+## Run locally
+
+From the Open Agentic Web repository root, with this folder available as `open-educator-web-agentified`:
+
+```shell
+node skills/agentify-website/scripts/serve_site.mjs open-educator-web-agentified --port 8080
+```
+
+Then open <http://127.0.0.1:8080/>, expand **AI model settings**, add your own provider key or connect a supported provider, and select **Save and start**.
+
+The assistant sends the visitor's messages and the page data it reads to the LLM provider the visitor chooses. Do not enter student names, school names, class identifiers, or other identifying information.
+
+For a local check, use a key with a low spending limit. Afterwards, delete the saved setup under **Advanced settings (optional)** and close the tab.
+
+## Verify
+
+From this folder, using the official `agentify-website` skill checkout:
+
+```shell
+node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs open_educator_web.hocon --manifest agent-manifest.json --check
+node --test "tests/*.test.mjs"
+node /tmp/agentic-web/skills/agentify-website/scripts/check_partner.mjs http://localhost:8080/open_educator_web
+```
+
+The partner check requires the local server above to be running.
+
+## Network and actions
+
+Network: `open_educator_web`
+
+- `growth_companion` — front agent; coordinates the growth cycle.
+- `challenge_diagnoser` — forms two or three testable hypotheses from baseline evidence.
+- `learning_path_designer` — designs a short learning path and one-lesson experiment.
+- `reflection_partner` — compares baseline and post-experiment evidence; returns keep / adjust / stop.
+
+Site actions exposed as `website_*` tools:
+
+| Action | Effect | Purpose |
+|---|---|---|
+| `get_growth_cycle_state` | read | Current draft, saved cycle, and version |
+| `get_competency_framework` | read | Public seven-domain, 52-competency framework |
+| `get_demo_growth_cycle` | read | Public de-identified demo cycle |
+| `set_growth_cycle_draft` | write | Replace the in-page draft; does not save permanently |
+| `save_growth_cycle` | irreversible | Save in browser local storage after confirmation |
+
+Other agent websites can call this network and receive only the bridge-shared public reads: `get_competency_framework` and `get_demo_growth_cycle`. Drafts and saved cycles are not shared. This site currently calls no partner sites; `allowed_peers` is empty and `peer_policy.mode` is `closed`.
+
+## Key files
+
+- `index.html` — public page and assistant mount.
+- `script.js` — page state, framework summary, demo data, draft/save rules.
+- `site.js` — runtime mount, greeting, and save-confirmation dialog.
+- `site-actions.js` — local page actions.
+- `open_educator_web.hocon` — source of truth for the agent network.
+- `open_educator_web.network.json` — generated public network definition; do not edit by hand.
+- `agent-manifest.json` — network, BYOK router, peer policy, and action metadata.
+- `links.json` — linking metadata.
+- `agent-mcp.json`, `.well-known/` — generated discovery files; do not edit by hand.
+- `bridge/action-bridge.html`, `bridge/agent-manifest.json` — generated bridge files; do not edit by hand.
+- `bridge/bridge-actions.js` — public reads shared with other agent sites.
+- `runtime/` — copied browser runtime; do not edit this copy.
+- `competency-framework.json`, `demo-growth-cycle.json` — public framework and demo data.
+- `tests/` — Node integration tests using a scripted model; no LLM provider is called.
+
+## Static hosting
+
+Use HTTPS in production. Serve these public files with `Access-Control-Allow-Origin: *`:
+
+- `/agent-manifest.json`
+- `/open_educator_web.network.json`
+- `/links.json`
+- `/agent-mcp.json`
+- `/.well-known/nsdeploy.json`
+- `/.well-known/nsdeploy-agent.json`
+
+Serve `/runtime/sandbox-worker.js` with:
+
+```text
+Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+```
+
+A Netlify-compatible `_headers` file is included. Do not send `X-Frame-Options` or a `frame-ancestors` policy for `bridge/`; callers load `bridge/action-bridge.html` in a hidden frame. If the site is hosted under a subpath, prefix each `_headers` path with that subpath.
+
+## Limits
+
+- Static hosting only, with the skill's patched copy of the nsdeploy browser runtime.
+- `set_growth_cycle_draft` is a reversible write and runs without a confirmation dialog. Saving requires confirmation because it is marked irreversible.
+- Every agent can see every `website_*` tool; agent instructions assign responsibilities, but the runtime does not enforce per-agent tool isolation.
+- Partner sites receive only the two public bridge reads. They cannot access drafts or saved cycles.
+- The LLM provider must allow browser CORS requests.
+- Everything in `open_educator_web.network.json`, including agent instructions, is public.
+- This prototype has not yet been deployed to a public HTTPS URL, so public conformance and cross-site calling from another deployed origin remain to be verified after hosting.

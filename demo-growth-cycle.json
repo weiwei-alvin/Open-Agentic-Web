@@ -1,0 +1,201 @@
+{
+  "diagnosis": {
+    "createdAt": "2026-12-10T23:03:17+08:00",
+    "cycleId": "cycle-demo-001",
+    "frameworkVersion": "0.1.0",
+    "hypotheses": [
+      {
+        "competencyIds": [
+          "instructional-design.backward-design",
+          "instructional-design.scaffolding",
+          "instructional-design.task-design"
+        ],
+        "confidence": "medium",
+        "counterEvidenceIds": [],
+        "domainId": "instructional-design",
+        "id": "hypothesis-design",
+        "missingInformation": [
+          "學生程度分布",
+          "任務指令原文"
+        ],
+        "statement": "課堂目標停留在完成文法練習，活動從講解直接跳到全班發言，缺少低風險排練與支架。",
+        "supportingEvidenceIds": [
+          "evidence-before"
+        ]
+      },
+      {
+        "competencyIds": [
+          "classroom-interaction.participation-structures",
+          "classroom-interaction.wait-time",
+          "classroom-interaction.questioning"
+        ],
+        "confidence": "medium",
+        "counterEvidenceIds": [],
+        "domainId": "classroom-interaction",
+        "id": "hypothesis-interaction",
+        "missingInformation": [
+          "學生安全感回饋"
+        ],
+        "statement": "全班發言的社會風險與過短等待時間，限制了學生組織語言與參與的機會。",
+        "supportingEvidenceIds": [
+          "evidence-before"
+        ]
+      }
+    ],
+    "id": "diagnosis-demo-001",
+    "priorityCompetencyIds": [
+      "instructional-design.backward-design",
+      "classroom-interaction.participation-structures",
+      "instructional-design.scaffolding",
+      "classroom-interaction.wait-time"
+    ]
+  },
+  "evidence": [
+    {
+      "createdAt": "2026-12-10T23:03:17+08:00",
+      "cycleId": "cycle-demo-001",
+      "deidentified": true,
+      "id": "evidence-before",
+      "metrics": [
+        {
+          "name": "speaking_students",
+          "unit": "students",
+          "value": 5
+        },
+        {
+          "name": "class_size",
+          "unit": "students",
+          "value": 28
+        },
+        {
+          "name": "teacher_wait_time",
+          "unit": "seconds",
+          "value": 1
+        }
+      ],
+      "summary": "全班 28 人，10 分鐘討論中只有 5 人發言，多數回答只有 2–5 個字。",
+      "title": "實驗前口說參與",
+      "type": "metric",
+      "visibility": "deidentified-shareable"
+    },
+    {
+      "createdAt": "2026-12-10T23:03:17+08:00",
+      "cycleId": "cycle-demo-001",
+      "deidentified": true,
+      "id": "evidence-after",
+      "metrics": [
+        {
+          "name": "speaking_students",
+          "unit": "students",
+          "value": 16
+        },
+        {
+          "name": "class_size",
+          "unit": "students",
+          "value": 28
+        }
+      ],
+      "summary": "發言人數增至 16 人，多數回答能使用完整句型並補充理由。",
+      "title": "實驗後口說參與",
+      "type": "metric",
+      "visibility": "deidentified-shareable"
+    }
+  ],
+  "growthCycle": {
+    "challenge": "主管說我的團班教學缺乏架構；學生懂文法，卻不敢在全班討論時開口。",
+    "context": "語言團班，示範資料已去識別化。",
+    "createdAt": "2026-12-10T23:03:17+08:00",
+    "diagnosisId": "diagnosis-demo-001",
+    "evidenceIds": [
+      "evidence-before",
+      "evidence-after"
+    ],
+    "experiment": {
+      "changes": [
+        "90 秒兩人排練",
+        "提供句型支架",
+        "提問後等待 5 秒"
+      ],
+      "hypothesis": "若先提供兩人排練與句型支架，並延長等待時間，更多學生能參與全班口說。",
+      "metrics": [
+        "發言學生人數",
+        "平均回答長度",
+        "句型支架使用比例"
+      ]
+    },
+    "frameworkVersion": "0.1.0",
+    "id": "cycle-demo-001",
+    "learningPathId": "path-demo-001",
+    "reflection": {
+      "adjust": [
+        "逐步減少支架",
+        "加入先寫 20 秒再說"
+      ],
+      "createdAt": "2026-12-10T23:03:17+08:00",
+      "keep": [
+        "兩人排練",
+        "句型支架"
+      ],
+      "nextQuestion": "如何讓只在兩人練習時說話的學生，逐步參與小組與全班分享？",
+      "stop": [
+        "講解後直接要求全班發言"
+      ]
+    },
+    "status": "reflecting",
+    "teacherId": "teacher-demo",
+    "updatedAt": "2026-12-10T23:03:17+08:00"
+  },
+  "learningPath": {
+    "createdAt": "2026-12-10T23:03:17+08:00",
+    "cycleId": "cycle-demo-001",
+    "id": "path-demo-001",
+    "steps": [
+      {
+        "competencyId": "instructional-design.backward-design",
+        "objective": "能先定義學生口說表現與成功證據，再安排活動。",
+        "order": 1,
+        "practiceTask": "用逆向設計重排一堂課，寫出目標、證據與三階段活動。",
+        "resourceIds": [],
+        "status": "completed",
+        "successEvidence": [
+          "目標—證據—活動對照表"
+        ]
+      },
+      {
+        "competencyId": "classroom-interaction.participation-structures",
+        "objective": "能用低風險參與結構逐步帶學生進入全班分享。",
+        "order": 2,
+        "practiceTask": "加入 90 秒兩人排練、句型支架與 5 秒等待時間。",
+        "resourceIds": [],
+        "status": "completed",
+        "successEvidence": [
+          "發言人數",
+          "回答長度",
+          "支架使用比例"
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-10T23:03:17+08:00"
+  },
+  "teacherProfile": {
+    "createdAt": "2026-12-10T23:03:17+08:00",
+    "credentials": [
+      "教育部認證的華語文師資證照",
+      "120-hour TESOL/TEFL certificate"
+    ],
+    "goals": [
+      "建立團班教學架構",
+      "提升學生口說參與"
+    ],
+    "id": "teacher-demo",
+    "languagesTaught": [
+      "English",
+      "Mandarin Chinese"
+    ],
+    "teachingContexts": [
+      "online one-to-one",
+      "group class"
+    ],
+    "updatedAt": "2026-12-10T23:03:17+08:00"
+  }
+}

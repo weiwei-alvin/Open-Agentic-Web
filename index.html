@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Educator Web</title>
+  <link rel="stylesheet" href="assistant.css">
+  <style>
+    :root { --ns-primary:#14532d; --ns-accent:#166534; color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 960px; padding: 2rem 1rem; line-height: 1.6; }
+    .tagline { font-size: 1.25rem; font-weight: 650; }
+    .domains { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+    .domains article { border:1px solid #8886; border-radius:12px; padding:1rem; }
+  </style>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Open Educator Web</h1>
+    <p class="tagline">Empowering every educator to become a better educator.</p>
+    <p>Open Educator Web helps language teachers turn one real classroom challenge into an evidence-based professional growth cycle: describe the challenge, collect baseline evidence, form testable hypotheses, learn, experiment, and reflect.</p>
+    <p>A good teacher is not defined by the highest degree, the most certificates, or charisma. A good teacher understands learners in context, sets worthwhile goals, designs effective learning experiences, gathers and interprets evidence, adjusts teaching, and keeps reflecting while protecting learner dignity, equity, and autonomy.</p>
+    <section aria-labelledby="framework-heading">
+      <h2 id="framework-heading">Language teacher competency framework</h2>
+      <div class="domains">
+        <article><h3>Learner and context</h3><p>Who are my learners, and how do they learn language?</p></article>
+        <article><h3>Language expertise</h3><p>Do I truly understand the language I teach?</p></article>
+        <article><h3>Curriculum and instructional design</h3><p>Where should learners go, and how do I design the path?</p></article>
+        <article><h3>Classroom implementation and interaction</h3><p>How do I make learning happen in class?</p></article>
+        <article><h3>Assessment, feedback, and evidence</h3><p>How do I know learners learned, and what should change next?</p></article>
+        <article><h3>Technology and AI literacy</h3><p>How do I use tools responsibly to expand learning?</p></article>
+        <article><h3>Ethics, reflection, and community</h3><p>How do I keep becoming a better teacher?</p></article>
+      </div>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Open Educator Web</h2>
+      <p>Describe a real teaching challenge and de-identified classroom evidence. The assistant will help form testable hypotheses and a small next experiment.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

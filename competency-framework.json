@@ -1,0 +1,662 @@
+{
+  "id": "oew-language-teacher-competency-framework",
+  "version": "0.1.0",
+  "locale": "zh-TW",
+  "title": "Open Educator Web 語言教師能力架構",
+  "definitionOfGoodTeacher": "好老師不是學歷最高、證照最多或最有魅力的人，而是能在具體情境中理解學習者，設定值得追求的學習目標，設計有效的學習經驗，取得並判讀學習證據，依證據調整教學，並持續反思與精進；同時維護學習者的尊嚴、公平與自主。",
+  "principles": [
+    "能力架構是學習地圖，不是教師排名表",
+    "不以單一總分判定教師好壞",
+    "診斷是可修正的假設，不是定論",
+    "每項能力都要連結可觀察實踐與真實證據",
+    "學習資源優先選擇免費或低成本者",
+    "教師保有目標、資料分享與採納建議的自主權"
+  ],
+  "stages": [
+    {
+      "id": "exploring",
+      "order": 1,
+      "name": "探索",
+      "description": "知道概念，但尚未穩定運用於課堂"
+    },
+    {
+      "id": "building",
+      "order": 2,
+      "name": "建立",
+      "description": "能在熟悉情境中運用，並取得基本證據"
+    },
+    {
+      "id": "integrating",
+      "order": 3,
+      "name": "整合",
+      "description": "能依學習者與情境調整，連結目標、活動與評量"
+    },
+    {
+      "id": "leading",
+      "order": 4,
+      "name": "引領",
+      "description": "能探究、創新、支持同儕，並把經驗轉化為共享知識"
+    }
+  ],
+  "domains": [
+    {
+      "id": "learner-context",
+      "order": 1,
+      "name": "學習者與脈絡理解",
+      "coreQuestion": "我的學生是誰？他們如何學習語言？",
+      "observablePractices": [
+        "蒐集學習者背景與先備知識",
+        "依程度與需求調整任務",
+        "辨認沉默、錯誤或抗拒背後可能的原因"
+      ],
+      "evidenceTypes": [
+        "需求分析紀錄",
+        "程度診斷",
+        "學生回饋",
+        "參與模式觀察"
+      ],
+      "commonStuckPoints": [
+        "把學生不開口簡化為膽量或態度問題",
+        "用同一套方法教所有學生"
+      ],
+      "practiceTask": "記錄三種不同的參與方式與可能原因，再設計一個低風險參與入口。",
+      "competencies": [
+        {
+          "id": "learner-context.language-acquisition",
+          "domainId": "learner-context",
+          "name": "語言習得",
+          "keywords": [
+            "SLA",
+            "二語習得"
+          ]
+        },
+        {
+          "id": "learner-context.needs-analysis",
+          "domainId": "learner-context",
+          "name": "學習者需求分析",
+          "keywords": [
+            "需求",
+            "先備知識"
+          ]
+        },
+        {
+          "id": "learner-context.motivation-affect",
+          "domainId": "learner-context",
+          "name": "動機與情意因素",
+          "keywords": [
+            "動機",
+            "焦慮",
+            "安全感"
+          ]
+        },
+        {
+          "id": "learner-context.learner-differences",
+          "domainId": "learner-context",
+          "name": "年齡與程度差異",
+          "keywords": [
+            "程度",
+            "差異"
+          ]
+        },
+        {
+          "id": "learner-context.sociocultural-context",
+          "domainId": "learner-context",
+          "name": "文化與社會脈絡",
+          "keywords": [
+            "文化",
+            "脈絡"
+          ]
+        },
+        {
+          "id": "learner-context.inclusion-needs",
+          "domainId": "learner-context",
+          "name": "學習障礙與包容需求",
+          "keywords": [
+            "包容",
+            "無障礙"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "language-expertise",
+      "order": 2,
+      "name": "語言專業",
+      "coreQuestion": "我是否真正理解自己所教的語言？",
+      "observablePractices": [
+        "提供準確且符合程度的語言示範",
+        "解釋形式、意義與使用情境",
+        "預測並處理常見錯誤"
+      ],
+      "evidenceTypes": [
+        "教材語言檢核",
+        "學生錯誤分類",
+        "課堂語言樣本",
+        "語言知識自評"
+      ],
+      "commonStuckPoints": [
+        "會使用語言但說不清規則",
+        "只教正確形式，不教使用情境",
+        "過度依賴翻譯"
+      ],
+      "practiceTask": "選一個語言點，整理形式、意義、使用情境、常見錯誤與三個不同程度的例句。",
+      "competencies": [
+        {
+          "id": "language-expertise.target-language-proficiency",
+          "domainId": "language-expertise",
+          "name": "目標語言能力",
+          "keywords": [
+            "語言能力"
+          ]
+        },
+        {
+          "id": "language-expertise.phonology",
+          "domainId": "language-expertise",
+          "name": "語音",
+          "keywords": [
+            "發音",
+            "音韻"
+          ]
+        },
+        {
+          "id": "language-expertise.vocabulary",
+          "domainId": "language-expertise",
+          "name": "詞彙",
+          "keywords": [
+            "詞彙"
+          ]
+        },
+        {
+          "id": "language-expertise.grammar",
+          "domainId": "language-expertise",
+          "name": "文法",
+          "keywords": [
+            "文法"
+          ]
+        },
+        {
+          "id": "language-expertise.discourse",
+          "domainId": "language-expertise",
+          "name": "篇章",
+          "keywords": [
+            "篇章",
+            "連貫"
+          ]
+        },
+        {
+          "id": "language-expertise.pragmatics",
+          "domainId": "language-expertise",
+          "name": "語用",
+          "keywords": [
+            "語用",
+            "情境"
+          ]
+        },
+        {
+          "id": "language-expertise.culture",
+          "domainId": "language-expertise",
+          "name": "文化意涵",
+          "keywords": [
+            "文化"
+          ]
+        },
+        {
+          "id": "language-expertise.contrastive-analysis",
+          "domainId": "language-expertise",
+          "name": "母語與目標語對比",
+          "keywords": [
+            "語言對比"
+          ]
+        },
+        {
+          "id": "language-expertise.error-analysis",
+          "domainId": "language-expertise",
+          "name": "錯誤分析",
+          "keywords": [
+            "錯誤分析"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instructional-design",
+      "order": 3,
+      "name": "課程與教學設計",
+      "coreQuestion": "學生要到哪裡？我如何設計路徑？",
+      "observablePractices": [
+        "先定義學生最終表現與證據，再安排活動",
+        "活動之間有清楚進程",
+        "支架逐步撤除"
+      ],
+      "evidenceTypes": [
+        "單元計畫",
+        "目標—證據—活動對照表",
+        "教材改編理由",
+        "學生作品"
+      ],
+      "commonStuckPoints": [
+        "以教完教材為目標",
+        "活動很多但彼此不連貫",
+        "從講解直接跳到高風險產出"
+      ],
+      "practiceTask": "用逆向設計重排一堂課，寫出目標、成功證據、三階段活動與支架撤除方式。",
+      "competencies": [
+        {
+          "id": "instructional-design.learning-objectives",
+          "domainId": "instructional-design",
+          "name": "學習目標",
+          "keywords": [
+            "目標"
+          ]
+        },
+        {
+          "id": "instructional-design.backward-design",
+          "domainId": "instructional-design",
+          "name": "逆向設計",
+          "keywords": [
+            "逆向設計",
+            "UbD"
+          ]
+        },
+        {
+          "id": "instructional-design.sequencing",
+          "domainId": "instructional-design",
+          "name": "課程與單元排序",
+          "keywords": [
+            "排序",
+            "進程"
+          ]
+        },
+        {
+          "id": "instructional-design.materials",
+          "domainId": "instructional-design",
+          "name": "教材選擇與改編",
+          "keywords": [
+            "教材"
+          ]
+        },
+        {
+          "id": "instructional-design.task-design",
+          "domainId": "instructional-design",
+          "name": "任務設計",
+          "keywords": [
+            "任務"
+          ]
+        },
+        {
+          "id": "instructional-design.scaffolding",
+          "domainId": "instructional-design",
+          "name": "支架",
+          "keywords": [
+            "支架"
+          ]
+        },
+        {
+          "id": "instructional-design.differentiation-design",
+          "domainId": "instructional-design",
+          "name": "差異化設計",
+          "keywords": [
+            "差異化"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classroom-interaction",
+      "order": 4,
+      "name": "課堂實施與互動",
+      "coreQuestion": "我如何讓學習在課堂中真正發生？",
+      "observablePractices": [
+        "指令清楚",
+        "提問後留出思考時間",
+        "使用兩人、小組與全班等不同參與結構",
+        "監測理解並即時調整"
+      ],
+      "evidenceTypes": [
+        "發言分布",
+        "等待時間",
+        "活動轉換時間",
+        "學生理解檢核",
+        "課堂觀察紀錄"
+      ],
+      "commonStuckPoints": [
+        "教師說得太多",
+        "只邀請主動舉手的學生",
+        "活動轉換混亂",
+        "把安靜誤認為理解"
+      ],
+      "practiceTask": "加入 90 秒兩人排練與 5 秒等待時間，記錄發言人數與回答長度變化。",
+      "competencies": [
+        {
+          "id": "classroom-interaction.explanation-modeling",
+          "domainId": "classroom-interaction",
+          "name": "教學說明與示範",
+          "keywords": [
+            "說明",
+            "示範"
+          ]
+        },
+        {
+          "id": "classroom-interaction.questioning",
+          "domainId": "classroom-interaction",
+          "name": "提問",
+          "keywords": [
+            "提問"
+          ]
+        },
+        {
+          "id": "classroom-interaction.wait-time",
+          "domainId": "classroom-interaction",
+          "name": "等待時間",
+          "keywords": [
+            "等待時間"
+          ]
+        },
+        {
+          "id": "classroom-interaction.participation-structures",
+          "domainId": "classroom-interaction",
+          "name": "參與結構",
+          "keywords": [
+            "兩人練習",
+            "小組",
+            "全班"
+          ]
+        },
+        {
+          "id": "classroom-interaction.classroom-management",
+          "domainId": "classroom-interaction",
+          "name": "班級經營",
+          "keywords": [
+            "班級經營"
+          ]
+        },
+        {
+          "id": "classroom-interaction.pacing",
+          "domainId": "classroom-interaction",
+          "name": "節奏與時間管理",
+          "keywords": [
+            "節奏",
+            "時間"
+          ]
+        },
+        {
+          "id": "classroom-interaction.responsive-teaching",
+          "domainId": "classroom-interaction",
+          "name": "即時調整",
+          "keywords": [
+            "即時調整"
+          ]
+        },
+        {
+          "id": "classroom-interaction.inclusive-interaction",
+          "domainId": "classroom-interaction",
+          "name": "包容與差異化互動",
+          "keywords": [
+            "包容",
+            "差異化"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assessment-evidence",
+      "order": 5,
+      "name": "評量、回饋與證據",
+      "coreQuestion": "我如何知道學生學會了？下一步怎麼調整？",
+      "observablePractices": [
+        "評量與目標對齊",
+        "用低負擔方式蒐集證據",
+        "回饋指出下一步行動",
+        "依證據調整教學"
+      ],
+      "evidenceTypes": [
+        "出口票",
+        "作品樣本",
+        "評分規準",
+        "回饋範例",
+        "教學調整紀錄"
+      ],
+      "commonStuckPoints": [
+        "只用考試分數判斷學習",
+        "回饋只有對錯",
+        "蒐集資料卻不改變教學"
+      ],
+      "practiceTask": "設計一個 3 分鐘出口任務，依結果把學生分成三種下一步支援需求。",
+      "competencies": [
+        {
+          "id": "assessment-evidence.assessment-literacy",
+          "domainId": "assessment-evidence",
+          "name": "評量素養",
+          "keywords": [
+            "評量"
+          ]
+        },
+        {
+          "id": "assessment-evidence.formative-assessment",
+          "domainId": "assessment-evidence",
+          "name": "形成性評量",
+          "keywords": [
+            "形成性評量"
+          ]
+        },
+        {
+          "id": "assessment-evidence.summative-assessment",
+          "domainId": "assessment-evidence",
+          "name": "總結性評量",
+          "keywords": [
+            "總結性評量"
+          ]
+        },
+        {
+          "id": "assessment-evidence.rubrics",
+          "domainId": "assessment-evidence",
+          "name": "評分規準",
+          "keywords": [
+            "規準"
+          ]
+        },
+        {
+          "id": "assessment-evidence.feedback",
+          "domainId": "assessment-evidence",
+          "name": "有效回饋",
+          "keywords": [
+            "回饋"
+          ]
+        },
+        {
+          "id": "assessment-evidence.evidence-interpretation",
+          "domainId": "assessment-evidence",
+          "name": "學習證據判讀",
+          "keywords": [
+            "證據"
+          ]
+        },
+        {
+          "id": "assessment-evidence.data-ethics",
+          "domainId": "assessment-evidence",
+          "name": "資料倫理",
+          "keywords": [
+            "資料倫理",
+            "隱私"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technology-ai",
+      "order": 6,
+      "name": "科技與 AI 素養",
+      "coreQuestion": "我如何負責任地運用工具擴大學習？",
+      "observablePractices": [
+        "依學習目標選工具",
+        "查核 AI 內容",
+        "不輸入學生個資",
+        "提供低科技替代方案",
+        "教學生批判使用 AI"
+      ],
+      "evidenceTypes": [
+        "工具選擇理由",
+        "AI 內容查核紀錄",
+        "隱私檢核表",
+        "學生數位作品"
+      ],
+      "commonStuckPoints": [
+        "為了使用科技而使用科技",
+        "直接採用 AI 教案",
+        "忽略資料隱私與內容錯誤"
+      ],
+      "practiceTask": "選一份 AI 生成教材，逐項查核語言正確性、程度、文化適切性與評量對齊。",
+      "competencies": [
+        {
+          "id": "technology-ai.digital-resources",
+          "domainId": "technology-ai",
+          "name": "數位資源選擇與改編",
+          "keywords": [
+            "數位資源"
+          ]
+        },
+        {
+          "id": "technology-ai.learning-technology",
+          "domainId": "technology-ai",
+          "name": "學習科技整合",
+          "keywords": [
+            "學習科技"
+          ]
+        },
+        {
+          "id": "technology-ai.ai-output-evaluation",
+          "domainId": "technology-ai",
+          "name": "AI 輸出判讀",
+          "keywords": [
+            "AI 查核"
+          ]
+        },
+        {
+          "id": "technology-ai.prompt-design",
+          "domainId": "technology-ai",
+          "name": "提示設計",
+          "keywords": [
+            "提示"
+          ]
+        },
+        {
+          "id": "technology-ai.privacy-safety",
+          "domainId": "technology-ai",
+          "name": "隱私與安全",
+          "keywords": [
+            "隱私",
+            "安全"
+          ]
+        },
+        {
+          "id": "technology-ai.copyright",
+          "domainId": "technology-ai",
+          "name": "著作權",
+          "keywords": [
+            "著作權"
+          ]
+        },
+        {
+          "id": "technology-ai.accessibility",
+          "domainId": "technology-ai",
+          "name": "無障礙",
+          "keywords": [
+            "無障礙"
+          ]
+        },
+        {
+          "id": "technology-ai.learner-digital-literacy",
+          "domainId": "technology-ai",
+          "name": "學習者數位素養",
+          "keywords": [
+            "數位素養"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ethics-reflection-community",
+      "order": 7,
+      "name": "專業倫理、反思與社群",
+      "coreQuestion": "我如何持續成為更好的老師？",
+      "observablePractices": [
+        "以證據反思而非只憑感覺",
+        "主動尋求回饋",
+        "把經驗整理成可分享案例",
+        "尊重學生與同儕自主"
+      ],
+      "evidenceTypes": [
+        "反思紀錄",
+        "成長循環",
+        "觀課回饋",
+        "教學案例",
+        "學習地圖更新紀錄"
+      ],
+      "commonStuckPoints": [
+        "把回饋視為否定",
+        "只累積課程時數",
+        "反思停留在自責或自我安慰"
+      ],
+      "practiceTask": "完成一次問題—證據—假設—實驗—反思循環，並寫下保留、調整、停止各一項。",
+      "competencies": [
+        {
+          "id": "ethics-reflection-community.professional-ethics",
+          "domainId": "ethics-reflection-community",
+          "name": "專業倫理",
+          "keywords": [
+            "倫理"
+          ]
+        },
+        {
+          "id": "ethics-reflection-community.reflection",
+          "domainId": "ethics-reflection-community",
+          "name": "反思",
+          "keywords": [
+            "反思"
+          ]
+        },
+        {
+          "id": "ethics-reflection-community.teacher-inquiry",
+          "domainId": "ethics-reflection-community",
+          "name": "教學探究",
+          "keywords": [
+            "探究"
+          ]
+        },
+        {
+          "id": "ethics-reflection-community.peer-collaboration",
+          "domainId": "ethics-reflection-community",
+          "name": "同儕觀課與協作",
+          "keywords": [
+            "同儕",
+            "觀課"
+          ]
+        },
+        {
+          "id": "ethics-reflection-community.research-literacy",
+          "domainId": "ethics-reflection-community",
+          "name": "研究素養",
+          "keywords": [
+            "研究"
+          ]
+        },
+        {
+          "id": "ethics-reflection-community.professional-growth",
+          "domainId": "ethics-reflection-community",
+          "name": "持續專業成長",
+          "keywords": [
+            "專業成長"
+          ]
+        },
+        {
+          "id": "ethics-reflection-community.knowledge-sharing",
+          "domainId": "ethics-reflection-community",
+          "name": "知識分享",
+          "keywords": [
+            "分享"
+          ]
+        }
+      ]
+    }
+  ]
+}
