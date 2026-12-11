@@ -43,14 +43,14 @@ class SiteActions {
   static registerActions(actions) {
     actions.register({
       name: "get_growth_cycle_state",
-      description: "Read the current in-page growth-cycle draft, saved cycle, and version. Call before updating or saving a cycle. Changes nothing.",
+      description: "Read draft, saved cycle, version.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getState(),
     });
     actions.register({
       name: "get_competency_framework",
-      description: "Read the public Open Educator Web definition of a good teacher and its fifteen-domain (D01–D15), 45-competency language-teacher framework. Call before diagnosing a challenge or naming competency IDs. Changes nothing.",
+      description: "Read D01-D15 competency framework. Changes nothing.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getFramework(),
@@ -63,6 +63,34 @@ class SiteActions {
       execute: () => App.page.getCurriculum(),
     });
     actions.register({
+      name: "get_core_disciplines",
+      description: "Read 16 disciplines, D01-D15 mapping.",
+      effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: () => App.page.getCoreDisciplines(),
+    });
+    actions.register({
+      name: "get_knowledge_graph",
+      description: "Read knowledge graph/node/by competency.",
+      effect: "read",
+      inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 80 }, competencyCode: { type: "string", maxLength: 4 } }, additionalProperties: false },
+      execute: (args) => App.page.getKnowledgeGraph(args || {}),
+    });
+    actions.register({
+      name: "get_learning_system",
+      description: "Read System 02: six learning modes, 8-stage cycle.",
+      effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: () => App.page.getLearningSystem(),
+    });
+    actions.register({
+      name: "get_instructional_system",
+      description: "Read System 03: backward-design standard, gates, anti-patterns.",
+      effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: () => App.page.getInstructionalSystem(),
+    });
+    actions.register({
       name: "get_pilot_module",
       description: "Read MOD-C01 pilot module.",
       effect: "read",
@@ -70,22 +98,29 @@ class SiteActions {
       execute: () => App.page.getPilotModule(),
     });
     actions.register({
+      name: "get_micro_modules",
+      description: "Read creator-approved micro-modules; future pending items review-only.",
+      effect: "read",
+      inputSchema: { type: "object", properties: { id: { type: "string", maxLength: 120 } }, additionalProperties: false },
+      execute: (args) => App.page.getMicroModules(args || {}),
+    });
+    actions.register({
       name: "get_demo_growth_cycle",
-      description: "Read the public de-identified demo growth cycle about learners who answer grammar multiple-choice items correctly but cannot use the target grammar accurately in free writing. Call when the teacher asks for an example. Changes nothing.",
+      description: "Read demo growth cycle. Changes nothing.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getDemo(),
     });
     actions.register({
       name: "set_growth_cycle_draft",
-      description: "Set or replace the in-page growth-cycle draft only when the visitor asks to prepare one. This does not save it permanently. Priority competency IDs must come from website_get_competency_framework.",
+      description: "Set in-page draft only when the visitor asks; not saved. IDs from website_get_competency_framework.",
       effect: "write",
       inputSchema: { type: "object", additionalProperties: false, required: ["challenge"], properties: cycleProperties },
       execute: (args) => App.page.setDraft(args),
     });
     actions.register({
       name: "save_growth_cycle",
-      description: "Save the confirmed growth cycle in this browser's local storage. Call only when the teacher explicitly asks to save. Baseline evidence and one to four priority competency IDs from website_get_competency_framework are required. The browser asks the teacher to confirm before saving.",
+      description: "Save cycle locally only when explicitly asked; browser confirms.",
       effect: "irreversible",
       inputSchema: { type: "object", additionalProperties: false, required: ["challenge", "evidenceSummary", "priorityCompetencyIds"], properties: cycleProperties },
       execute: (args) => App.page.saveGrowthCycle(args),

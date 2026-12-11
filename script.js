@@ -12,8 +12,20 @@ import {
   createLearningPath as createApprovedLearningPath,
   recommendResources,
   resourceCoverage,
+  validateExperiment,
   validateResourceLibrary,
 } from "./resource-library.js";
+import { MICRO_MODULE_INDEX } from "./micro-modules-index.js";
+import { CORE_DISCIPLINES } from "./core-disciplines.js";
+import { KNOWLEDGE_GRAPH, courseIdsForCompetency, nodesForCompetency } from "./knowledge-graph.js";
+import { LEARNING_SYSTEM } from "./learning-system.js";
+import { INSTRUCTIONAL_SYSTEM } from "./instructional-system.js";
+import {
+  createMicroLearningPath,
+  microModulesOf,
+  recommendMicroModules,
+  validateMicroModules,
+} from "./micro-modules.js";
 
 const DEMO = {
   challenge: GUIDED_DEMO.challenge,
@@ -45,6 +57,8 @@ export class App {
     liveDiagnosis: createLiveDiagnosisState(),
     resourceLibrary: null,
     resourceLibraryErrors: [],
+    microModules: null,
+    microModuleErrors: [],
     persistence: null,
 
     configureStorage(storage) {
@@ -100,6 +114,70 @@ export class App {
       });
     },
 
+    microModuleStatus() {
+      const modules = this.microModules ? microModulesOf(this.microModules) : MICRO_MODULE_INDEX;
+      return {
+        loaded: Boolean(this.microModules),
+        errors: [...this.microModuleErrors],
+        total: modules.length,
+        approved: modules.filter((m) => m.status === "approved").length,
+        pendingHumanApproval: modules.filter((m) => m.status === "pending-human-approval").length,
+        dataUrl: "micro-modules.json",
+      };
+    },
+
+    setMicroModules(collection) {
+      const resourceIds = this.resourceLibrary
+        ? new Set(this.resourceLibrary.resources.map((r) => r.id))
+        : null;
+      this.microModuleErrors = validateMicroModules(collection, {
+        resourceIds,
+        framework: FRAMEWORK_SUMMARY,
+      });
+      this.microModules = this.microModuleErrors.length ? null : structuredClone(collection);
+      return { ok: this.microModuleErrors.length === 0, ...this.microModuleStatus() };
+    },
+
+    // Public read: metadata index by default; full original module content
+    // when an id is given and the canonical file has loaded. Pending modules
+    // future pending modules are readable for review but must not be recommended.
+    getMicroModules({ id } = {}) {
+      const status = this.microModuleStatus();
+      if (id) {
+        const mod = microModulesOf(this.microModules).find((m) => m.id === id);
+        if (!mod) {
+          return { ok: false, reason: this.microModules ? `Unknown micro-module ID: ${id}.` : "Full micro-module content is not loaded yet; read micro-modules.json.", status };
+        }
+        return structuredClone({ ok: true, status, module: mod });
+      }
+      const modules = this.microModules
+        ? microModulesOf(this.microModules).map((m) => ({
+            id: m.id, resourceId: m.resourceId, title: m.title, domainId: m.domainId,
+            competencyIds: m.competencyIds, estimatedMinutes: m.estimatedMinutes,
+            status: m.status, version: m.version,
+          }))
+        : MICRO_MODULE_INDEX;
+      return structuredClone({ ok: true, status, modules });
+    },
+
+    recommendMicroModules(moduleIds) {
+      if (!this.microModules) return { ok: false, reason: "Micro-modules are not loaded or failed validation." };
+      try {
+        return { ok: true, modules: structuredClone(recommendMicroModules(this.microModules, moduleIds)) };
+      } catch (error) {
+        return { ok: false, reason: error.message };
+      }
+    },
+
+    createMicroLearningPath(args) {
+      if (!this.microModules) return { ok: false, reason: "Micro-modules are not loaded or failed validation." };
+      try {
+        return { ok: true, learningPath: createMicroLearningPath(this.microModules, args, validateExperiment) };
+      } catch (error) {
+        return { ok: false, reason: error.message };
+      }
+    },
+
     recommendResources(resourceIds) {
       if (!this.resourceLibrary) return { ok: false, reason: "Resource library is not loaded or failed validation." };
       try {
@@ -153,6 +231,7 @@ export class App {
         savedCycle: this.savedCycle,
         liveDiagnosis: this.liveDiagnosis,
         resourceLibrary: this.resourceLibraryStatus(),
+        microModules: this.microModuleStatus(),
       });
     },
 
@@ -162,6 +241,29 @@ export class App {
 
     getCurriculum() {
       return structuredClone(CURRICULUM_MAP);
+    },
+
+    getCoreDisciplines() {
+      return structuredClone(CORE_DISCIPLINES);
+    },
+
+    getKnowledgeGraph({ id, competencyCode } = {}) {
+      if (id) {
+        const node = KNOWLEDGE_GRAPH.nodes.find((n) => n.id === id);
+        return node ? structuredClone({ ok: true, node }) : { ok: false, reason: `Unknown knowledge node ID: ${id}.` };
+      }
+      if (competencyCode) {
+        return structuredClone({ ok: true, competencyCode, nodes: nodesForCompetency(competencyCode), courseIds: courseIdsForCompetency(competencyCode), approvalGate: KNOWLEDGE_GRAPH.learningPathwayHook.approvalGate });
+      }
+      return structuredClone(KNOWLEDGE_GRAPH);
+    },
+
+    getLearningSystem() {
+      return structuredClone(LEARNING_SYSTEM);
+    },
+
+    getInstructionalSystem() {
+      return structuredClone(INSTRUCTIONAL_SYSTEM);
     },
 
     getPilotModule() {

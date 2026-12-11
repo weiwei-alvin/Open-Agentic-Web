@@ -1,5 +1,5 @@
 {
-  "approvalPolicy": "Only resources whose approvalStatus is exactly \"approved\" may be recommended. Candidate resources require creator review of source, link, competency fit, and practice task before approval.",
+  "approvalPolicy": "External resources are reference-only. Creator approval of original OEW micro-modules (2026-12-11) does not approve external resource reuse or recommendation; resources remain pending-human-approval until source, link, competency fit, practice task, and licence are separately approved. Learning paths use approved OEW micro-modules, not external resources.",
   "frameworkVersion": "0.2.0",
   "id": "oew-approved-resource-library",
   "resources": [
