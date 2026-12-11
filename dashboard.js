@@ -194,7 +194,7 @@ if (typeof window !== "undefined") {
   const dashboard = mountDashboard(document.querySelector("#portfolio-dashboard"));
   // Refresh when entering the dashboard, including same-tab changes.
   function refreshPortfolio() {
-    if (window.location.hash === "#portfolio") dashboard?.refresh();
+    if (["#portfolio", "#portfolio-tools"].includes(window.location.hash)) dashboard?.refresh();
   }
   window.addEventListener("hashchange", refreshPortfolio);
   window.addEventListener("storage", refreshPortfolio);

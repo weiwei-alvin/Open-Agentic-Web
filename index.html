@@ -143,9 +143,10 @@
     <div class="workspace-banner">
       <div class="wrap workspace-banner-in">
         <p><a href="#top">← Home</a></p>
-        <p class="muted">Your workspace — courses, design tools, evidence, and records.</p>
+        <p class="muted" id="workspace-page-name" aria-live="polite">Your workspace</p>
       </div>
     </div>
+    <div data-workspace-page="pathways" hidden>
     <section class="section" id="pathways" aria-labelledby="pathways-heading">
       <div class="wrap">
         <hr class="rule">
@@ -162,7 +163,7 @@
         <p><a href="#growth-cycle">Understand the eight-stage growth cycle</a></p>
         <section id="example-case" aria-labelledby="example-case-heading">
           <h3 id="example-case-heading">Try an example case <span lang="zh-Hant">案例</span> — no API key required</h3>
-          <p class="measure">Work through a complete growth cycle: evidence, hypotheses you confirm or reject, a course, a one-lesson experiment, second evidence, and your shortfalls and progress. <small>Example case with illustrative aggregate data.</small> Nothing here calls an LLM provider. To work on your own classroom evidence instead, start with the assistant below.</p>
+          <p class="measure">Work through a complete growth cycle: evidence, hypotheses you confirm or reject, a course, a one-lesson experiment, second evidence, and your shortfalls and progress. <small>Example case with illustrative aggregate data.</small> Nothing here calls an LLM provider. To work on your own classroom evidence instead, <a href="#assistant">start with the assistant</a>.</p>
           <div id="example-case-app"></div>
         </section>
         <div id="workspace-tools"></div>
@@ -230,6 +231,9 @@
       </div>
     </section>
 
+    </div>
+
+    <div data-workspace-page="academy" hidden>
     <section class="section" id="academy" aria-labelledby="academy-heading">
       <div class="wrap">
         <hr class="rule">
@@ -307,6 +311,9 @@
       </div>
     </section>
 
+    </div>
+
+    <div data-workspace-page="diagnostic" hidden>
     <section class="section" id="diagnostic" aria-labelledby="quiz-heading">
       <div class="wrap">
         <hr class="rule">
@@ -317,6 +324,9 @@
       </div>
     </section>
 
+    </div>
+
+    <div data-workspace-page="course" hidden>
     <section class="section" id="course-reader" aria-labelledby="course-reader-heading">
       <div class="wrap">
         <hr class="rule">
@@ -325,6 +335,9 @@
       </div>
     </section>
 
+    </div>
+
+    <div data-workspace-page="knowledge" hidden>
     <section class="section" id="knowledge" aria-labelledby="knowledge-heading">
       <div class="wrap">
         <hr class="rule">
@@ -341,6 +354,34 @@
       </div>
     </section>
 
+    </div>
+
+    <div data-workspace-page="library" hidden>
+      <section class="section" aria-label="Library"><div class="wrap">
+        <hr class="rule">
+        <h2>Library</h2>
+        <div id="library-mount" class="workspace-tool-mount"></div>
+      </div></section>
+    </div>
+
+    <div data-workspace-page="assessment" hidden>
+      <section class="section" aria-label="Assessment"><div class="wrap">
+        <hr class="rule">
+        <h2>Assessment</h2>
+        <p><a class="btn" href="#diagnostic">Take the two-minute self-reflection check</a></p>
+        <div id="assessment-mount" class="workspace-tool-mount"></div>
+      </div></section>
+    </div>
+
+    <div data-workspace-page="community" hidden>
+      <section class="section" aria-label="Community"><div class="wrap">
+        <hr class="rule">
+        <h2>Community</h2>
+        <div id="community-mount" class="workspace-tool-mount"></div>
+      </div></section>
+    </div>
+
+    <div data-workspace-page="studio" hidden>
     <section class="section" id="studio" aria-labelledby="studio-heading">
       <div class="wrap">
         <hr class="rule">
@@ -350,20 +391,27 @@
       </div>
     </section>
 
+    </div>
+
+    <div data-workspace-page="portfolio" hidden>
     <section class="section" id="portfolio" aria-labelledby="portfolio-heading">
       <div class="wrap">
         <hr class="rule">
         <h2 id="portfolio-heading">Portfolio — your professional growth</h2>
         <p class="measure">Your saved growth cycles, course progress, and Studio designs, gathered from this device only. Progress is shown against your own baseline, dimension by dimension.</p>
         <div id="portfolio-dashboard"></div>
+        <div id="portfolio-tools-mount" class="workspace-tool-mount"></div>
       </div>
     </section>
 
+    </div>
+
+    <div data-workspace-page="assistant" hidden>
     <section id="assistant" class="section assistant" aria-labelledby="assistant-heading">
       <div class="wrap">
         <hr class="rule">
         <h2 id="assistant-heading">Start a growth cycle with your own classroom evidence</h2>
-        <p class="measure">Bring a real teaching challenge and de-identified classroom evidence. The assistant uses your own API key, so your cycle stays yours; it is separate from the example case above.</p>
+        <p class="measure">Bring a real teaching challenge and de-identified classroom evidence. The assistant uses your own API key, so your cycle stays yours; it is separate from <a href="#example-case">the example case</a>.</p>
         <p class="assistant-note measure">Your messages and this page's data go to the LLM provider you choose in Assistant settings. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
@@ -379,6 +427,8 @@
         </div>
       </div>
     </section>
+
+    </div>
 
     </div>
   </main>
