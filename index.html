@@ -37,12 +37,13 @@
       </a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
       <nav id="siteNav" aria-label="Primary">
-        <div class="nav-group"><span class="nav-label">Explore</span>
-          <a href="#academy">Academy</a><a href="#knowledge">Knowledge</a><a href="#library">Library</a></div>
-        <div class="nav-group"><span class="nav-label">Develop</span>
-          <a href="#pathways">Pathways</a><a href="#studio">Studio</a><a href="#assessment">Assessment</a></div>
-        <div class="nav-group"><span class="nav-label">Connect &amp; Reflect</span>
-          <a href="#portfolio">Portfolio</a><a href="#community">Community</a><a href="#assistant">AI assistant</a></div>
+        <details class="nav-group"><summary>Explore</summary>
+          <div class="nav-dropdown"><a href="#academy">Academy</a><a href="#knowledge">Knowledge</a><a href="#library">Library</a></div></details>
+        <details class="nav-group"><summary>Develop</summary>
+          <div class="nav-dropdown"><a href="#pathways">Pathways</a><a href="#studio">Studio</a><a href="#assessment">Assessment</a></div></details>
+        <details class="nav-group"><summary>Connect &amp; Reflect</summary>
+          <div class="nav-dropdown"><a href="#portfolio">Portfolio</a><a href="#community">Community</a></div></details>
+        <a class="nav-assistant" href="#assistant">AI Assistant</a>
       </nav>
     </div>
   </header>
@@ -65,6 +66,16 @@
       </div>
     </div>
 
+    <section class="section journey-section" id="continue" aria-labelledby="continue-heading" hidden>
+      <div class="wrap">
+        <hr class="rule">
+        <p class="journey-kicker">Continue your journey <span lang="zh-Hant">繼續我的專業成長</span></p>
+        <h2 id="continue-heading">Welcome back, educator.</h2>
+        <p class="measure">Pick up where you left off. Everything below comes from records on this device only.</p>
+        <div id="continue-journey-app"></div>
+      </div>
+    </section>
+
     <section class="section" id="start" aria-labelledby="start-heading">
       <div class="wrap">
         <hr class="rule">
@@ -75,25 +86,21 @@
             <h3>Solve a teaching problem <span lang="zh-Hant">解決教學問題</span></h3>
             <p>Start from a classroom moment that is not working, and work it through with evidence.</p>
             <button class="btn btn-primary" type="button" id="solve-toggle" aria-expanded="false" aria-controls="solve-panel">Start from my classroom</button>
-            <p class="purpose-links"><a href="#pathways">Pathways</a> · <a href="#assessment">Assessment</a> · <a href="#assistant">AI Assistant</a></p>
           </article>
           <article class="purpose-card">
             <h3>Deepen professional knowledge <span lang="zh-Hant">深化教育專業</span></h3>
             <p>Study the disciplines and concepts behind good language teaching, at your own pace.</p>
             <a class="btn" href="#academy">Browse the Academy</a>
-            <p class="purpose-links"><a href="#knowledge">Knowledge</a> · <a href="#library">Library</a> · <a href="#find">Find a course</a> · <a href="#diagnostic">Two-minute check</a></p>
           </article>
           <article class="purpose-card">
             <h3>Design better courses <span lang="zh-Hant">設計更好的課程</span></h3>
             <p>Turn goals, evidence, and activities into a course that holds together.</p>
             <a class="btn" href="#studio">Open the Studio</a>
-            <p class="purpose-links"><a href="#course=backward-design-for-language-teachers">Backward Design course</a></p>
           </article>
           <article class="purpose-card">
             <h3>Reflect and keep growing <span lang="zh-Hant">持續反思與成長</span></h3>
             <p>Keep your evidence, decisions, and progress in one place — and hear another viewpoint.</p>
             <a class="btn" href="#portfolio">Open your Portfolio</a>
-            <p class="purpose-links"><a href="#community">Community</a></p>
           </article>
         </div>
         <div id="solve-panel" hidden>
@@ -104,42 +111,61 @@
       </div>
     </section>
 
-    <section class="section" id="featured" aria-labelledby="featured-heading">
+    <section class="section case-section" id="case-of-week" aria-labelledby="case-of-week-heading">
+      <div class="wrap">
+        <div id="case-of-week-app"></div>
+        <p class="case-method"><a href="#growth-cycle">How the growth cycle works</a></p>
+        <noscript><p><a href="#example-case">Work through the example case</a> — learners who answer grammar questions correctly but cannot yet use the grammar in free writing.</p></noscript>
+      </div>
+    </section>
+
+    </div>
+
+    <div id="about-view" hidden>
+    <section class="section philosophy-section" id="about" aria-labelledby="about-heading">
+      <div class="wrap">
+        <p class="philosophy-eyebrow">Our belief</p>
+        <h2 id="about-heading" class="philosophy-headline">Great teaching is never finished.</h2>
+        <p class="philosophy-lede">Every educator deserves the opportunity to understand, experiment, reflect, and become better — regardless of their background or resources.</p>
+        <details class="philosophy-more">
+          <summary>Discover our philosophy <span aria-hidden="true">→</span></summary>
+          <div class="measure">
+            <p><strong>Empowering every educator to become a better educator.</strong></p>
+            <p>A good teacher is not the one with the most certificates. It is someone who understands their learners, sets goals worth reaching, designs learning that works, looks at evidence honestly, adjusts, and keeps improving — while protecting every learner's dignity, equity, and autonomy.</p>
+            <p>Open Educator Web is open to every educator, whatever their background or resources. You decide what to work on; nothing here ranks you, and there is no total score. AI is a partner for thinking, practice, and feedback — the teaching judgment stays yours, and the core learning path works without it.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    </div>
+
+    <div id="workspace-view" hidden>
+    <div class="workspace-banner">
+      <div class="wrap workspace-banner-in">
+        <p><a href="#top">← Home</a></p>
+        <p class="muted">Your workspace — courses, design tools, evidence, and records.</p>
+      </div>
+    </div>
+    <section class="section" id="pathways" aria-labelledby="pathways-heading">
       <div class="wrap">
         <hr class="rule">
-        <h2 id="featured-heading">Featured learning <span lang="zh-Hant">精選課程</span></h2>
-        <p class="measure">Four starting points across the Academy. Each one ends in something you can try in your next lesson.</p>
-        <div class="featured-grid">
-          <article class="featured-course featured-course--lead">
-            <p class="course-meta"><span>課程設計 Curriculum Design</span><span>About 40 min</span></p>
-            <p class="course-topic">Course design</p>
-            <h3>Backward Design for Language Teachers</h3>
-            <p>Design a unit whose goals, evidence, and activities align — then test it in a real lesson.</p>
-            <a href="#course=backward-design-for-language-teachers">Open course</a>
-          </article>
-          <article class="featured-course">
-            <p class="course-meta"><span>英語語言學 English Linguistics</span><span>About 30 min</span></p>
-            <p class="course-topic">Grammar teaching</p>
-            <h3>Grammar as a Choice, Not a Rule List: Teaching Form, Meaning, and Use Together</h3>
-            <p>Help learners choose a form for a meaning, not only repeat a rule.</p>
-            <a href="#course=micro-language-expertise-jazzing-up-grammar">Open course</a>
-          </article>
-          <article class="featured-course">
-            <p class="course-meta"><span>教育評量與語言測驗 Educational Assessment and Language Testing</span><span>About 30 min</span></p>
-            <p class="course-topic">Feedback</p>
-            <h3>Feedback Learners Can Act On</h3>
-            <p>Turn marked work into a next step learners actually take.</p>
-            <a href="#course=micro-assessment-evidence-feedback-that-works">Open course</a>
-          </article>
-          <article class="featured-course">
-            <p class="course-meta"><span>差異化與融合教育 Differentiation and Inclusive Education</span><span>About 30 min</span></p>
-            <p class="course-topic">Mixed-ability classes</p>
-            <h3>One Lesson, Many Entry Points: Planning for Mixed-Ability Language Classes</h3>
-            <p>Plan one lesson that learners at different levels can all enter.</p>
-            <a href="#course=micro-learner-context-mixed-ability-needs-analysis">Open course</a>
-          </article>
-        </div>
-        <p class="featured-more"><a class="btn" href="#find">Explore all courses in the Academy</a> <a href="#diagnostic">Not sure? Take the two-minute check</a></p>
+        <h2 id="pathways-heading">Pathways — start a growth cycle</h2>
+        <p class="measure">Choose how you want to learn today. Every route uses the same courses and workspace; you can switch routes at any time.</p>
+        <ul class="rows">
+          <li><div><h3><span lang="zh-Hant">系統化研修</span> Structured</h3><p>Build professional knowledge step by step across the disciplines.</p></div><a href="#academy">Browse the Academy</a></li>
+          <li><div><h3><span lang="zh-Hant">能力本位研修</span> Competency-based</h3><p>Start from a diagnosis and fill the specific shortfall the evidence shows.</p></div><a href="#example-case">Try the example case</a></li>
+          <li><div><h3><span lang="zh-Hant">即時需求學習</span> Just-in-time</h3><p>Start from a teaching problem you face now and find the relevant course.</p></div><a href="#library">Find a short course</a></li>
+          <li><div><h3><span lang="zh-Hant">專案導向學習</span> Project-based</h3><p>Design a unit, material, or assessment and learn by making it.</p></div><a href="#studio">Open the Studio task</a></li>
+          <li><div><h3><span lang="zh-Hant">自主探究學習</span> Self-directed inquiry</h3><p>Pick a concept and trace how it connects across disciplines.</p></div><a href="#knowledge">Explore the knowledge graph</a></li>
+          <li><div><h3><span lang="zh-Hant">協作學習</span> Collaborative</h3><p>Get another viewpoint on your challenge before you decide.</p></div><a href="#community">Ask for a peer viewpoint</a></li>
+        </ul>
+        <p><a href="#growth-cycle">Understand the eight-stage growth cycle</a></p>
+        <section id="example-case" aria-labelledby="example-case-heading">
+          <h3 id="example-case-heading">Try an example case <span lang="zh-Hant">案例</span> — no API key required</h3>
+          <p class="measure">Work through a complete growth cycle: evidence, hypotheses you confirm or reject, a course, a one-lesson experiment, second evidence, and your shortfalls and progress. <small>Example case with illustrative aggregate data.</small> Nothing here calls an LLM provider. To work on your own classroom evidence instead, start with the assistant below.</p>
+          <div id="example-case-app"></div>
+        </section>
+        <div id="workspace-tools"></div>
       </div>
     </section>
 
@@ -204,83 +230,51 @@
       </div>
     </section>
 
-    <section class="section case-section" id="case-of-week" aria-labelledby="case-of-week-heading">
-      <div class="wrap">
-        <div id="case-of-week-app"></div>
-        <noscript><p><a href="#example-case">Work through the example case</a> — learners who answer grammar questions correctly but cannot yet use the grammar in free writing.</p></noscript>
-      </div>
-    </section>
-
-    <section class="section journey-section" id="continue" aria-labelledby="continue-heading" hidden>
-      <div class="wrap">
-        <hr class="rule">
-        <p class="journey-kicker">Continue your journey <span lang="zh-Hant">繼續我的專業成長</span></p>
-        <h2 id="continue-heading">Welcome back, educator.</h2>
-        <p class="measure">Pick up where you left off. Everything below comes from records on this device only.</p>
-        <div id="continue-journey-app"></div>
-      </div>
-    </section>
-
-    <section class="section philosophy-section" id="about" aria-labelledby="about-heading">
-      <div class="wrap">
-        <p class="philosophy-eyebrow">Our belief</p>
-        <h2 id="about-heading" class="philosophy-headline">Great teaching is never finished.</h2>
-        <p class="philosophy-lede">Every educator deserves the opportunity to understand, experiment, reflect, and become better — regardless of their background or resources.</p>
-        <details class="philosophy-more">
-          <summary>Discover our philosophy <span aria-hidden="true">→</span></summary>
-          <div class="measure">
-            <p><strong>Empowering every educator to become a better educator.</strong></p>
-            <p>A good teacher is not the one with the most certificates. It is someone who understands their learners, sets goals worth reaching, designs learning that works, looks at evidence honestly, adjusts, and keeps improving — while protecting every learner's dignity, equity, and autonomy.</p>
-            <p>Open Educator Web is open to every educator, whatever their background or resources. You decide what to work on; nothing here ranks you, and there is no total score. AI is a partner for thinking, practice, and feedback — the teaching judgment stays yours, and the core learning path works without it.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-    </div>
-
-    <div id="workspace-view" hidden>
-    <div class="workspace-banner">
-      <div class="wrap workspace-banner-in">
-        <p><a href="#top">← Home</a></p>
-        <p class="muted">Your workspace — courses, design tools, evidence, and records.</p>
-      </div>
-    </div>
-    <section class="section" id="pathways" aria-labelledby="pathways-heading">
-      <div class="wrap">
-        <hr class="rule">
-        <h2 id="pathways-heading">Pathways — start a growth cycle</h2>
-        <p class="measure">Choose how you want to learn today. Every route uses the same courses and workspace; you can switch routes at any time.</p>
-        <ul class="rows">
-          <li><div><h3><span lang="zh-Hant">系統化研修</span> Structured</h3><p>Build professional knowledge step by step across the disciplines.</p></div><a href="#academy">Browse the Academy</a></li>
-          <li><div><h3><span lang="zh-Hant">能力本位研修</span> Competency-based</h3><p>Start from a diagnosis and fill the specific shortfall the evidence shows.</p></div><a href="#example-case">Try the example case</a></li>
-          <li><div><h3><span lang="zh-Hant">即時需求學習</span> Just-in-time</h3><p>Start from a teaching problem you face now and find the relevant course.</p></div><a href="#library">Find a short course</a></li>
-          <li><div><h3><span lang="zh-Hant">專案導向學習</span> Project-based</h3><p>Design a unit, material, or assessment and learn by making it.</p></div><a href="#studio">Open the Studio task</a></li>
-          <li><div><h3><span lang="zh-Hant">自主探究學習</span> Self-directed inquiry</h3><p>Pick a concept and trace how it connects across disciplines.</p></div><a href="#knowledge">Explore the knowledge graph</a></li>
-          <li><div><h3><span lang="zh-Hant">協作學習</span> Collaborative</h3><p>Get another viewpoint on your challenge before you decide.</p></div><a href="#community">Ask for a peer viewpoint</a></li>
-        </ul>
-        <section id="example-case" aria-labelledby="example-case-heading">
-          <h3 id="example-case-heading">Try an example case <span lang="zh-Hant">案例</span> — no API key required</h3>
-          <p class="measure">Work through a complete growth cycle: evidence, hypotheses you confirm or reject, a course, a one-lesson experiment, second evidence, and your shortfalls and progress. <small>Example case with illustrative aggregate data.</small> Nothing here calls an LLM provider. To work on your own classroom evidence instead, start with the assistant below.</p>
-          <div id="example-case-app"></div>
-        </section>
-        <div id="workspace-tools"></div>
-      </div>
-    </section>
-
     <section class="section" id="academy" aria-labelledby="academy-heading">
       <div class="wrap">
         <hr class="rule">
         <h2 id="academy-heading">Academy — choose a topic</h2>
         <p class="measure">Start anywhere — pick the topic closest to the problem you face now. There is no fixed order to follow.</p>
+    <section class="academy-featured" id="featured" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">Featured learning <span lang="zh-Hant">精選課程</span></h2>
+        <p class="measure">Four starting points across the Academy. Each one ends in something you can try in your next lesson.</p>
+        <div class="featured-grid">
+          <article class="featured-course featured-course--lead">
+            <p class="course-meta"><span>課程設計 Curriculum Design</span><span>About 40 min</span></p>
+            <p class="course-topic">Course design</p>
+            <h3>Backward Design for Language Teachers</h3>
+            <p>Design a unit whose goals, evidence, and activities align — then test it in a real lesson.</p>
+            <a href="#course=backward-design-for-language-teachers">Open course</a>
+          </article>
+          <article class="featured-course">
+            <p class="course-meta"><span>英語語言學 English Linguistics</span><span>About 30 min</span></p>
+            <p class="course-topic">Grammar teaching</p>
+            <h3>Grammar as a Choice, Not a Rule List: Teaching Form, Meaning, and Use Together</h3>
+            <p>Help learners choose a form for a meaning, not only repeat a rule.</p>
+            <a href="#course=micro-language-expertise-jazzing-up-grammar">Open course</a>
+          </article>
+          <article class="featured-course">
+            <p class="course-meta"><span>教育評量與語言測驗 Educational Assessment and Language Testing</span><span>About 30 min</span></p>
+            <p class="course-topic">Feedback</p>
+            <h3>Feedback Learners Can Act On</h3>
+            <p>Turn marked work into a next step learners actually take.</p>
+            <a href="#course=micro-assessment-evidence-feedback-that-works">Open course</a>
+          </article>
+          <article class="featured-course">
+            <p class="course-meta"><span>差異化與融合教育 Differentiation and Inclusive Education</span><span>About 30 min</span></p>
+            <p class="course-topic">Mixed-ability classes</p>
+            <h3>One Lesson, Many Entry Points: Planning for Mixed-Ability Language Classes</h3>
+            <p>Plan one lesson that learners at different levels can all enter.</p>
+            <a href="#course=micro-learner-context-mixed-ability-needs-analysis">Open course</a>
+          </article>
+        </div>
+        <p class="featured-more"><a class="btn" href="#find">Explore all courses in the Academy</a> <a href="#diagnostic">Not sure? Take the two-minute check</a></p>
+    </section>
         <div id="find" aria-labelledby="find-heading">
           <h3 id="find-heading">Find your next course</h3>
           <p class="measure">Search all fifteen courses — the Backward Design course and fourteen short courses — by topic, skill, or the time you have.</p>
           <div id="course-finder"></div>
           <p class="measure">Not sure where to start? <a href="#diagnostic">Take the two-minute check</a> and get a starting point.</p>
-        </div>
-        <div class="notice">
-          <h3>Featured course: Backward Design for Language Teachers <span lang="zh-Hant">（課程設計）</span></h3>
-          <p>Design a unit whose goals, evidence, and activities align, then test it in a real lesson. <a href="#course=backward-design-for-language-teachers">Open the course</a> or <a href="#library">read short courses in the Library</a>.</p>
         </div>
       <div class="area-head"><h3 lang="zh-Hant">教育基礎</h3><p class="muted">Foundations of Education</p></div>
       <ul class="rows">

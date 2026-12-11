@@ -56,12 +56,12 @@ test("recommendations follow answers, carry rationale, and never rank", () => {
   assert.deepEqual(recommend({}), { courses: [], shortfallAreas: [], answered: 0 });
 });
 
-test("featured learning: four homepage courses, full finder and quiz in Academy", async () => {
+test("featured learning: four Academy courses, full finder and quiz in Academy", async () => {
   assert.equal(FEATURED_COURSES.length, 4);
   assert.equal(FEATURED_COURSES[0].id, "backward-design-for-language-teachers");
   assert.equal(new Set(FEATURED_COURSES.map((c) => c.discipline)).size, 4, "across disciplines");
   const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const featured = page.slice(page.indexOf('id="featured"'), page.indexOf('id="growth-cycle"'));
+  const featured = page.slice(page.indexOf('id="featured"'), page.indexOf('id="find"'));
   assert.match(featured, /Featured learning/);
   assert.equal((featured.match(/class="featured-course/g) || []).length, 4);
   for (const c of FEATURED_COURSES) {
@@ -73,7 +73,7 @@ test("featured learning: four homepage courses, full finder and quiz in Academy"
     assert.ok(featured.includes(`href="#course=${c.id}"`), c.id);
   }
   assert.match(featured, /href="#find">Explore all courses in the Academy/);
-  assert.ok(!featured.includes('id="course-finder"'), "full search not on homepage");
+  assert.ok(!featured.includes('id="course-finder"'), "full search remains separate from featured section");
   const academy = page.slice(page.indexOf('id="academy"'), page.indexOf('id="diagnostic"'));
   assert.ok(academy.includes('id="find"') && academy.includes('id="course-finder"'));
   assert.ok(!academy.includes('id="diagnostic-quiz"'), "quiz is a standalone diagnostic flow");
