@@ -104,3 +104,14 @@ pure-white islands (the Phase 1 assistant-chat defect).
 Gold text on Deep Pine; Sage or Gold body text on Mist/White; White text
 on Sage/Gold buttons; Border as the only control boundary; status meaning
 by color alone; any new pair not in this table without computing it first.
+
+
+## Harmonisation decision (2026-12-11)
+
+Creator proposed 學院綠 `#244D40`, 象牙白 `#F6F5EF`, 鼠尾草綠
+`#E5EBE2`, 古典金 `#B49A68`, 墨黑 `#252C28` (proposal, not measured
+from the site). Tokens harmonised to these values; recomputed contrast:
+Ink/Mist 13.08:1, White/Academy Green 9.50:1, Academy Green/Mist
+8.70:1, Muted/Mist 5.95:1, Ink/Pale Sage 11.78:1 — all AA for body
+text. Gold/Mist 2.48:1 and Gold/Academy Green 3.51:1 remain
+large/graphic-only. Sage unchanged as graphic-only.

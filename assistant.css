@@ -10,7 +10,7 @@
   --ns-font: var(--oew-font-ui);
   --ns-bg: var(--oew-surface);
   --ns-fg: var(--oew-text);
-  --ns-primary: #214b40; /* Deep Pine; white text 9.79:1 */
+  --ns-primary: #244d40; /* Academy Green; white text 9.50:1 */
   --ns-accent: #183a31; /* Hover Pine; white text >4.5:1 */
   --ns-border: var(--oew-border);
   --ns-panelbg: var(--oew-surface);

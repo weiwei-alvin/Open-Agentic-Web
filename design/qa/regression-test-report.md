@@ -51,3 +51,31 @@ rendering (no browser in VM) — unchanged from pre-redesign status.
 - Not verified: browser visual rendering / screen reader / real-device
   touch (no browser in VM) — unchanged limitation. Live BYOK and peer
   cross-origin human flow remain previously unverified.
+
+
+## Homepage seven sections 06–07 + reconfiguration (2026-12-11)
+
+- 06 Continue Your Journey (continue-journey.js): returning teachers
+  with local records see Welcome back workbench cards — Continue
+  learning (course, n of 5 steps), Resume your design (Studio draft),
+  Continue your growth cycle (wizard draft step or saved cycle).
+  New visitors: section hidden, exploration homepage unchanged.
+  Real local data only.
+- 07 Our Philosophy: editorial manifesto (OUR BELIEF / Great teaching
+  is never finished.) with Discover our philosophy expansion; replaces
+  Why this exists.
+- Homepage/workspace separation (views.js hash routing): homepage =
+  Hero, Starting Point, Featured, Growth Cycle, Case of the Week,
+  Continue Journey, Philosophy, footer. Workspaces (Pathways/example
+  case, Academy+finder+16 disciplines, standalone Diagnostic quiz,
+  course reader, Knowledge, Library/Assessment/Community tools,
+  Studio, Portfolio, Assistant) in workspace view with Home banner;
+  deep links (#academy, #course=<id>, …) still work.
+- Assessment structured-JSON input moved into Advanced collapsible;
+  AI provider settings into Assistant settings collapsible.
+- Palette harmonised to creator proposal, AA recomputed (see
+  design/brand/color-system.md). Fonts unchanged.
+- Tests: 130 → **135/135 pass** (tests/homepage-sections.test.mjs, 5
+  new; redesign/course-finder expectations updated).
+- Not verified: browser visual rendering / screen reader / real-device
+  touch (no browser in VM) — unchanged limitation.

@@ -1,4 +1,4 @@
-// Homepage course finder + self-reflection diagnostic quiz.
+// Academy course finder, homepage featured courses, and diagnostic quiz.
 // Real catalog only: 14 micro-modules (MICRO_MODULE_INDEX), the Backward
 // Design course, and the 16 disciplines. Quiz answers stay in memory on
 // this page — nothing is saved or sent anywhere.
@@ -67,6 +67,18 @@ export const CATALOG = [
   skill: SKILLS[c.domainId],
   discipline: SKILL_DISCIPLINE[c.domainId],
 }));
+
+// Homepage shows only these four; the full catalog lives in the Academy.
+export const FEATURED_COURSES = [
+  { id: "backward-design-for-language-teachers", topic: "Course design",
+    outcome: "Design a unit whose goals, evidence, and activities align — then test it in a real lesson." },
+  { id: "micro-language-expertise-jazzing-up-grammar", topic: "Grammar teaching",
+    outcome: "Help learners choose a form for a meaning, not only repeat a rule." },
+  { id: "micro-assessment-evidence-feedback-that-works", topic: "Feedback",
+    outcome: "Turn marked work into a next step learners actually take." },
+  { id: "micro-learner-context-mixed-ability-needs-analysis", topic: "Mixed-ability classes",
+    outcome: "Plan one lesson that learners at different levels can all enter." },
+].map((f) => ({ ...CATALOG.find((c) => c.id === f.id), ...f }));
 
 export function filterCourses({ query = "", discipline = "", skill = "", maxMinutes = 0 } = {}) {
   const q = query.trim().toLowerCase();
@@ -271,7 +283,7 @@ export function mountDiagnosticQuiz(root) {
       const { courses, shortfallAreas, answered } = recommend(answers);
       out.replaceChildren();
       if (!answered) {
-        out.append(el("p", "blocked-note", "Answer at least one question, or ignore this guide and browse the Academy below."));
+        out.append(el("p", "blocked-note", "Answer at least one question, or ignore this guide and browse the Academy."));
         return;
       }
       out.append(el("h3", "", "Areas worth exploring first"));
@@ -295,7 +307,7 @@ export function mountDiagnosticQuiz(root) {
       render();
     });
     ignore.addEventListener("click", () => {
-      out.replaceChildren(el("p", "", "No problem — browse the Academy topics or search courses above. Nothing was saved."));
+      out.replaceChildren(el("p", "", "No problem — browse the Academy topics or search courses there. Nothing was saved."));
     });
     actions.append(see, retake, ignore);
     root.append(actions, out);

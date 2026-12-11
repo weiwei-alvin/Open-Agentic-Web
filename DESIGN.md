@@ -19,23 +19,30 @@ Ambition on Read/Operate surfaces is precision and restraint, not spectacle.
 
 ## Approved palette
 
+Harmonised 2026-12-11 toward the creator's proposal (學院綠 #244D40,
+象牙白 #F6F5EF, 鼠尾草綠 #E5EBE2, 古典金 #B49A68, 墨黑 #252C28);
+contrast recomputed — white on Academy Green 9.50:1, Ink on Pale Sage
+11.78:1, Gold restricted to large/graphic use (2.48:1 on Mist,
+3.51:1 on Academy Green). Typography unchanged: Source Serif 4 /
+Source Sans 3 / Noto Serif TC / Noto Sans TC.
+
 | Token | Hex | Role |
 |---|---|---|
-| Deep Pine | `#214B40` | Primary brand, headings, primary buttons, links |
+| Deep Pine | `#244D40` | Primary brand, headings, primary buttons, links |
 | Hover Pine | `#183A31` | Primary hover/active |
-| Mist | `#F5F6F2` | Page background |
+| Mist | `#F6F5EF` | Page background |
 | White | `#FFFFFF` | Raised surfaces, cards, inputs |
-| Pale Sage | `#E8EFEB` | Quiet fills, selected/quiet panels |
+| Pale Sage | `#E5EBE2` | Quiet fills, selected/quiet panels |
 | Sage | `#789B89` | Decorative/large/graphic only — never body text |
-| Gold | `#A07C43` | Sparing accent, rules, large display, focus companion — never body text |
-| Ink | `#232C29` | Body text |
+| Gold | `#B49A68` | Sparing accent, rules, large display, focus companion — never body text |
+| Ink | `#252C28` | Body text |
 | Muted | `#53615C` | Secondary text, essential boundaries |
 | Border | `#D5DDD7` | Decorative hairlines only |
 
 Contrast is computed, not asserted — see
 [`design/brand/color-system.md`](design/brand/color-system.md). Headline
-results: Ink on Mist 13.22:1, Deep Pine on Mist 9.02:1, Muted on Mist
-5.99:1 (all AA for body text); Sage on Mist 2.83:1 and Gold on Mist 3.54:1
+results: Ink on Mist 13.08:1, Academy Green on Mist 8.70:1, Muted on Mist
+5.95:1 (all AA for body text); Sage on Mist and Gold on Mist 2.48:1
 fail body text and are restricted accordingly.
 
 ## Typography
