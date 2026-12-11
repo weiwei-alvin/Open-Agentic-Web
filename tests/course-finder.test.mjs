@@ -16,7 +16,7 @@ test("catalog is the real courses: Backward Design + 14 micro-modules", () => {
   for (const c of CATALOG) {
     assert.ok(SKILLS[c.domainId], c.id);
     assert.ok(DISCIPLINES.includes(c.discipline), c.discipline);
-    assert.ok(["#academy", "#library"].includes(c.href));
+    assert.equal(c.href, `#course=${c.id}`);
   }
 });
 
