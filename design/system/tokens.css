@@ -1,19 +1,19 @@
 /* Open Educator Web — design tokens (Phase 2, Modern Academic)
-   Approved palette/type 2026-12-11; status + dark values proposed, AA-checked
+   Approved palette/type 2026-12-11, harmonised toward creator proposal 2026-12-11 (AA re-verified); status + dark values proposed, AA-checked
    in design/brand/color-system.md. Components use semantic tokens only. */
 
 :root {
   color-scheme: light;
 
   /* Primitives — approved palette */
-  --oew-pine-700: #214b40;   /* Deep Pine */
+  --oew-pine-700: #244d40;   /* Deep Pine */
   --oew-pine-800: #183a31;   /* Hover Pine */
-  --oew-mist: #f5f6f2;
+  --oew-mist: #f6f5ef;
   --oew-white: #ffffff;
-  --oew-pale-sage: #e8efeb;
+  --oew-pale-sage: #e5ebe2;
   --oew-sage: #789b89;
-  --oew-gold: #a07c43;
-  --oew-ink: #232c29;
+  --oew-gold: #b49a68;
+  --oew-ink: #252c28;
   --oew-muted: #53615c;
   --oew-border-raw: #d5ddd7;
 

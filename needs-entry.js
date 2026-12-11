@@ -50,7 +50,7 @@ export const NEEDS = [
     id: "not-sure",
     label: "I'm not sure where my gap is",
     detail: "Answer eight short questions and get a starting point.",
-    route: { type: "quiz", target: "quiz-heading" },
+    route: { type: "quiz", target: "diagnostic" },
   },
   {
     id: "own-challenge",
@@ -59,6 +59,28 @@ export const NEEDS = [
     route: { type: "cycle", target: "assistant" },
   },
 ];
+
+// Four homepage purposes; the nine pain-point cards live one layer down,
+// revealed only when the teacher chooses "Solve a teaching problem".
+export const PURPOSES = [
+  { id: "solve", label: "Solve a teaching problem", zh: "解決教學問題", targets: ["pathways", "assessment", "assistant"] },
+  { id: "deepen", label: "Deepen professional knowledge", zh: "深化教育專業", targets: ["academy", "knowledge", "library", "find", "diagnostic"] },
+  { id: "design", label: "Design better courses", zh: "設計更好的課程", targets: ["studio"] },
+  { id: "reflect", label: "Reflect and keep growing", zh: "持續反思與成長", targets: ["portfolio", "community"] },
+];
+
+export function wireSolveToggle(doc = document) {
+  const toggle = doc.querySelector("#solve-toggle");
+  const panel = doc.querySelector("#solve-panel");
+  if (!toggle || !panel) return null;
+  toggle.addEventListener("click", () => {
+    const open = panel.hidden;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) panel.querySelector("button")?.focus?.({ preventScroll: true });
+  });
+  return { toggle, panel };
+}
 
 export function needById(id) {
   return NEEDS.find((need) => need.id === id) || null;
@@ -69,6 +91,16 @@ export function routeForNeed(id) {
   const need = needById(id);
   if (!need) return null;
   return { needId: need.id, ...need.route };
+}
+
+// Workspace targets live in the workspace view: setting the hash lets the
+// view router reveal it before scrolling.
+function goToWorkspace(id) {
+  if (typeof window !== "undefined" && window.location.hash !== `#${id}`) {
+    window.location.hash = id;
+    return;
+  }
+  scrollToId(id);
 }
 
 function scrollToId(id) {
@@ -93,9 +125,9 @@ export function applyNeed(id, { doc = document } = {}) {
       search.value = route.query || "";
       search.dispatchEvent?.(new Event("input", { bubbles: true }));
     }
-    scrollToId("find");
+    goToWorkspace("find");
   } else {
-    scrollToId(route.target);
+    goToWorkspace(route.target);
   }
   return route;
 }
@@ -119,4 +151,5 @@ export function mountNeedsEntry(root) {
 
 if (typeof window !== "undefined") {
   mountNeedsEntry(document.querySelector("#needs-entry"));
+  wireSolveToggle(document);
 }
