@@ -106,7 +106,7 @@ class SiteActions {
     });
     actions.register({
       name: "get_demo_growth_cycle",
-      description: "Read demo growth cycle. Changes nothing.",
+      description: "Read the example case growth cycle. Changes nothing.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getDemo(),
