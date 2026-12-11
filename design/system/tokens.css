@@ -1,0 +1,146 @@
+/* Open Educator Web — design tokens (Phase 2, Modern Academic)
+   Approved palette/type 2026-12-11; status + dark values proposed, AA-checked
+   in design/brand/color-system.md. Components use semantic tokens only. */
+
+:root {
+  color-scheme: light;
+
+  /* Primitives — approved palette */
+  --oew-pine-700: #214b40;   /* Deep Pine */
+  --oew-pine-800: #183a31;   /* Hover Pine */
+  --oew-mist: #f5f6f2;
+  --oew-white: #ffffff;
+  --oew-pale-sage: #e8efeb;
+  --oew-sage: #789b89;
+  --oew-gold: #a07c43;
+  --oew-ink: #232c29;
+  --oew-muted: #53615c;
+  --oew-border-raw: #d5ddd7;
+
+  /* Semantic — light */
+  --oew-bg: var(--oew-mist);
+  --oew-surface: var(--oew-white);
+  --oew-surface-quiet: var(--oew-pale-sage);
+  --oew-text: var(--oew-ink);
+  --oew-text-muted: var(--oew-muted);
+  --oew-heading: var(--oew-ink);
+  --oew-link: var(--oew-pine-700);
+  --oew-link-hover: var(--oew-pine-800);
+  --oew-action: var(--oew-pine-700);
+  --oew-action-hover: var(--oew-pine-800);
+  --oew-on-action: var(--oew-white);
+  --oew-accent: var(--oew-gold);        /* large/graphic only on light */
+  --oew-graphic: var(--oew-sage);       /* decorative/large only on light */
+  --oew-border: var(--oew-border-raw);  /* decorative hairline only */
+  --oew-border-strong: var(--oew-muted);/* essential boundaries (inputs) */
+  --oew-focus: var(--oew-pine-700);
+  --oew-focus-offset: var(--oew-mist);
+
+  /* Semantic status — always color + icon + label */
+  --oew-success: #2e6b4e;  --oew-success-fill: #e3efe7;
+  --oew-warning: #7c4d0e;  --oew-warning-fill: #f7ecd8;
+  --oew-error: #9e3428;    --oew-error-fill: #f8e6e2;
+  --oew-info: #2e5a78;     --oew-info-fill: #e4edf3;
+
+  /* Typography */
+  --oew-font-display: "Source Serif 4", "Noto Serif TC", "Songti TC", Georgia, serif;
+  --oew-font-ui: "Source Sans 3", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --oew-font-mono: "IBM Plex Mono", "Noto Sans TC", ui-monospace, SFMono-Regular, monospace;
+  --oew-text-display: clamp(2.5rem, 6vw, 4rem);
+  --oew-text-h1: clamp(2rem, 4.5vw, 3rem);
+  --oew-text-h2: clamp(1.5rem, 3vw, 2rem);
+  --oew-text-h3: 1.25rem;
+  --oew-text-body: 1rem;
+  --oew-text-read: 1.0625rem;
+  --oew-text-small: 0.875rem;
+  --oew-text-caption: 0.8125rem;
+
+  /* Spacing (4px base) */
+  --oew-space-1: 0.25rem; --oew-space-2: 0.5rem;  --oew-space-3: 0.75rem;
+  --oew-space-4: 1rem;    --oew-space-5: 1.5rem;  --oew-space-6: 2rem;
+  --oew-space-7: 3rem;    --oew-space-8: 4rem;    --oew-space-9: 6rem;
+
+  /* Shape & elevation — restrained; borders do most of the work */
+  --oew-radius-sm: 6px;
+  --oew-radius-md: 10px;
+  --oew-radius-lg: 16px;
+  --oew-radius-pill: 999px; /* chips/step nodes only, not cards/buttons */
+  --oew-shadow-sm: 0 1px 2px rgb(35 44 41 / 0.06);
+  --oew-shadow-md: 0 4px 16px rgb(35 44 41 / 0.10);
+  --oew-shadow-lg: 0 12px 32px rgb(35 44 41 / 0.16); /* dialogs/menus only */
+
+  /* Layout */
+  --oew-measure: 44rem;
+  --oew-container: 72rem;
+  --oew-container-wide: 80rem;
+  --oew-target-min: 44px;
+
+  /* Motion — answers actions; no idle/entrance choreography */
+  --oew-duration-instant: 80ms;
+  --oew-duration-fast: 140ms;
+  --oew-duration-base: 220ms;
+  --oew-duration-slow: 360ms;
+  --oew-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --oew-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Dark — pine-night; semantics remap, components unchanged */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --oew-bg: #121a17;
+    --oew-surface: #1a2420;
+    --oew-surface-quiet: #212e29;
+    --oew-text: #eef2ef;
+    --oew-text-muted: #b7c2bc;
+    --oew-heading: #eef2ef;
+    --oew-link: #a9cdbb;
+    --oew-link-hover: #c4e0d1;
+    --oew-action: #a9cdbb;
+    --oew-action-hover: #c4e0d1;
+    --oew-on-action: #12211b;
+    --oew-accent: #c9a86a;
+    --oew-graphic: #9ab8a8;
+    --oew-border: #3a4a43;
+    --oew-border-strong: #b7c2bc;
+    --oew-focus: #a9cdbb;
+    --oew-focus-offset: #121a17;
+    --oew-success: #8fc7a6; --oew-success-fill: #1d2f26;
+    --oew-warning: #e3b96e; --oew-warning-fill: #33291a;
+    --oew-error: #e89a8c;   --oew-error-fill: #35211d;
+    --oew-info: #9cc3de;    --oew-info-fill: #1d2a33;
+    --oew-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30);
+    --oew-shadow-md: 0 4px 16px rgb(0 0 0 / 0.40);
+    --oew-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.50);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --oew-bg: #121a17; --oew-surface: #1a2420; --oew-surface-quiet: #212e29;
+  --oew-text: #eef2ef; --oew-text-muted: #b7c2bc; --oew-heading: #eef2ef;
+  --oew-link: #a9cdbb; --oew-link-hover: #c4e0d1;
+  --oew-action: #a9cdbb; --oew-action-hover: #c4e0d1; --oew-on-action: #12211b;
+  --oew-accent: #c9a86a; --oew-graphic: #9ab8a8;
+  --oew-border: #3a4a43; --oew-border-strong: #b7c2bc;
+  --oew-focus: #a9cdbb; --oew-focus-offset: #121a17;
+  --oew-success: #8fc7a6; --oew-success-fill: #1d2f26;
+  --oew-warning: #e3b96e; --oew-warning-fill: #33291a;
+  --oew-error: #e89a8c; --oew-error-fill: #35211d;
+  --oew-info: #9cc3de; --oew-info-fill: #1d2a33;
+}
+
+/* Focus — double ring visible on light and Pine surfaces alike */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--oew-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--oew-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --oew-duration-instant: 0.01ms;
+    --oew-duration-fast: 0.01ms;
+    --oew-duration-base: 0.01ms;
+    --oew-duration-slow: 0.01ms;
+  }
+}

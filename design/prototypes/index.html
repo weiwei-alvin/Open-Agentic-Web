@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Educator Web — Prototype</title>
+<meta name="description" content="High-fidelity static prototype of Open Educator Web, Modern Academic direction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="#home" aria-label="Open Educator Web home">
+      <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><circle cx="5" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="29" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10h16" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Open Educator <em>Web</em></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav id="siteNav" aria-label="Primary">
+      <div class="nav-group"><span class="nav-label">Explore</span>
+        <a href="#academy" data-view="academy">Academy</a><a href="#knowledge" data-view="knowledge">Knowledge</a><a href="#library" data-view="library">Library</a></div>
+      <div class="nav-group"><span class="nav-label">Develop</span>
+        <a href="#pathways" data-view="pathways">Pathways</a><a href="#studio" data-view="studio">Studio</a><a href="#assessment" data-view="assessment">Assessment</a></div>
+      <div class="nav-group"><span class="nav-label">Connect &amp; Reflect</span>
+        <a href="#community" data-view="community">Community</a><a href="#portfolio" data-view="portfolio">Portfolio</a></div>
+    </nav>
+    <button class="btn btn-ghost assistant-open" id="assistantOpen" aria-expanded="false" aria-controls="assistantPanel">AI support</button>
+  </div>
+</header>
+
+<aside id="assistantPanel" class="assistant" aria-label="AI learning support prototype" hidden>
+  <div class="assistant-head">
+    <div><strong>AI learning support</strong><p class="muted small">Prototype panel — no model is connected here.</p></div>
+    <button class="icon-btn" id="assistantClose" aria-label="Close AI support panel">×</button>
+  </div>
+  <p class="context-tag" id="assistantContext">Context: Home · general consultation</p>
+  <div class="assistant-body">
+    <p>Ask about the step you are on. Anything the assistant drafts stays a <strong>draft you confirm or reject</strong> — it never writes to your record by itself.</p>
+    <label for="assistantInput">Your question</label>
+    <textarea id="assistantInput" rows="3" placeholder="e.g. Why might learners choose the right form but not use it in writing?"></textarea>
+    <button class="btn btn-primary" id="assistantSend" type="button">Ask (prototype)</button>
+    <p id="assistantReply" class="reply" role="status" aria-live="polite"></p>
+    <hr>
+    <p class="small"><strong>Bring your own key (BYOK).</strong> In the working site you supply your own provider key; it is kept for this browsing session only and is never included in exports. Every core path also works <a href="#pathways">without AI</a>.</p>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div><p class="wordmark small-mark">Open Educator <em>Web</em></p>
+    <p class="muted">Empowering every educator to become a better educator.</p></div>
+    <nav aria-label="Footer">
+      <a href="#academy">Academy</a><a href="#knowledge">Knowledge</a><a href="#library">Library</a>
+      <a href="#pathways">Pathways</a><a href="#portfolio">Portfolio</a>
+    </nav>
+    <p class="muted small">Static design prototype. Public reading, no registration. Your records stay on your device.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
