@@ -400,7 +400,13 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
       );
     }),
   );
-  liveCard.append(liveChallenge, liveEvidence, liveOutput, liveActions);
+  const advanced = element("details", "advanced-check");
+  advanced.append(
+    element("summary", "", "Advanced — check a structured diagnosis (technical)"),
+    element("p", "", "For structured output from a model: paste the challenge, de-identified evidence, and the structured diagnosis. Invalid output is rejected and your draft is kept."),
+    liveChallenge, liveEvidence, liveOutput, liveActions,
+  );
+  liveCard.append(advanced);
   root.append(liveCard);
 
   // #7 peer viewpoint with per-call consent (local contract preview).
