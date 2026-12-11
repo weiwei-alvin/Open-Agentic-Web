@@ -62,18 +62,18 @@ test("site actions expose curriculum and pilot module structured data", () => {
   assert.equal(App.page.getDemo().pilotModule.id, "MOD-C01");
 });
 
-test("guided demo narrative flows shortfall -> module -> practice -> reflection -> progress", () => {
+test("example case narrative flows shortfall -> module -> practice -> reflection -> progress", () => {
   globalThis.document = new StubDocument();
   const root = new StubElement("div");
   mountGuidedDemo(root);
   const text = allText(root);
   assert.match(text, /Correct on the grammar test/);
-  assert.match(text, /Backward Design micro-module/);
-  assert.match(text, /Authentic practice task/);
-  assert.match(text, /Feedback rubric dimensions/);
+  assert.match(text, /Backward Design for Language Teachers/);
+  assert.match(text, /Practice task for your next lesson/);
+  assert.match(text, /How to judge your design/);
   assert.match(text, /Your reflection/);
   assert.match(text, /Your shortfalls and progress/);
-  assert.ok(text.indexOf("Backward Design micro-module") < text.indexOf("Your shortfalls and progress"));
+  assert.ok(text.indexOf("Backward Design for Language Teachers") < text.indexOf("Your shortfalls and progress"));
   assert.match(text, /not a ranking, certification/);
   assert.equal(GUIDED_DEMO.teacherProgress.dimensions.length >= 4, true);
 });

@@ -14,20 +14,27 @@ import {
 import { StubDocument } from "./stub_document.mjs";
 import { StubElement } from "./stub_element.mjs";
 
-test("guided demo is labelled as reconstructed illustrative data with the agreed context", async () => {
+test("example case is labelled as illustrative aggregate data with the agreed context", async () => {
   assert.equal(GUIDED_DEMO.mode, "guided-demo");
   assert.equal(GUIDED_DEMO.requiresApiKey, false);
   assert.match(GUIDED_DEMO.context, /Taiwan junior-high English/);
   assert.match(GUIDED_DEMO.context, /ages 13–15/);
   assert.match(GUIDED_DEMO.context, /CEFR A2/);
   assert.match(GUIDED_DEMO.context, /28 students/);
-  assert.match(GUIDED_DEMO.dataStatus, /reconstructed/i);
+  assert.match(GUIDED_DEMO.dataStatus, /example case/i);
   assert.match(GUIDED_DEMO.dataStatus, /illustrative/i);
 
   const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(page, /Guided demo — no API key required/);
-  assert.match(page, /Live BYOK mode/);
-  assert.match(page, /reconstructed, illustrative demo data/i);
+  assert.match(page, /Try an example case/);
+  assert.match(page, /Start a growth cycle with your own classroom evidence/);
+  assert.match(page, /Example case with illustrative aggregate data/);
+  // No demo framing in visible copy (internal ids/filenames may remain).
+  const visible = page.replace(/<script[^>]*><\/script>/g, "").replace(/\s(?:id|href|src)="[^"]*"/g, "");
+  assert.doesNotMatch(visible, /\bdemo\b/i);
+  assert.doesNotMatch(visible, /sample queries/i);
+  // Product page, not a vision/blueprint board: no mission slogans,
+  // architecture levels, system names, approval status, or internal codes.
+  assert.doesNotMatch(visible, /doctrine|blueprint|SSOT|hackathon|\bMVP\b|\bP0\b|reference implementation|System 0[1-4]|AREA-\d|DISC-\d|MOD-C01|Competency domains|pending|approval|planned/i);
 });
 
 test("baseline evidence separates aggregate observations from interpretations", () => {

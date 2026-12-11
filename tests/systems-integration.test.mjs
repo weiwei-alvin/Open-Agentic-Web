@@ -88,11 +88,20 @@ test("site actions expose learning and instructional systems", () => {
   const manifest = read("agent-manifest.json");
   for (const t of ["get_learning_system", "get_instructional_system"])
     assert.ok(manifest.actions.agentTools.includes(t), t);
+  // Public page is a service IA, not doctrine exposition: the four
+  // questions are answered by Academy/Knowledge, Pathways choices, course
+  // structure, and diagnosis/agent/peer/portfolio support.
   const html = readFileSync(new URL("index.html", root), "utf8");
-  for (const needle of ["learning-system-heading", "instructional-system-heading",
-    "knowledge consumer", "Stage 1 — Desired Results", "data-level-filter",
-    "Retrieval Practice", "evidence theatre"])
+  for (const needle of ['href="#academy"', 'href="#knowledge"', 'href="#library"',
+    'href="#pathways"', 'href="#studio"', 'href="#assessment"',
+    'href="#portfolio"', 'href="#community"', 'id="example-case-app"',
+    'id="knowledge-graph-explorer"'])
     assert.ok(html.includes(needle), needle);
+  for (const doctrine of ["System 01", "System 02", "System 03",
+    "老師們怎麼學", "我們怎麼教", "knowledge consumer",
+    "Stage 1 — Desired Results", "evidence theatre", "data-level-filter",
+    "Four guiding questions"])
+    assert.ok(!html.includes(doctrine), `doctrine leaked to public page: ${doctrine}`);
 });
 
 test("peer catalog carries system metadata and approved courses", () => {

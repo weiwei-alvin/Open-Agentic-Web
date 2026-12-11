@@ -1,5 +1,5 @@
-/* Structured growth-cycle workspace for the guided demo. */
-#guided-demo { margin-top: 2.5rem; }
+/* Structured growth-cycle workspace for the example case. */
+#example-case { margin-top: 2.5rem; }
 .workspace-steps {
   display: flex;
   flex-wrap: wrap;
@@ -29,7 +29,7 @@
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-.demo-data-status,
+.example-data-status,
 .blocked-note {
   border-left: 4px solid #b45309;
   padding-left: .75rem;

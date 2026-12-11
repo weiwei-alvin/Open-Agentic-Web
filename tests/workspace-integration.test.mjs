@@ -172,7 +172,7 @@ test("#7 peer preview/consent is per-attempt, local, and decision does not repla
   const state = confirmedState();
   const preview = controller.buildPeerPreview(state);
   assert.equal(preview.destination, "http://localhost:8080/peer/");
-  assert.match(preview.purpose, /Local contract preview only/);
+  assert.match(preview.purpose, /Nothing leaves this browser/);
   assert.match(preview.previewText, /aggregateEvidence/);
   assert.doesNotMatch(preview.previewText, /apiKey|studentName|savedCycle|draft/i);
 
@@ -208,20 +208,20 @@ test("workspace UI renders approval, validation, and peer-preview labels", async
     peerDestination: "http://localhost:8080/peer/",
   });
   const text = () => JSON.stringify(toolsRoot.querySelectorAll("p").map((node) => node.textContent));
-  assert.match(text(), /pending creator approval/);
-  assert.match(text(), /not a deployed cross-origin peer/);
-  assert.match(text(), /free-text chat replies .* are not intercepted/);
+  assert.match(text(), /Read a short course here/);
+  assert.match(text(), /Nothing leaves this browser until you consent/);
+  assert.doesNotMatch(text(), /pending|approval|contract preview|micro-module/i);
 
   const buttons = () => toolsRoot.querySelectorAll("button");
   const click = async (label) => {
     buttons().find((item) => item.textContent === label).dispatch("click");
     await new Promise((resolve) => setImmediate(resolve));
   };
-  await click("Preview peer payload");
+  await click("Preview what would be shared");
   const preview = toolsRoot.querySelectorAll("pre")[0].textContent;
   assert.match(preview, /Destination: http:\/\/localhost:8080\/peer\//);
   assert.match(preview, /Exact payload:/);
-  await click("Consent and run local peer preview");
+  await click("Consent and get the viewpoint");
   assert.match(text(), /Peer viewpoint received/);
   await click("Ignore peer viewpoint");
   assert.match(text(), /Peer viewpoint ignored/);

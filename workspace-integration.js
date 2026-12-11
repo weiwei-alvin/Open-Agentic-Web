@@ -17,7 +17,7 @@ import {
 import { createPeerViewpoint } from "./peer/peer.js";
 
 export const PEER_PURPOSE =
-  "Request an alternative diagnostic viewpoint and one practice from another teaching context. Local contract preview only — no data leaves this browser.";
+  "Request another viewpoint on this challenge and one practice from a different teaching context. Nothing leaves this browser in this preview.";
 
 function defaultDownload(filename, content, mimeType) {
   const blob = new Blob([content], { type: mimeType });
@@ -73,9 +73,9 @@ export function createWorkspaceController({
     saveGuidedDemoCycle(state) {
       const cycle = guidedDemoCycle(state);
       if (!cycle.priorityCompetencyIds.length) {
-        return { ok: false, reason: "Select a priority competency before saving this cycle." };
+        return { ok: false, reason: "Choose the skill to work on first, then save." };
       }
-      if (!confirm("Save this guided-demo growth cycle in this browser's local storage?")) {
+      if (!confirm("Save this growth cycle in this browser's local storage?")) {
         return { ok: false, reason: "Save cancelled; nothing was stored." };
       }
       return App.page.saveGrowthCycle(cycle, { confirmed: true });
@@ -122,10 +122,10 @@ export function createWorkspaceController({
       const tagged = (modules || []).filter((mod) => mod.competencyIds.includes(competencyId));
       const candidate = tagged.find((mod) => mod.status === "approved") || tagged[0];
       if (!candidate) {
-        return { ok: false, reason: `No micro-module is tagged for competency ${competencyId || "(none selected)"}.` };
+        return { ok: false, reason: "No short course matches that skill yet. Try another skill." };
       }
       if (candidate.status !== "approved") {
-        return { ok: false, reason: `Micro-module is not approved: ${candidate.id}. Pending modules are for creator review only and cannot be recommended.` };
+        return { ok: false, reason: "That course is not available yet. Choose another skill." };
       }
       return App.page.createMicroLearningPath({ moduleId: candidate.id, competencyId, experiment });
     },
@@ -205,19 +205,20 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
 
   // #6 persistence controls.
   const persistenceCard = element("section", "workspace-card");
+  persistenceCard.id = "portfolio";
   persistenceCard.append(
-    element("h3", "", "Saved cycle, export, and deletion"),
+    element("h3", "", "Portfolio — saved cycles, export, and deletion"),
     element(
       "p",
       "",
       controller.savedCycle
-        ? `A saved cycle was reloaded from this browser (saved ${controller.savedCycle.savedAt || "earlier"}). Guided-demo decisions are restored where compatible.`
+        ? `A saved cycle was reloaded from this browser (saved ${controller.savedCycle.savedAt || "earlier"}). Your earlier decisions are restored where compatible.`
         : "No saved cycle in this browser yet. Saving asks for confirmation first; API keys and identifiers are excluded.",
     ),
   );
   const persistenceActions = element("div", "workspace-actions");
   persistenceActions.append(
-    button("Save guided-demo cycle", () => {
+    button("Save growth cycle", () => {
       const result = controller.saveGuidedDemoCycle(getGuidedState());
       say(result.ok ? "Growth cycle saved in this browser." : result.reason);
     }),
@@ -240,7 +241,8 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
 
   // #5 resource library, approval gate visible.
   const resourceCard = element("section", "workspace-card");
-  resourceCard.append(element("h3", "", "Original micro-learning modules"));
+  resourceCard.id = "library";
+  resourceCard.append(element("h3", "", "Library — short courses you can read now"));
   const resourceBody = element("div");
   resourceCard.append(resourceBody);
   root.append(resourceCard);
@@ -250,24 +252,18 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
     const { status: libraryStatus, library } = controller.resourceLibrary();
     if (!libraryStatus.loaded) {
       resourceBody.append(
-        element("p", "blocked-note", "Resource library is not loaded yet, or failed validation. No resource can be recommended."),
+        element("p", "blocked-note", "Short courses could not be loaded. Please reload the page."),
       );
       return;
     }
-    resourceBody.append(
-      element(
-        "p",
-        "blocked-note",
-        `${libraryStatus.total} external candidate resources loaded; ${libraryStatus.approved} approved for reuse, ${libraryStatus.pendingHumanApproval} pending creator approval. External resources are reference-only and are not the learning path; approval of OEW modules does not approve external reuse. Fifteen-domain coverage is incomplete; uncovered domains: ${(libraryStatus.coverage?.uncoveredDomainIds || []).join(", ") || "none"}.`,
-      ),
-    );
+    resourceBody.append(element("p", "", "Read a short course here, then do its practice task in your next lesson. Further-reading links are at the end of each course."));
     const list = element("ul");
     for (const resource of library.resources) {
       list.append(
         element(
           "li",
           "",
-          `${resource.title} — ${resource.publisher}, ${resource.estimatedMinutes} min, ${resource.costStatus}, status: ${resource.approvalStatus}`,
+          `${resource.title} — ${resource.publisher}, about ${resource.estimatedMinutes} min`,
         ),
       );
     }
@@ -275,20 +271,13 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
 
     // Original OEW micro-modules: full content readable in-page, offline.
     const micro = controller.microModules();
-    resourceBody.append(
-      element("h4", "", "Read a micro-module in this page"),
-      element(
-        "p",
-        "blocked-note",
-        `${micro.status.total} original OEW micro-modules; ${micro.status.approved} creator-approved and eligible for learning paths, ${micro.status.pendingHumanApproval} pending creator approval. Future pending modules are readable for review but cannot be recommended. External links are reference-only.`,
-      ),
-    );
+    resourceBody.append(element("h4", "", "Short courses"));
     const detail = element("article", "micro-module-detail");
     const moduleList = element("ul");
     for (const mod of micro.modules || []) {
       const item = element("li");
       item.append(
-        element("span", "", `${mod.title} — ${mod.domainId}, ${mod.estimatedMinutes} min, status: ${mod.status} `),
+        element("span", "", `${mod.title} — about ${mod.estimatedMinutes} min `),
         button(`Read: ${mod.title}`, () => {
           const result = controller.microModules({ id: mod.id });
           detail.replaceChildren();
@@ -299,7 +288,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
           const m = result.module;
           detail.append(
             element("h4", "", m.title),
-            element("p", "", `${m.domainId} · ${m.estimatedMinutes} min · status: ${m.status}`),
+            element("p", "", `About ${m.estimatedMinutes} minutes`),
             element("p", "", `Essential question: ${m.essentialQuestion}`),
             element("h5", "", "Learning outcomes"),
           );
@@ -328,7 +317,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
           detail.append(indicators, element("h5", "", "Reflection questions"));
           const reflections = element("ul");
           for (const question of m.reflectionQuestions) reflections.append(element("li", "", question));
-          detail.append(reflections, element("h5", "", "References (reference-only)"));
+          detail.append(reflections, element("h5", "", "Further reading"));
           const refs = element("ul");
           for (const ref of m.references) {
             const li = element("li");
@@ -336,7 +325,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
             link.href = ref.url;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            li.append(link, element("span", "", ` (reference-only; licence: ${ref.licenseStatus})`));
+            li.append(link);
             refs.append(li);
           }
           detail.append(refs);
@@ -347,7 +336,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
     resourceBody.append(moduleList, detail);
     const actions = element("div", "workspace-actions");
     actions.append(
-      button("Generate learning path from micro-modules", () => {
+      button("Build my learning path", () => {
         const state = getGuidedState();
         const result = controller.tryLearningPath({
           competencyId: state.priorityCompetencyId,
@@ -374,16 +363,17 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
 
   // #4 live diagnosis validation seam.
   const liveCard = element("section", "workspace-card");
+  liveCard.id = "assessment";
   liveCard.append(
-    element("h3", "", "Live BYOK diagnosis validation"),
+    element("h3", "", "Assessment — check a diagnosis before you use it"),
     element(
       "p",
       "",
-      "Live mode starts blank and stays separate from the guided demo. Paste structured diagnosis JSON from a live model here to validate it before it can enter a cycle; invalid output is rejected and your draft is preserved. Note: free-text chat replies in the assistant below are not intercepted by this validator — only structured output submitted here or through the draft/save site actions is checked.",
+      "Got a diagnosis from the assistant? Paste it here to check it before it enters your cycle. Anything invalid is rejected and your draft is kept.",
     ),
   );
   const liveChallenge = element("textarea");
-  liveChallenge.setAttribute("aria-label", "Live challenge (blank, separate from demo)");
+  liveChallenge.setAttribute("aria-label", "Your teaching challenge (blank, separate from the example case)");
   liveChallenge.placeholder = "Your real de-identified challenge";
   const liveEvidence = element("textarea");
   liveEvidence.setAttribute("aria-label", "Live baseline evidence");
@@ -394,15 +384,15 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
   liveOutput.rows = 6;
   const liveActions = element("div", "workspace-actions");
   liveActions.append(
-    button("Validate live diagnosis", () => {
+    button("Check this diagnosis", () => {
       const result = controller.submitLiveDiagnosis(
         { challenge: liveChallenge.value, evidenceSummary: liveEvidence.value },
         liveOutput.value,
       );
       say(
         result.ok
-          ? `Live diagnosis accepted: ${result.liveDiagnosis.diagnosis.hypotheses.length} hypothesis(es) passed structured validation.`
-          : `Live diagnosis rejected and not added to any cycle: ${result.errors.map((e) => e.message).join(" ")} Your draft above is preserved.`,
+          ? `Diagnosis checked: ${result.liveDiagnosis.diagnosis.hypotheses.length} hypothesis(es) are ready to review.`
+          : `This diagnosis was not added: ${result.errors.map((e) => e.message).join(" ")} Your draft above is kept.`,
       );
     }),
   );
@@ -411,12 +401,13 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
 
   // #7 peer viewpoint with per-call consent (local contract preview).
   const peerCard = element("section", "workspace-card");
+  peerCard.id = "community";
   peerCard.append(
-    element("h3", "", "Peer viewpoint (local contract preview)"),
+    element("h3", "", "Community — get another viewpoint"),
     element(
       "p",
       "blocked-note",
-      "This preview runs the peer skeleton locally in your browser. It is not a deployed cross-origin peer site, and no payload leaves this browser. Preview shows the exact destination, purpose, and payload; consent is asked per attempt and consumed by that attempt.",
+      "See exactly what would be shared before anything is sent. Nothing leaves this browser until you consent, and consent covers one attempt only.",
     ),
   );
   const peerPreviewBox = element("pre", "peer-preview", "No payload previewed yet.");
@@ -426,16 +417,16 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
   peerEdit.placeholder = "Edit the peer viewpoint here before choosing “Save edited viewpoint”.";
   const peerActions = element("div", "workspace-actions");
   peerActions.append(
-    button("Preview peer payload", () => {
+    button("Preview what would be shared", () => {
       try {
         const preview = controller.buildPeerPreview(getGuidedState());
         peerPreviewBox.textContent = `Destination: ${preview.destination}\nPurpose: ${preview.purpose}\nExact payload:\n${preview.previewText}`;
-        say("Peer payload previewed. Nothing has been sent; consent is still required.");
+        say("Preview ready. Nothing has been sent; consent is still required.");
       } catch (error) {
-        say(`Peer preview blocked: ${error.message}`);
+        say(`Could not prepare the preview: ${error.message}`);
       }
     }),
-    button("Consent and run local peer preview", async () => {
+    button("Consent and get the viewpoint", async () => {
       const result = await controller.executePeerCall(getGuidedState());
       if (!result.ok) {
         say(`${result.error} Your draft is preserved; preview again for a new attempt.`);
@@ -476,7 +467,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
 }
 
 export async function bootWorkspace({
-  guidedRoot = document.querySelector("#guided-demo-app"),
+  guidedRoot = document.querySelector("#example-case-app"),
   toolsRoot = document.querySelector("#workspace-tools"),
   storage = null,
   confirm = (message) => window.confirm(message),
@@ -531,9 +522,9 @@ export async function bootWorkspace({
     const collection = await loadMicroModules();
     const result = controller.setMicroModules(collection);
     tools?.renderResources();
-    if (!result.ok) tools?.say(`Micro-modules failed validation: ${result.errors.join(" ")}`);
+    if (!result.ok) tools?.say("Short courses could not be loaded. Please reload the page.");
   } catch (error) {
-    tools?.say(`Micro-modules could not be loaded: ${error.message}. No micro-module can be recommended.`);
+    tools?.say("Short courses could not be loaded. Please reload the page.");
   }
   return { controller, guided, tools };
 }
