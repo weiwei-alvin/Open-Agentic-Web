@@ -46,6 +46,7 @@ Site actions exposed as `website_*` tools:
 | `get_growth_cycle_state` | read | Current draft, saved cycle, and version |
 | `get_competency_framework` | read | Public RS-001 fifteen-domain (D01–D15), 45-competency framework |
 | `get_curriculum_map` | read | Five-layer curriculum map, D01–D15, P0 path |
+| `get_core_disciplines` | read | Sixteen core disciplines (L2) under four knowledge areas (L1), D01–D15 mapping, L3–L6 hierarchy |
 | `get_pilot_module` | read | MOD-C01 Backward Design pilot module |
 | `get_demo_growth_cycle` | read | Public de-identified demo cycle |
 | `set_growth_cycle_draft` | write | Replace the in-page draft; does not save permanently |
@@ -58,13 +59,15 @@ Other agent websites can call this network and receive only the bridge-shared pu
 `workspace-integration.js` wires the isolated modules into the guided-demo workspace:
 
 - **Persistence (#6):** save with explicit confirmation, reload/restore guided-demo decisions on boot, Markdown/JSON export downloads, delete-all with confirmation. API keys and identifiers are sanitized out.
-- **Resources (#5):** `resources.json` is fetched and validated against the framework and shown in the UI. All 14 resources are currently `pending-human-approval`; they are review-only, cannot be recommended, and learning-path generation refuses them until the creator approves each one. Remapped to the fifteen-domain framework, coverage is incomplete: D03, D04, D06, D09, and D13 have no candidate resource yet. No new site action was added, to avoid hand-editing the generated manifest.
+- **Micro-modules (#5):** the 14 candidate resources were rewritten as original OEW micro-learning modules in `micro-modules.json` (batches in `modules/`), readable in-page with no external fetch; external sources are reference-only links. All 14 modules are creator-approved (2026-12-11) and eligible for learning paths; external resources remain pending/reference-only and are not approved for reuse. Future pending modules are refused by the approval gate. `get_micro_modules` is a public read shared through the bridge. Coverage gaps remain: D03, D04, D06, D09, D13.
 - **Live diagnosis validation (#4):** structured diagnosis JSON submitted in the workspace panel, or via the `diagnosis` field of the draft/save site actions, is validated (approved competency IDs, approved-only resource IDs, no citations, no numeric confidence) before entering a cycle; invalid output is rejected with the draft preserved. Limitation: the copied runtime exposes no model-output interception hook, so free-text chat replies are not validated — only structured output at those seams is. Live provider verification with a real key is still outstanding.
 - **Peer viewpoint (#7):** exact payload/destination/purpose preview, per-attempt consent that is consumed by the attempt, and accept/edit/ignore UI. Transport currently runs the `peer/` skeleton locally in the browser and is labelled a local contract preview; no payload leaves the browser. A deployed cross-origin peer with CORS/agent-network proof is still outstanding.
 
 ## Curriculum P0
 
-`curriculum-map.json` maps five layers (Foundation/Core/Applied/Specialization/Advanced) across D01–D15 with prerequisites and a highlighted P0 path. `backward-design-module.json` is the complete MOD-C01 pilot module (pending human approval), connected to the grammar selected-response/free-writing demo: diagnosis shortfall -> module -> authentic practice task -> feedback/reflection -> dimension-level progress. Human-readable versions: `docs/curriculum-map.md` and `docs/modules/backward-design-for-language-teachers.md`.
+`curriculum-map.json` maps five layers (Foundation/Core/Applied/Specialization/Advanced) across D01–D15 with prerequisites and a highlighted P0 path. `backward-design-module.json` is the complete MOD-C01 pilot module (creator-approved 2026-12-11), connected to the grammar selected-response/free-writing demo: diagnosis shortfall -> module -> authentic practice task -> feedback/reflection -> dimension-level progress. Human-readable versions: `docs/curriculum-map.md` and `docs/modules/backward-design-for-language-teachers.md`.
+
+`core-disciplines.json` is the foundation layer under the curriculum map: four L1 knowledge areas and sixteen L2 core disciplines (DISC-01..DISC-16, structure and content creator-approved 2026-12-11), each mapped to D01–D15 competency domains (cross-cutting layer, not a hierarchy level). Data hierarchy: L1 Domain > L2 Discipline > L3 Module > L4 Course > L5 Unit > L6 Knowledge Node; MOD-C01 is the L4 Backward Design course under DISC-09, and the 14 micro-modules are classified as L4 courses. Human-readable version: `docs/core-disciplines.md`. System 01 (Curriculum System): the 16 disciplines are a knowledge skeleton, not a fixed course order; `knowledge-graph.json` holds 48 L6 knowledge nodes stored once and referenced across disciplines/competencies/courses with 42 typed edges, and the competency framework is the system core, not the course catalog. Doctrine: `docs/system-01-curriculum-system.md`.
 
 ## Key files
 

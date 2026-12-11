@@ -38,7 +38,9 @@ An external agent can, without any key or private data:
    recommend them or imply reuse rights.
 
 Catalog snapshot is rebuilt with `node peer/build-catalog.mjs` from
-`competency-framework.json`, `resources.json`, `curriculum-map.json` (module
+`competency-framework.json`, `resources.json`, `micro-modules.json` (14 original
+micro-modules, creator-approved 2026-12-11, reference-only external links),
+`curriculum-map.json` (module
 hook: included automatically when present), and `demo-growth-cycle.json`.
 Rebuild and redeploy the peer whenever those files change; the snapshot
 `generatedAt` field makes staleness visible.
@@ -137,7 +139,7 @@ These are parent-owned edits; they were not made in this work package.
   Model output must still pass `validatePeerResponse` before display.
 - Catalog is a snapshot; it can drift from main-site JSON until rebuilt and
   redeployed. `generatedAt` must be checked during verification.
-- All 14 resources remain pending human approval with unverified licences;
+- 14 external resources remain pending human approval for reuse (reference-only); 14 original micro-modules and the pilot are creator-approved 2026-12-11;
   discovery must keep them review-only.
 - Main-site partner configuration and transport wiring are not yet applied
   (see above); until then the main site cannot call the public peer.

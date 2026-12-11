@@ -78,7 +78,12 @@
       "get_competency_framework",
       "get_demo_growth_cycle",
       "get_curriculum_map",
+      "get_core_disciplines",
+      "get_knowledge_graph",
+      "get_learning_system",
+      "get_instructional_system",
       "get_pilot_module",
+      "get_micro_modules",
       "set_growth_cycle_draft",
       "save_growth_cycle"
     ]

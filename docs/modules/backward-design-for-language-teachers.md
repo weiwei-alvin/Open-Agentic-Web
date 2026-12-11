@@ -2,7 +2,7 @@
 
 - Module ID: MOD-C01
 - Version: 0.1.0
-- Status: pilot-pending-human-approval
+- Status: approved (creator, 2026-12-11)
 - Layer: core
 - Estimated time: 40 minutes
 - Target competencies: d05-curriculum-design.backward-design, d05-curriculum-design.curriculum-alignment, d06-instructional-design.task-design, d06-instructional-design.scaffolding, d10-assessment-and-feedback.assessment-alignment, d10-assessment-and-feedback.formative-assessment
@@ -109,7 +109,7 @@ Choose one dimension with the clearest shortfall, redesign only that element for
 - Cambridge University Press & Assessment. Formative assessment kit. https://www.cambridgeenglish.org/latinamerica/images/637019-end-of-year-celebration-and-formative-assessment-kit-2021.pdf License/use: See source document; pending-human-approval in resources.json.
 
 ## Licensing
-Module text is OEW-authored for this pilot and pending human approval before formal publication. Third-party references are cited, not reproduced; linked resources retain their own licenses and pending-human-approval status.
+Module text is OEW-authored and creator-approved 2026-12-11 for formal publication. Third-party references are cited, not reproduced; linked resources retain their own licenses and pending-human-approval status.
 
 ## Version history
-- 0.1.0 (2026-12-11): Pilot module created for Master Plan P0 curriculum gap; pending human approval.
+- 0.1.0 (2026-12-11): Pilot module created for Master Plan P0 curriculum gap; creator-approved 2026-12-11.

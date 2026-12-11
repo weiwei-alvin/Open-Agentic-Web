@@ -3,8 +3,10 @@
 export const CURRICULUM_MAP = {
   id: "oew-curriculum-map",
   version: "0.1.0",
-  status: "pilot-pending-human-approval",
-  approvalStatus: "pending-human-approval",
+  status: "approved",
+  approvalStatus: "approved",
+  approvedAt: "2026-12-11",
+  approvedBy: "creator",
   layers: [
     { id: "foundation", name: "Foundation", domainCodes: ["D01", "D02", "D03", "D04"] },
     { id: "core", name: "Core Professional Competencies", domainCodes: ["D05", "D06", "D07", "D08", "D10"] },
@@ -17,14 +19,24 @@ export const CURRICULUM_MAP = {
   p0Narrative:
     "Diagnosis shortfall (grammar selected-response vs free-writing gap) -> Backward Design micro-module (MOD-C01) -> authentic practice task -> feedback/reflection -> dimension-level progress view. No teacher ranking.",
   dataUrl: "curriculum-map.json",
+  coreDisciplines: {
+    id: "oew-core-disciplines",
+    dataUrl: "core-disciplines.json",
+    role: "Foundation layer: L1 knowledge areas and L2 core disciplines (DISC-01..DISC-16); D01-D15 are the cross-cutting competency layer.",
+    hierarchy: "L1 Domain > L2 Discipline > L3 Module > L4 Course > L5 Unit > L6 Knowledge Node",
+    knowledgeAreaIds: ["AREA-01", "AREA-02", "AREA-03", "AREA-04"],
+    disciplineIds: ["DISC-01","DISC-02","DISC-03","DISC-04","DISC-05","DISC-06","DISC-07","DISC-08","DISC-09","DISC-10","DISC-11","DISC-12","DISC-13","DISC-14","DISC-15","DISC-16"],
+  },
 };
 
 export const PILOT_MODULE = {
   id: "MOD-C01",
   title: "Backward Design for Language Teachers",
   version: "0.1.0",
-  status: "pilot-pending-human-approval",
-  approvalStatus: "pending-human-approval",
+  status: "approved",
+  approvalStatus: "approved",
+  approvedAt: "2026-12-11",
+  approvedBy: "creator",
   layer: "core",
   estimatedMinutes: 40,
   access: "public-static-json",
@@ -68,5 +80,5 @@ export const PILOT_MODULE = {
     { id: "assessment-evidence-cambridge-formative-assessment-kit", url: "https://www.cambridgeenglish.org/latinamerica/images/637019-end-of-year-celebration-and-formative-assessment-kit-2021.pdf", approvalStatus: "pending-human-approval" },
   ],
   licensing:
-    "Module text is OEW-authored for this pilot and pending human approval. Third-party references are cited, not reproduced.",
+    "Module text is OEW-authored and creator-approved 2026-12-11. Third-party references are cited reference-only, not reproduced.",
 };

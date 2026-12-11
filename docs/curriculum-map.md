@@ -1,6 +1,6 @@
 # Open Educator Web Curriculum Map
 
-Status: pilot, pending human approval. Framework: fifteen domains D01–D15.
+Status: creator-approved 2026-12-11. Framework: fifteen domains D01–D15.
 
 ## Layers
 

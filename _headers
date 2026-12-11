@@ -22,3 +22,13 @@
   Access-Control-Allow-Origin: *
 /demo-growth-cycle.json
   Access-Control-Allow-Origin: *
+/micro-modules.json
+  Access-Control-Allow-Origin: *
+/core-disciplines.json
+  Access-Control-Allow-Origin: *
+/knowledge-graph.json
+  Access-Control-Allow-Origin: *
+/learning-system.json
+  Access-Control-Allow-Origin: *
+/instructional-system.json
+  Access-Control-Allow-Origin: *
