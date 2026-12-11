@@ -8,8 +8,8 @@
   "role": "reference-implementation",
   "doctrine": {
     "statementZh": "Backward Design 不只是一門課，而是驗證整套平台教育架構是否可行的原型（Reference Implementation）。",
-    "scalingRuleZh": "只有當這門課的知識架構、學習流程、教學設計及支援工具都能有效運作，才將相同架構擴展到其他課程；避免在教育設計尚未成熟之前大量製作 16 門學科教材。",
-    "antiPatternZh": "先量產 16 學科教材、再回頭補教學設計與支援工具。"
+    "scalingRuleZh": "只有當這門課的知識架構、學習流程、教學設計及支援工具都能有效運作，才將相同架構擴展到其他課程；避免在教育設計尚未成熟之前大量製作 21 門學科教材。",
+    "antiPatternZh": "先量產 21 學科教材、再回頭補教學設計與支援工具。"
   },
   "course": {
     "courseId": "MOD-C01",

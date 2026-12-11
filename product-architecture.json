@@ -104,10 +104,10 @@
       "id": "academy",
       "titleEn": "Academy",
       "titleZh": "專業課程",
-      "scopeZh": "16 門核心學科與專業分流",
+      "scopeZh": "21 門核心學科與專業分流",
       "status": "partial",
       "currentAssets": [
-        "core-disciplines.json（16 學科）",
+        "core-disciplines.json（21 學科）",
         "curriculum-map.json",
         "micro-modules.json（14 微模組）",
         "backward-design-module.json"
