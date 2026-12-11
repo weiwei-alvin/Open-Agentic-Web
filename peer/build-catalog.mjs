@@ -20,16 +20,27 @@ const curriculum = existsSync(new URL("curriculum-map.json", root))
   ? await readJson("curriculum-map.json")
   : null;
 
+const microModules = existsSync(new URL("micro-modules.json", root))
+  ? await readJson("micro-modules.json")
+  : null;
+
 const moduleFiles = existsSync(new URL("backward-design-module.json", root))
   ? [await readJson("backward-design-module.json")]
   : [];
+
+const systems = [];
+for (const [file, dataUrl] of [["learning-system.json", "learning-system.json"], ["instructional-system.json", "instructional-system.json"]]) {
+  if (existsSync(new URL(file, root))) systems.push({ ...(await readJson(file)), dataUrl });
+}
 
 const catalog = buildPublicCatalog({
   framework,
   resources,
   curriculum,
   moduleFiles,
+  microModules,
   demo,
+  systems,
   generatedAt: new Date().toISOString(),
 });
 await writeFile(
@@ -37,5 +48,5 @@ await writeFile(
   `${JSON.stringify(catalog, null, 2)}\n`,
 );
 console.log(
-  `Wrote peer/public-catalog.json: ${catalog.counts.modules} modules, ${catalog.counts.resources} resources (${catalog.counts.approvedResources} approved, ${catalog.counts.pendingResources} pending).`,
+  `Wrote peer/public-catalog.json: ${catalog.counts.modules} modules, ${catalog.counts.microModules} micro-modules (${catalog.counts.approvedMicroModules} approved, ${catalog.counts.pendingMicroModules} pending), ${catalog.counts.resources} resources (${catalog.counts.approvedResources} approved, ${catalog.counts.pendingResources} pending).`,
 );

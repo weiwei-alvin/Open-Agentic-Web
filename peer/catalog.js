@@ -33,7 +33,7 @@ export const PEER_CONTRACT = Object.freeze({
   ],
 });
 
-export function buildPublicCatalog({ framework, resources, curriculum = null, moduleFiles = [], demo = null, generatedAt }) {
+export function buildPublicCatalog({ framework, resources, curriculum = null, moduleFiles = [], microModules = null, demo = null, systems = [], generatedAt }) {
   const frameworkEntry = {
     kind: "competency-framework",
     id: framework.id,
@@ -126,8 +126,8 @@ export function buildPublicCatalog({ framework, resources, curriculum = null, mo
         provenance: m.licensing,
       },
       license: {
-        status: "oew-original-pending-approval",
-        name: "CC BY 4.0 (proposed, pending human approval)",
+        status: m.approvalStatus === "approved" ? "oew-original-approved" : "oew-original-pending-approval",
+        name: m.approvalStatus === "approved" ? "CC BY 4.0 (proposed)" : "CC BY 4.0 (proposed, pending human approval)",
         note: m.licensing,
       },
     };
@@ -136,7 +136,56 @@ export function buildPublicCatalog({ framework, resources, curriculum = null, mo
     else moduleEntries.push(enriched);
   }
 
-  const entries = [frameworkEntry, ...moduleEntries, ...resourceEntries];
+  const microModuleEntries = (microModules?.modules || []).map((m) => ({
+    kind: "micro-module",
+    id: m.id,
+    resourceId: m.resourceId,
+    title: m.title,
+    domainId: m.domainId,
+    competencyIds: m.competencyIds,
+    estimatedMinutes: m.estimatedMinutes,
+    status: m.status,
+    approvalStatus: m.status,
+    learningOutcomes: m.learningOutcomes,
+    knowledgeNodeIds: m.knowledgeNodeIds || [],
+    presentationLevels: m.presentationLevels || null,
+    source: {
+      publisher: "Open Educator Web",
+      url: "https://open-educator-web.pages.dev/micro-modules.json",
+      provenance: microModules.licensing,
+    },
+    license: {
+      status: m.status === "approved" ? "oew-original-approved" : "oew-original-pending-approval",
+      name: m.status === "approved" ? "CC BY 4.0 (proposed)" : "CC BY 4.0 (proposed, pending human approval)",
+      note: m.status === "approved"
+        ? "Original OEW module content, creator-approved 2026-12-11 and eligible for recommendation. External references are reference-only; external reuse is not approved."
+        : "Original OEW module content; pending modules are discoverable for review only and must not be recommended. External references are reference-only.",
+    },
+    references: m.references,
+  }));
+
+  const systemEntries = (systems || []).map((sys) => ({
+    kind: "oew-system",
+    id: sys.id,
+    system: sys.system,
+    titleZh: sys.titleZh,
+    titleEn: sys.titleEn,
+    question: sys.question,
+    status: sys.status,
+    version: sys.version,
+    source: {
+      publisher: "Open Educator Web",
+      url: `https://open-educator-web.pages.dev/${sys.dataUrl}`,
+      provenance: sys.licensing,
+    },
+    license: {
+      status: "oew-original-pending-approval",
+      name: "CC BY 4.0 (proposed, pending human approval)",
+      note: "System doctrine is original OEW writing; creator-approved courses may be recommended, future pending courses remain review-only.",
+    },
+  }));
+
+  const entries = [frameworkEntry, ...systemEntries, ...moduleEntries, ...microModuleEntries, ...resourceEntries];
   if (demo) {
     entries.push({
       kind: "demo-growth-cycle",
@@ -168,6 +217,10 @@ export function buildPublicCatalog({ framework, resources, curriculum = null, mo
       resources: resourceEntries.length,
       approvedResources: resourceEntries.filter((r) => r.approvalStatus === "approved").length,
       pendingResources: resourceEntries.filter((r) => r.approvalStatus !== "approved").length,
+      microModules: microModuleEntries.length,
+      approvedMicroModules: microModuleEntries.filter((m) => m.status === "approved").length,
+      pendingMicroModules: microModuleEntries.filter((m) => m.status !== "approved").length,
+      systems: systemEntries.length,
     },
     entries,
   };
