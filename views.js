@@ -13,8 +13,13 @@ export const WORKSPACE_IDS = new Set([
   "assistant",
 ]);
 
+export function safeHashId(hash = "") {
+  const raw = String(hash).replace(/^#/, "");
+  try { return decodeURIComponent(raw); } catch { return ""; }
+}
+
 export function routeForHash(hash = "") {
-  const id = decodeURIComponent(String(hash).replace(/^#/, ""));
+  const id = safeHashId(hash);
   if (id.startsWith("course=")) return "workspace";
   if (WORKSPACE_IDS.has(id)) return "workspace";
   return "home";
@@ -30,7 +35,7 @@ export function mountViews(doc = document, win = window) {
     workspace.hidden = route !== "workspace";
     doc.body.dataset.view = route;
     if (scroll) {
-      const id = decodeURIComponent(win.location.hash.replace(/^#/, ""));
+      const id = safeHashId(win.location.hash);
       const target = id && !id.startsWith("course=") ? doc.getElementById(id) : null;
       if (target) target.scrollIntoView?.({ block: "start" });
       else win.scrollTo?.(0, 0);
@@ -39,6 +44,10 @@ export function mountViews(doc = document, win = window) {
   }
   win.addEventListener("hashchange", () => apply(true));
   apply(false);
+  // An initial deep link can point at workspace content mounted after this module.
+  win.addEventListener("load", () => {
+    if (win.location.hash && !safeHashId(win.location.hash).startsWith("course=")) apply(true);
+  }, { once: true });
   return { apply };
 }
 

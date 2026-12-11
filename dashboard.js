@@ -191,5 +191,13 @@ export function mountDashboard(root, {
 }
 
 if (typeof window !== "undefined") {
-  mountDashboard(document.querySelector("#portfolio-dashboard"));
+  const dashboard = mountDashboard(document.querySelector("#portfolio-dashboard"));
+  // Refresh when entering the dashboard, including same-tab changes.
+  function refreshPortfolio() {
+    if (window.location.hash === "#portfolio") dashboard?.refresh();
+  }
+  window.addEventListener("hashchange", refreshPortfolio);
+  window.addEventListener("storage", refreshPortfolio);
+  window.addEventListener("oew:records-changed", refreshPortfolio);
+
 }

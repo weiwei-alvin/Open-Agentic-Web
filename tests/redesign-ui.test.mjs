@@ -42,8 +42,13 @@ test("existing functionality anchors preserved", async () => {
 test("hero: editorial photo, exactly two primary actions, mission small", async () => {
   const page = await read("index.html");
   const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('id="start"'));
-  assert.match(hero, /hero-image/);
-  assert.match(hero, /srcset="assets\/hero-teacher-960\.jpg 960w/);
+  assert.match(hero, /id="hero-image"/);
+  assert.match(page, /src="hero-image.js"/);
+  const imageScript = await read("hero-image.js");
+  const jpeg = imageScript.match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/);
+  assert.ok(jpeg, "hero has a local JPEG payload");
+  const bytes = Buffer.from(jpeg[1], "base64");
+  assert.deepEqual([...bytes.subarray(0, 3)], [255, 216, 255]);
   assert.match(hero, /alt="A teacher reflecting/);
   assert.equal((hero.match(/class="btn/g) || []).length, 2, "only two hero actions");
   assert.match(hero, /href="#start">Start your growth journey/);

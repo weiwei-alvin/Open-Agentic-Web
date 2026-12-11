@@ -524,7 +524,10 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     learningPath.type = "button";
     learningPath.disabled = !canGenerateLearningPath(state);
     learningPath.addEventListener("click", () => {
-      render("Diagnosis confirmed. Learning-path generation is the next step in the growth cycle.");
+      if (!canGenerateLearningPath(state)) return;
+      state = { ...state, wizardStep: 2 };
+      focusStepHeading = true;
+      render();
     });
     actions.append(confirm, learningPath);
     confirmation.append(actions);
@@ -535,6 +538,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
 
     const journey = element("section", "workspace-card curriculum-journey");
     journey.append(
+      element("p", "notice", "Your diagnosis is confirmed. This example includes a curated learning path and a practice task."),
       element("h3", "", "Next: a short course and a practice task"),
       element("p", "", `${PILOT_MODULE.title} — about ${PILOT_MODULE.estimatedMinutes} minutes. Design one unit, try it in class, and compare the new evidence with your baseline.`),
       element("h4", "", "What you will be able to do"),

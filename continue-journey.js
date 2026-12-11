@@ -56,7 +56,7 @@ export function buildContinueJourney({ cycles = [], courseProgress = {}, studioD
     });
   }
 
-  if (wizardDraft) {
+  if (wizardDraft && Number(wizardDraft.wizardStep) > 0) {
     const step = Number.isInteger(wizardDraft.wizardStep)
       ? Math.min(4, Math.max(0, wizardDraft.wizardStep))
       : 0;
@@ -89,6 +89,11 @@ export function mountContinueJourney(root, { storage = globalThis.localStorage }
   const section = root.closest("section") || root;
   function render() {
     const cards = buildContinueJourney(readJourneyRecords(storage));
+    const primary = document.querySelector(".hero-cta .btn-primary");
+    if (primary) {
+      primary.href = cards.length ? "#continue" : "#start";
+      primary.textContent = cards.length ? "Continue your growth journey" : "Start your growth journey";
+    }
     if (!cards.length) {
       section.hidden = true;
       root.replaceChildren();
@@ -116,6 +121,8 @@ export function mountContinueJourney(root, { storage = globalThis.localStorage }
   if (typeof window !== "undefined") {
     window.addEventListener("hashchange", render);
     window.addEventListener("focus", render);
+    window.addEventListener("storage", render);
+    window.addEventListener("oew:records-changed", render);
   }
   return { render };
 }
