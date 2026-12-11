@@ -25,9 +25,12 @@ test("lean homepage separates courses, growth model and philosophy", async () =>
   const { routeForHash } = await import("../views.js");
   for (const hash of ["", "#top", "#start", "#case-of-week", "#continue"])
     assert.equal(routeForHash(hash), "home", hash);
-  for (const hash of ["#featured", "#growth-cycle", "#academy", "#find", "#diagnostic", "#example-case", "#library",
-    "#assessment", "#community", "#studio", "#assistant", "#course=backward-design-for-language-teachers"])
-    assert.equal(routeForHash(hash), "workspace", hash);
+  for (const [hash, page] of Object.entries({
+    "#featured":"academy", "#growth-cycle":"pathways", "#academy":"academy", "#find":"academy",
+    "#diagnostic":"diagnostic", "#example-case":"pathways", "#library":"library", "#assessment":"assessment",
+    "#community":"community", "#studio":"studio", "#assistant":"assistant",
+    "#course=backward-design-for-language-teachers":"course", "#portfolio-tools":"portfolio",
+  })) assert.equal(routeForHash(hash), page, hash);
   assert.equal(routeForHash("#about"), "about");
   assert.equal(routeForHash("#philosophy"), "about");
 });

@@ -622,7 +622,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     const back = element("button", "", "Back");
     back.type = "button"; back.disabled = step === 0;
     back.addEventListener("click", () => { state = { ...state, wizardStep: step - 1 }; focusStepHeading = true; render(); });
-    const next = element("button", "", step === WIZARD_STEPS.length - 1 ? "Finish — review and save below" : "Next");
+    const next = element("button", "", step === WIZARD_STEPS.length - 1 ? "Finish — review and save in Portfolio" : "Next");
     next.type = "button"; next.disabled = Boolean(stepError);
     next.addEventListener("click", () => {
       if (step < WIZARD_STEPS.length - 1) {
@@ -630,7 +630,8 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
         focusStepHeading = true;
         render();
       } else {
-        render("Cycle complete. Save it from your Portfolio tools below to keep it in this browser.");
+        render("Cycle complete. Save it from your Portfolio to keep it in this browser.");
+        if (typeof window !== "undefined") window.location.hash = "portfolio-tools";
       }
     });
     nav.append(back, next);

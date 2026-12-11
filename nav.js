@@ -35,7 +35,7 @@ if (menuBtn && siteNav) {
 }
 const navLinks = [...document.querySelectorAll('#siteNav a[href^="#"]')];
 const byId = new Map(navLinks.map(a => [a.getAttribute("href").slice(1), a]));
-const aliases = { featured: "academy", find: "academy", diagnostic: "academy", "course-reader": "academy",
+const aliases = { featured: "academy", find: "academy", diagnostic: "assessment", "quiz-heading": "assessment", "course-reader": "academy",
   "growth-cycle": "pathways", "example-case": "pathways", "workspace-tools": "pathways", "portfolio-tools": "portfolio" };
 function markCurrent(id) {
   for (const a of navLinks) a.removeAttribute("aria-current");
