@@ -1,13 +1,12 @@
-// Homepage / workspace separation. The homepage is seven editorial
+// Homepage / workspace separation. The homepage is focused on four editorial
 // sections; every tool lives in a workspace view reached by its anchor.
 // Hash routing only — no framework, deep links keep working.
 export const HOME_IDS = new Set([
-  "", "top", "start", "featured", "growth-cycle", "case-of-week",
-  "continue", "about", "philosophy", "main",
+  "", "top", "start", "case-of-week", "continue", "main",
 ]);
 
 export const WORKSPACE_IDS = new Set([
-  "pathways", "example-case", "workspace-tools", "academy", "find",
+  "pathways", "growth-cycle", "featured", "example-case", "workspace-tools", "academy", "find",
   "diagnostic", "quiz-heading", "course-reader", "knowledge", "library",
   "studio", "portfolio", "portfolio-tools", "assessment", "community",
   "assistant",
@@ -20,6 +19,7 @@ export function safeHashId(hash = "") {
 
 export function routeForHash(hash = "") {
   const id = safeHashId(hash);
+  if (id === "about" || id === "philosophy") return "about";
   if (id.startsWith("course=")) return "workspace";
   if (WORKSPACE_IDS.has(id)) return "workspace";
   return "home";
@@ -28,11 +28,13 @@ export function routeForHash(hash = "") {
 export function mountViews(doc = document, win = window) {
   const home = doc.querySelector("#home-view");
   const workspace = doc.querySelector("#workspace-view");
-  if (!home || !workspace) return null;
+  const about = doc.querySelector("#about-view");
+  if (!home || !workspace || !about) return null;
   function apply(scroll = true) {
     const route = routeForHash(win.location.hash);
     home.hidden = route !== "home";
     workspace.hidden = route !== "workspace";
+    about.hidden = route !== "about";
     doc.body.dataset.view = route;
     if (scroll) {
       const id = safeHashId(win.location.hash);
