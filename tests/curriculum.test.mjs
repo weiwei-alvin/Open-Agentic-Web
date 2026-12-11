@@ -29,7 +29,7 @@ test("curriculum map covers five layers and D01-D15 with valid prerequisites", a
   assert.deepEqual(CURRICULUM_MAP.p0Path, map.p0Path);
 });
 
-test("pilot module is complete, traceable, and pending human approval", async () => {
+test("pilot module is complete, traceable, and creator-approved; external reading pending", async () => {
   const mod = await readJson("backward-design-module.json");
   const framework = await readJson("competency-framework.json");
   const resources = await readJson("resources.json");
@@ -38,7 +38,8 @@ test("pilot module is complete, traceable, and pending human approval", async ()
   for (const field of ["id","title","targetCompetencies","prerequisites","learningOutcomes","essentialQuestions","theory","researchEvidence","keyConcepts","teachingCase","guidedPractice","independentPractice","authenticTeachingTask","assessmentRubric","reflectionQuestions","improvementPlan","furtherReading","references","licensing","versionHistory"]) {
     assert.ok(mod[field], field);
   }
-  assert.equal(mod.approvalStatus, "pending-human-approval");
+  assert.equal(mod.approvalStatus, "approved");
+  assert.equal(mod.approvedAt, "2026-12-11");
   for (const id of mod.targetCompetencies) assert.ok(competencyIds.has(id), id);
   for (const item of mod.furtherReading) {
     assert.ok(resourceIds.has(item.resourceId), item.resourceId);

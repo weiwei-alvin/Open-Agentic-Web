@@ -106,17 +106,28 @@ export function createWorkspaceController({
       return App.page.getResourceLibrary();
     },
 
-    // Learning-path generation stays behind the approval gate: with every
-    // resource pending-human-approval this returns a refusal, by design.
+    setMicroModules(collection) {
+      return App.page.setMicroModules(collection);
+    },
+
+    microModules(args) {
+      return App.page.getMicroModules(args);
+    },
+
+    // Learning paths use creator-approved OEW micro-modules. The approval
+    // gate still refuses future pending modules; external resources are
+    // reference-only and are never the learning path.
     tryLearningPath({ competencyId, experiment } = {}) {
-      const { library } = App.page.getResourceLibrary();
-      const candidate = (library?.resources || []).find((resource) =>
-        resource.competencyIds.includes(competencyId),
-      );
+      const { modules } = App.page.getMicroModules();
+      const tagged = (modules || []).filter((mod) => mod.competencyIds.includes(competencyId));
+      const candidate = tagged.find((mod) => mod.status === "approved") || tagged[0];
       if (!candidate) {
-        return { ok: false, reason: `No resource is tagged for competency ${competencyId || "(none selected)"}.` };
+        return { ok: false, reason: `No micro-module is tagged for competency ${competencyId || "(none selected)"}.` };
       }
-      return App.page.createLearningPath({ resourceId: candidate.id, competencyId, experiment });
+      if (candidate.status !== "approved") {
+        return { ok: false, reason: `Micro-module is not approved: ${candidate.id}. Pending modules are for creator review only and cannot be recommended.` };
+      }
+      return App.page.createMicroLearningPath({ moduleId: candidate.id, competencyId, experiment });
     },
 
     submitLiveDiagnosis(draft, output) {
@@ -229,7 +240,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
 
   // #5 resource library, approval gate visible.
   const resourceCard = element("section", "workspace-card");
-  resourceCard.append(element("h3", "", "Learning resources"));
+  resourceCard.append(element("h3", "", "Original micro-learning modules"));
   const resourceBody = element("div");
   resourceCard.append(resourceBody);
   root.append(resourceCard);
@@ -247,7 +258,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
       element(
         "p",
         "blocked-note",
-        `${libraryStatus.total} candidate resources loaded; ${libraryStatus.approved} approved, ${libraryStatus.pendingHumanApproval} pending creator approval. Pending resources are shown for review only and cannot be recommended or used in a learning path until the creator approves source, link, competency fit, and practice task. Fifteen-domain coverage is incomplete; uncovered domains: ${(libraryStatus.coverage?.uncoveredDomainIds || []).join(", ") || "none"}.`,
+        `${libraryStatus.total} external candidate resources loaded; ${libraryStatus.approved} approved for reuse, ${libraryStatus.pendingHumanApproval} pending creator approval. External resources are reference-only and are not the learning path; approval of OEW modules does not approve external reuse. Fifteen-domain coverage is incomplete; uncovered domains: ${(libraryStatus.coverage?.uncoveredDomainIds || []).join(", ") || "none"}.`,
       ),
     );
     const list = element("ul");
@@ -261,9 +272,82 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
       );
     }
     resourceBody.append(list);
+
+    // Original OEW micro-modules: full content readable in-page, offline.
+    const micro = controller.microModules();
+    resourceBody.append(
+      element("h4", "", "Read a micro-module in this page"),
+      element(
+        "p",
+        "blocked-note",
+        `${micro.status.total} original OEW micro-modules; ${micro.status.approved} creator-approved and eligible for learning paths, ${micro.status.pendingHumanApproval} pending creator approval. Future pending modules are readable for review but cannot be recommended. External links are reference-only.`,
+      ),
+    );
+    const detail = element("article", "micro-module-detail");
+    const moduleList = element("ul");
+    for (const mod of micro.modules || []) {
+      const item = element("li");
+      item.append(
+        element("span", "", `${mod.title} — ${mod.domainId}, ${mod.estimatedMinutes} min, status: ${mod.status} `),
+        button(`Read: ${mod.title}`, () => {
+          const result = controller.microModules({ id: mod.id });
+          detail.replaceChildren();
+          if (!result.ok) {
+            detail.append(element("p", "blocked-note", result.reason));
+            return;
+          }
+          const m = result.module;
+          detail.append(
+            element("h4", "", m.title),
+            element("p", "", `${m.domainId} · ${m.estimatedMinutes} min · status: ${m.status}`),
+            element("p", "", `Essential question: ${m.essentialQuestion}`),
+            element("h5", "", "Learning outcomes"),
+          );
+          const outcomes = element("ul");
+          for (const outcome of m.learningOutcomes) outcomes.append(element("li", "", outcome));
+          detail.append(outcomes, element("h5", "", "Core concepts"));
+          for (const concept of m.coreConcepts) {
+            detail.append(element("h6", "", concept.heading), element("p", "", concept.explanation));
+          }
+          detail.append(
+            element("h5", "", "Teaching case"),
+            element("p", "", m.teachingCase),
+            element("h5", "", "Guided practice"),
+            element("p", "", m.guidedPractice),
+            element("h5", "", "Independent practice"),
+            element("p", "", m.independentPractice),
+            element("h5", "", "Authentic teaching task"),
+            element("p", "", m.authenticTask.description),
+            element("p", "", `Single variable: ${m.authenticTask.singleVariable}. Preparation: ${m.authenticTask.preparationMinutes} min, no purchases.`),
+            element("p", "", `Success evidence: ${m.authenticTask.successEvidence}`),
+            element("p", "", `Stop or adjust: ${m.authenticTask.stopOrAdjust}`),
+            element("h5", "", "Assessment indicators"),
+          );
+          const indicators = element("ul");
+          for (const indicator of m.assessmentIndicators) indicators.append(element("li", "", indicator));
+          detail.append(indicators, element("h5", "", "Reflection questions"));
+          const reflections = element("ul");
+          for (const question of m.reflectionQuestions) reflections.append(element("li", "", question));
+          detail.append(reflections, element("h5", "", "References (reference-only)"));
+          const refs = element("ul");
+          for (const ref of m.references) {
+            const li = element("li");
+            const link = element("a", "", `${ref.title} — ${ref.publisher}`);
+            link.href = ref.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            li.append(link, element("span", "", ` (reference-only; licence: ${ref.licenseStatus})`));
+            refs.append(li);
+          }
+          detail.append(refs);
+        }),
+      );
+      moduleList.append(item);
+    }
+    resourceBody.append(moduleList, detail);
     const actions = element("div", "workspace-actions");
     actions.append(
-      button("Generate learning path from resources", () => {
+      button("Generate learning path from micro-modules", () => {
         const state = getGuidedState();
         const result = controller.tryLearningPath({
           competencyId: state.priorityCompetencyId,
@@ -402,6 +486,11 @@ export async function bootWorkspace({
     if (!response.ok) throw new Error(`resources.json returned ${response.status}`);
     return response.json();
   },
+  loadMicroModules = async () => {
+    const response = await fetch(new URL("micro-modules.json", import.meta.url));
+    if (!response.ok) throw new Error(`micro-modules.json returned ${response.status}`);
+    return response.json();
+  },
   peerDestination = null,
   peerTransport = null,
 } = {}) {
@@ -437,6 +526,14 @@ export async function bootWorkspace({
     if (!result.ok) tools?.say(`Resource library failed validation: ${result.errors.join(" ")}`);
   } catch (error) {
     tools?.say(`Resource library could not be loaded: ${error.message}. No resource can be recommended.`);
+  }
+  try {
+    const collection = await loadMicroModules();
+    const result = controller.setMicroModules(collection);
+    tools?.renderResources();
+    if (!result.ok) tools?.say(`Micro-modules failed validation: ${result.errors.join(" ")}`);
+  } catch (error) {
+    tools?.say(`Micro-modules could not be loaded: ${error.message}. No micro-module can be recommended.`);
   }
   return { controller, guided, tools };
 }

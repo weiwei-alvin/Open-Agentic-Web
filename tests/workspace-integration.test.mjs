@@ -93,7 +93,7 @@ test("#6 save requires confirmation, reload restores guided state, export/delete
   assert.equal(App.page.savedCycle, null);
 });
 
-test("#5 resources load as pending and learning path stays blocked by approval gate", async () => {
+test("#5 external resources stay pending; approved micro-module learning path succeeds", async () => {
   const storage = fakeStorage();
   resetApp(storage);
   const controller = createWorkspaceController({ storage, confirm: () => true });
@@ -103,6 +103,8 @@ test("#5 resources load as pending and learning path stays blocked by approval g
   assert.equal(result.approved, 0);
   assert.equal(result.pendingHumanApproval, 14);
 
+  const micro = JSON.parse(await readFile(new URL("../micro-modules.json", import.meta.url), "utf8"));
+  assert.equal(controller.setMicroModules(micro).approved, 14);
   const path = controller.tryLearningPath({
     competencyId: "d10-assessment-and-feedback.assessment-alignment",
     experiment: {
@@ -115,8 +117,8 @@ test("#5 resources load as pending and learning path stays blocked by approval g
       adjustmentConditions: ["no change"],
     },
   });
-  assert.equal(path.ok, false);
-  assert.match(path.reason, /not approved/i);
+  assert.equal(path.ok, true);
+  assert.equal(path.learningPath.microLearning.status, "approved");
 });
 
 test("#4 invalid live diagnosis is rejected at workspace and site-action seams, draft preserved", () => {
@@ -189,7 +191,7 @@ test("#7 peer preview/consent is per-attempt, local, and decision does not repla
   assert.equal(decision.decision.replacesConfirmedDiagnosis, false);
 });
 
-test("workspace UI renders pending-approval, validation, and peer-preview labels", async () => {
+test("workspace UI renders approval, validation, and peer-preview labels", async () => {
   const storage = fakeStorage();
   resetApp(storage);
   globalThis.document = new StubDocument();
