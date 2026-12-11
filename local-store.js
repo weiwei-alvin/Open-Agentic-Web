@@ -22,6 +22,9 @@ export function readLocal(storage, key, fallback) {
 export function writeLocal(storage, key, value) {
   try {
     storage?.setItem(key, JSON.stringify(value));
+    if (typeof window !== "undefined" && storage === window.localStorage) {
+      window.dispatchEvent(new Event("oew:records-changed"));
+    }
     return true;
   } catch {
     return false;
@@ -31,6 +34,9 @@ export function writeLocal(storage, key, value) {
 export function removeLocal(storage, key) {
   try {
     storage?.removeItem(key);
+    if (typeof window !== "undefined" && storage === window.localStorage) {
+      window.dispatchEvent(new Event("oew:records-changed"));
+    }
   } catch {
     // Storage unavailable; nothing else to do.
   }
