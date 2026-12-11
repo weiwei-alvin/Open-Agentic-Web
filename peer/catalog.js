@@ -190,14 +190,14 @@ export function buildPublicCatalog({ framework, resources, curriculum = null, mo
     entries.push({
       kind: "demo-growth-cycle",
       id: "oew-guided-demo",
-      title: "Guided demo: grammar selected-response success vs free-writing use",
+      title: "Example case: grammar selected-response success vs free-writing use",
       dataStatus: demo.dataStatus || "reconstructed-illustrative",
       source: {
         publisher: "Open Educator Web",
         url: "https://open-educator-web.pages.dev/demo-growth-cycle.json",
-        provenance: "Reconstructed illustrative demo data; not real student data.",
+        provenance: "Example case with illustrative aggregate data; not real student data.",
       },
-      license: { status: "oew-original", name: "CC BY 4.0", note: "Demo data only." },
+      license: { status: "oew-original", name: "CC BY 4.0", note: "Example case only." },
     });
   }
 
