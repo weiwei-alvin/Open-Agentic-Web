@@ -1,4 +1,5 @@
 import { CURRICULUM_MAP, PILOT_MODULE } from "./curriculum.js";
+import { LOCAL_KEYS, readLocal, writeLocal } from "./local-store.js";
 
 export const GUIDED_DEMO = {
   mode: "guided-demo",
@@ -181,6 +182,10 @@ export function createGuidedDemoState() {
     priorityCompetencyId: "",
     confirmedAt: null,
     practiceReflection: "",
+    wizardStep: 0,
+    secondEvidence:
+      "Parallel free-writing sample (illustrative): accurate target-grammar use rose from 32% to 54% of attempted structures, and 17 of 28 learners attempted the structure more than once.",
+    reflectionDecision: "",
   };
 }
 
@@ -288,6 +293,11 @@ export function guidedDemoCycle(state) {
     curriculum: structuredClone(CURRICULUM_MAP),
     pilotModule: structuredClone(PILOT_MODULE),
     practiceReflection: state.practiceReflection || "",
+    secondEvidence: state.secondEvidence || "",
+    reflection: {
+      decision: state.reflectionDecision || "",
+      summary: state.practiceReflection || "",
+    },
     guidedDemoState: structuredClone(state),
   };
 }
@@ -321,6 +331,9 @@ export function restoreGuidedDemoState(cycle) {
     status: saved.status === "diagnosis-confirmed" ? "diagnosis-confirmed" : "diagnosis-review",
     confirmedAt: saved.confirmedAt || null,
     practiceReflection: typeof saved.practiceReflection === "string" ? saved.practiceReflection : "",
+    wizardStep: Number.isInteger(saved.wizardStep) ? Math.min(4, Math.max(0, saved.wizardStep)) : 0,
+    secondEvidence: typeof saved.secondEvidence === "string" ? saved.secondEvidence : fresh.secondEvidence,
+    reflectionDecision: ["keep", "adjust", "stop"].includes(saved.reflectionDecision) ? saved.reflectionDecision : "",
   };
   if (restored.status === "diagnosis-confirmed" && diagnosisConfirmationError(restored)) {
     restored.status = "diagnosis-review";
@@ -329,28 +342,71 @@ export function restoreGuidedDemoState(cycle) {
   return restored;
 }
 
-export function mountGuidedDemo(root, { initialState = null, onStateChange = null } = {}) {
+export const WIZARD_STEPS = [
+  "Evidence",
+  "Hypotheses — you confirm",
+  "Learn and practise",
+  "Second evidence",
+  "Reflect and progress",
+];
+
+export function wizardStepError(state, step) {
+  if (step === 1 && state.status !== "diagnosis-confirmed") {
+    return diagnosisConfirmationError(state) || "Confirm the diagnosis to continue.";
+  }
+  if (step === 3 && !state.secondEvidence?.trim()) {
+    return "Record the second evidence (de-identified aggregates) to continue.";
+  }
+  return "";
+}
+
+export function mountGuidedDemo(root, { initialState = null, onStateChange = null, storage = null, resumeDraft = true } = {}) {
   if (!root) return null;
+  const store = storage ?? (typeof window !== "undefined" ? globalThis.localStorage : null);
   let state = initialState ? structuredClone(initialState) : createGuidedDemoState();
+  if (!initialState && resumeDraft && store) {
+    const draft = readLocal(store, LOCAL_KEYS.wizardDraft, null);
+    const restored = draft ? restoreGuidedDemoState({ guidedDemoState: draft }) : null;
+    if (restored) state = { ...createGuidedDemoState(), ...restored };
+  }
+  state = { ...createGuidedDemoState(), ...state };
+  let focusStepHeading = false;
 
   function render(message = "") {
     root.replaceChildren();
 
-    const steps = element("ol", "workspace-steps");
-    for (const [label, current] of [
-      ["Challenge", false],
-      ["Baseline evidence", false],
-      ["Diagnosis hypotheses", state.status !== "diagnosis-confirmed"],
-      ["Teacher confirmation", state.status === "diagnosis-confirmed"],
-      ["Backward-design module", false],
-      ["Practice and reflection", false],
-      ["Progress", false],
-    ]) {
-      const item = element("li", current ? "is-current" : "", label);
-      if (current) item.setAttribute("aria-current", "step");
+    const step = Math.min(4, Math.max(0, state.wizardStep || 0));
+    const progressLine = element("p", "wizard-progress", `Step ${step + 1} of ${WIZARD_STEPS.length}: ${WIZARD_STEPS[step]}`);
+    progressLine.setAttribute("role", "status");
+    const steps = element("ol", "workspace-steps wizard-steps");
+    WIZARD_STEPS.forEach((label, index) => {
+      const item = element("li", index === step ? "is-current" : "");
+      const jump = element("button", "", `${index + 1}. ${label}`);
+      jump.type = "button";
+      jump.disabled = index > step && Boolean(wizardStepError(state, step));
+      if (index === step) jump.setAttribute("aria-current", "step");
+      jump.addEventListener("click", () => {
+        state = { ...state, wizardStep: index };
+        focusStepHeading = true;
+        render();
+      });
+      item.append(jump);
       steps.append(item);
-    }
-    root.append(steps);
+    });
+    const entry = element("p", "wizard-entry");
+    const ownLink = element("a", "", "Working on your own classroom evidence instead? Start with the assistant");
+    ownLink.href = "#assistant";
+    entry.append(document.createTextNode("Example case below, step by step. "), ownLink, document.createTextNode(". Your place here is saved in this browser so you can resume."));
+    root.append(progressLine, steps, entry);
+    const stepPanels = WIZARD_STEPS.map((label, index) => {
+      const panel = element("section", "wizard-panel");
+      panel.hidden = index !== step;
+      const heading = element("h3", "wizard-step-heading", `${index + 1}. ${label}`);
+      heading.tabIndex = -1;
+      panel.append(heading);
+      if (index === step && focusStepHeading) queueMicrotask(() => heading.focus?.());
+      return panel;
+    });
 
     const caseCard = element("article", "workspace-card");
     caseCard.append(
@@ -361,7 +417,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
       element("h4", "", "Challenge"),
       element("p", "", GUIDED_DEMO.challenge),
     );
-    root.append(caseCard);
+    stepPanels[0].append(caseCard);
 
     const evidenceCard = element("article", "workspace-card");
     evidenceCard.append(element("h3", "", "Baseline evidence"));
@@ -369,7 +425,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     evidenceCard.append(list(GUIDED_DEMO.baselineEvidence.observations));
     evidenceCard.append(element("h4", "", "Interpretations — not facts"));
     evidenceCard.append(list(GUIDED_DEMO.baselineEvidence.interpretations));
-    root.append(evidenceCard);
+    stepPanels[0].append(evidenceCard);
 
     const diagnosis = element("section", "workspace-card");
     diagnosis.append(
@@ -424,7 +480,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
       card.append(primaryLabel);
       diagnosis.append(card);
     }
-    root.append(diagnosis);
+    stepPanels[1].append(diagnosis);
 
     const confirmation = element("section", "workspace-card");
     confirmation.append(element("h3", "", "Teacher confirmation"));
@@ -475,7 +531,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     if (!canGenerateLearningPath(state)) {
       confirmation.append(element("p", "blocked-note", "Learning-path generation stays blocked until the teacher confirms the diagnosis."));
     }
-    root.append(confirmation);
+    stepPanels[1].append(confirmation);
 
     const journey = element("section", "workspace-card curriculum-journey");
     journey.append(
@@ -509,7 +565,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     if (!canGenerateLearningPath(state)) {
       journey.append(element("p", "blocked-note", "Confirm the diagnosis first; then complete the module practice task and reflection."));
     }
-    root.append(journey);
+    stepPanels[2].append(journey);
 
     const progress = element("section", "workspace-card teacher-progress");
     progress.append(
@@ -527,7 +583,57 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
       progress.append(item);
     }
     progress.append(element("p", "", `Next learning focus: ${GUIDED_DEMO.teacherProgress.nextLearningFocus}`));
-    root.append(progress);
+
+    const secondCard = element("section", "workspace-card");
+    secondCard.append(
+      element("h3", "", "Second evidence — same measures, after the experiment"),
+      element("p", "", "Compare like with like: attempt rate and accurate-use rate on a parallel task, plus common error patterns. One comparison does not prove cause; note other explanations too."),
+    );
+    const secondLabel = element("label", "", "Second evidence (de-identified aggregates)");
+    const secondInput = element("textarea");
+    secondInput.rows = 4;
+    secondInput.value = state.secondEvidence || "";
+    secondInput.setAttribute("aria-label", "Second evidence");
+    secondInput.addEventListener("input", () => { state = { ...state, secondEvidence: secondInput.value }; });
+    secondLabel.append(secondInput);
+    secondCard.append(secondLabel);
+    stepPanels[3].append(secondCard);
+
+    const decisionCard = element("section", "workspace-card");
+    decisionCard.append(element("h3", "", "Your decision: keep, adjust, or stop"));
+    for (const [value, label] of [["keep", "Keep — evidence supports continuing"], ["adjust", "Adjust — change one thing and test again"], ["stop", "Stop — this change is not helping"]]) {
+      const choice = element("label", "primary-choice");
+      const radio = element("input");
+      radio.type = "radio"; radio.name = "reflection-decision"; radio.value = value;
+      radio.checked = state.reflectionDecision === value;
+      radio.addEventListener("change", () => { state = { ...state, reflectionDecision: value }; render(`Decision recorded: ${value}.`); });
+      choice.append(radio, document.createTextNode(` ${label}`));
+      decisionCard.append(choice);
+    }
+    stepPanels[4].append(decisionCard, progress);
+
+    for (const panel of stepPanels) root.append(panel);
+    const stepError = wizardStepError(state, step);
+    const nav = element("div", "workspace-actions wizard-nav");
+    const back = element("button", "", "Back");
+    back.type = "button"; back.disabled = step === 0;
+    back.addEventListener("click", () => { state = { ...state, wizardStep: step - 1 }; focusStepHeading = true; render(); });
+    const next = element("button", "", step === WIZARD_STEPS.length - 1 ? "Finish — review and save below" : "Next");
+    next.type = "button"; next.disabled = Boolean(stepError);
+    next.addEventListener("click", () => {
+      if (step < WIZARD_STEPS.length - 1) {
+        state = { ...state, wizardStep: step + 1 };
+        focusStepHeading = true;
+        render();
+      } else {
+        render("Cycle complete. Save it from your Portfolio tools below to keep it in this browser.");
+      }
+    });
+    nav.append(back, next);
+    root.append(nav);
+    if (stepError) root.append(element("p", "blocked-note", stepError));
+    focusStepHeading = false;
+    if (store) writeLocal(store, LOCAL_KEYS.wizardDraft, state);
     onStateChange?.(structuredClone(state));
   }
 

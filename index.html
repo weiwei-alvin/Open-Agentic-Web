@@ -19,6 +19,10 @@
   <script type="module" src="site.js"></script>
   <script type="module" src="knowledge-graph-ui.js"></script>
   <script type="module" src="course-finder.js"></script>
+  <script type="module" src="needs-entry.js"></script>
+  <script type="module" src="course-reader.js"></script>
+  <script type="module" src="studio.js"></script>
+  <script type="module" src="dashboard.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -73,6 +77,15 @@
     </div>
 
 
+    <section class="section" id="needs" aria-labelledby="needs-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="needs-heading">Start from what you recognise</h2>
+        <p class="measure">Pick the sentence closest to your classroom. Each one leads to a course, a short check, or a growth cycle — no need to know the theory names first.</p>
+        <div id="needs-entry"></div>
+      </div>
+    </section>
+
     <section class="section" id="find" aria-labelledby="find-heading">
       <div class="wrap">
         <hr class="rule">
@@ -113,7 +126,7 @@
         <p class="measure">Start anywhere — pick the topic closest to the problem you face now. There is no fixed order to follow.</p>
         <div class="notice">
           <h3>Featured course: Backward Design for Language Teachers <span lang="zh-Hant">（課程設計）</span></h3>
-          <p>Design a unit whose goals, evidence, and activities align, then test it in a real lesson. <a href="#library">Read short courses in the Library</a></p>
+          <p>Design a unit whose goals, evidence, and activities align, then test it in a real lesson. <a href="#course=backward-design-for-language-teachers">Open the course</a> or <a href="#library">read short courses in the Library</a>.</p>
         </div>
       <div class="area-head"><h3 lang="zh-Hant">教育基礎</h3><p class="muted">Foundations of Education</p></div>
       <ul class="rows">
@@ -146,6 +159,14 @@
       </div>
     </section>
 
+    <section class="section" id="course-reader" aria-labelledby="course-reader-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="course-reader-heading">Course</h2>
+        <div id="course-reader-app"></div>
+      </div>
+    </section>
+
     <section class="section" id="knowledge" aria-labelledby="knowledge-heading">
       <div class="wrap">
         <hr class="rule">
@@ -166,8 +187,17 @@
       <div class="wrap">
         <hr class="rule">
         <h2 id="studio-heading">Studio — design and practise</h2>
-        <p class="measure">Every course ends in something you make and try: a redesigned task, a questioning plan, a feedback routine, a one-lesson experiment with success evidence defined in advance. Open a course in the <a href="#library">Library</a> and go straight to its practice task, or work the Backward Design course from the <a href="#academy">Academy</a>.</p>
-        <p class="measure"><span class="tag tag-later">Coming later</span> A dedicated design canvas for units and materials is not available yet; practice tasks live inside each course today.</p>
+        <p class="measure">Turn knowledge into a teaching design: plan one unit backwards — results, evidence, then activities — check the alignment, save it on this device, and export it for your records.</p>
+        <div id="studio-app"></div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="portfolio-heading">Portfolio — your professional growth</h2>
+        <p class="measure">Your saved growth cycles, course progress, and Studio designs, gathered from this device only. Progress is shown against your own baseline, dimension by dimension.</p>
+        <div id="portfolio-dashboard"></div>
       </div>
     </section>
 
