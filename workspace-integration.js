@@ -194,15 +194,13 @@ function button(label, onClick) {
   return node;
 }
 
-export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalDataDeleted, mounts = {} } = {}) {
+export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalDataDeleted } = {}) {
   if (!root) return null;
   root.replaceChildren();
-  const mountCard = (card, name) => {
-    const status = element("p", "workspace-status", "");
-    status.setAttribute("role", "status");
-    card.append(status);
-    (mounts[name] || root).append(card);
-    return message => { status.textContent = message; };
+  const status = element("p", "workspace-status", "");
+  status.setAttribute("role", "status");
+  const say = (message) => {
+    status.textContent = message;
   };
 
   // #6 persistence controls.
@@ -222,24 +220,24 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
   persistenceActions.append(
     button("Save growth cycle", () => {
       const result = controller.saveGuidedDemoCycle(getGuidedState());
-      sayPersistenceCard(result.ok ? "Growth cycle saved in this browser." : result.reason);
+      say(result.ok ? "Growth cycle saved in this browser." : result.reason);
     }),
     button("Export Markdown", () => {
       const result = controller.exportSavedCycle("markdown");
-      sayPersistenceCard(result.ok ? `Downloaded ${result.filename}.` : result.reason);
+      say(result.ok ? `Downloaded ${result.filename}.` : result.reason);
     }),
     button("Export JSON", () => {
       const result = controller.exportSavedCycle("json");
-      sayPersistenceCard(result.ok ? `Downloaded ${result.filename}.` : result.reason);
+      say(result.ok ? `Downloaded ${result.filename}.` : result.reason);
     }),
     button("Delete all local data", () => {
       const result = controller.deleteAllLocalData();
-      sayPersistenceCard(result.ok ? `Deleted ${result.deletedCount} saved cycle(s) from this browser.` : result.reason);
+      say(result.ok ? `Deleted ${result.deletedCount} saved cycle(s) from this browser.` : result.reason);
       if (result.ok) onLocalDataDeleted?.();
     }),
   );
   persistenceCard.append(persistenceActions);
-  const sayPersistenceCard = mountCard(persistenceCard, "persistence");
+  root.append(persistenceCard);
 
   // #5 resource library, approval gate visible.
   const resourceCard = element("section", "workspace-card");
@@ -247,7 +245,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
   resourceCard.append(element("h3", "", "Library — short courses you can read now"));
   const resourceBody = element("div");
   resourceCard.append(resourceBody);
-  const sayResourceCard = mountCard(resourceCard, "resource");
+  root.append(resourceCard);
 
   function renderResources() {
     resourceBody.replaceChildren();
@@ -356,7 +354,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
             adjustmentConditions: ["attempt rate rises but accurate use does not after two lessons"],
           },
         });
-        sayResourceCard(
+        say(
           result.ok
             ? `Learning path ready: ${result.learningPath.microLearning.title}.`
             : `Learning path blocked: ${result.reason}`,
@@ -395,7 +393,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
         { challenge: liveChallenge.value, evidenceSummary: liveEvidence.value },
         liveOutput.value,
       );
-      sayLiveCard(
+      say(
         result.ok
           ? `Diagnosis checked: ${result.liveDiagnosis.diagnosis.hypotheses.length} hypothesis(es) are ready to review.`
           : `This diagnosis was not added: ${result.errors.map((e) => e.message).join(" ")} Your draft above is kept.`,
@@ -409,7 +407,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
     liveChallenge, liveEvidence, liveOutput, liveActions,
   );
   liveCard.append(advanced);
-  const sayLiveCard = mountCard(liveCard, "assessment");
+  root.append(liveCard);
 
   // #7 peer viewpoint with per-call consent (local contract preview).
   const peerCard = element("section", "workspace-card");
@@ -433,15 +431,15 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
       try {
         const preview = controller.buildPeerPreview(getGuidedState());
         peerPreviewBox.textContent = `Destination: ${preview.destination}\nPurpose: ${preview.purpose}\nExact payload:\n${preview.previewText}`;
-        sayPeerCard("Preview ready. Nothing has been sent; consent is still required.");
+        say("Preview ready. Nothing has been sent; consent is still required.");
       } catch (error) {
-        sayPeerCard(`Could not prepare the preview: ${error.message}`);
+        say(`Could not prepare the preview: ${error.message}`);
       }
     }),
     button("Consent and get the viewpoint", async () => {
       const result = await controller.executePeerCall(getGuidedState());
       if (!result.ok) {
-        sayPeerCard(`${result.error} Your draft is preserved; preview again for a new attempt.`);
+        say(`${result.error} Your draft is preserved; preview again for a new attempt.`);
         return;
       }
       peerResponseBox.replaceChildren(
@@ -452,35 +450,35 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
         element("p", "", `Context: ${result.response.practice.context}`),
       );
       peerEdit.value = result.response.alternativeViewpoint;
-      sayPeerCard("Peer viewpoint received. Accept, edit, or ignore it; it does not modify your record or confirmed diagnosis.");
+      say("Peer viewpoint received. Accept, edit, or ignore it; it does not modify your record or confirmed diagnosis.");
     }),
     button("Accept peer viewpoint", () => {
       const result = controller.decidePeer("accept");
-      sayPeerCard(result.ok ? "Peer viewpoint accepted as an additional perspective." : result.reason);
+      say(result.ok ? "Peer viewpoint accepted as an additional perspective." : result.reason);
     }),
     button("Save edited viewpoint", () => {
       try {
         const result = controller.decidePeer("edit", peerEdit.value);
-        sayPeerCard(result.ok ? "Edited peer viewpoint saved as an additional perspective." : result.reason);
+        say(result.ok ? "Edited peer viewpoint saved as an additional perspective." : result.reason);
       } catch (error) {
-        sayPeerCard(`Edited viewpoint rejected: ${error.message}`);
+        say(`Edited viewpoint rejected: ${error.message}`);
       }
     }),
     button("Ignore peer viewpoint", () => {
       const result = controller.decidePeer("ignore");
-      sayPeerCard(result.ok ? "Peer viewpoint ignored; your diagnosis is unchanged." : result.reason);
+      say(result.ok ? "Peer viewpoint ignored; your diagnosis is unchanged." : result.reason);
     }),
   );
   peerCard.append(peerPreviewBox, peerActions, peerResponseBox, peerEdit);
-  const sayPeerCard = mountCard(peerCard, "community");
+  root.append(peerCard);
 
-  return { renderResources, say: sayResourceCard };
+  root.append(status);
+  return { renderResources, say };
 }
 
 export async function bootWorkspace({
   guidedRoot = document.querySelector("#example-case-app"),
   toolsRoot = document.querySelector("#workspace-tools"),
-  mounts = {},
   storage = null,
   confirm = (message) => window.confirm(message),
   download = defaultDownload,
@@ -505,18 +503,17 @@ export async function bootWorkspace({
     peerTransport,
   });
   let guidedState = controller.restoredGuidedDemoState();
-  let guided = mountGuidedDemo(guidedRoot, {
+  const guided = mountGuidedDemo(guidedRoot, {
     initialState: guidedState,
     onStateChange: (state) => {
       guidedState = state;
     },
   });
   const tools = mountWorkspaceTools(toolsRoot, controller, {
-    mounts,
     getGuidedState: () => guided?.getState() || guidedState,
     onLocalDataDeleted: () => {
       guidedState = null;
-      guided = mountGuidedDemo(guidedRoot, {
+      mountGuidedDemo(guidedRoot, {
         onStateChange: (state) => {
           guidedState = state;
         },
@@ -543,10 +540,5 @@ export async function bootWorkspace({
 }
 
 if (typeof window !== "undefined") {
-  bootWorkspace({ mounts: {
-    persistence: document.querySelector("#portfolio-tools-mount"),
-    resource: document.querySelector("#library-mount"),
-    assessment: document.querySelector("#assessment-mount"),
-    community: document.querySelector("#community-mount"),
-  } }).catch((error) => console.error("Workspace integration failed", error));
+  bootWorkspace().catch((error) => console.error("Workspace integration failed", error));
 }

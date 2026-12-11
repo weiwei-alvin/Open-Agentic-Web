@@ -10,15 +10,15 @@
 .hypothesis-card{border-top:1px solid var(--oew-border);margin-top:var(--oew-space-4);padding-top:var(--oew-space-4)}
 .hypothesis-card textarea,.workspace-card select{margin-top:.35rem}
 .workspace-actions{display:flex;flex-wrap:wrap;gap:var(--oew-space-2);margin:var(--oew-space-4) 0}
-.workspace-actions button,.workspace-tool-mount button, #workspace-tools button{min-height:var(--oew-target-min);padding:.5rem 1rem;border:1px solid var(--oew-action);border-radius:var(--oew-radius-sm);background:var(--oew-surface);color:var(--oew-link);font:inherit;font-weight:600;cursor:pointer}
-.workspace-actions button:hover,.workspace-tool-mount button:hover, #workspace-tools button:hover{background:var(--oew-surface-quiet)}
-.workspace-actions button:disabled,.workspace-tool-mount button:disabled, #workspace-tools button:disabled{cursor:not-allowed;opacity:.55}
+.workspace-actions button,#workspace-tools button{min-height:var(--oew-target-min);padding:.5rem 1rem;border:1px solid var(--oew-action);border-radius:var(--oew-radius-sm);background:var(--oew-surface);color:var(--oew-link);font:inherit;font-weight:600;cursor:pointer}
+.workspace-actions button:hover,#workspace-tools button:hover{background:var(--oew-surface-quiet)}
+.workspace-actions button:disabled,#workspace-tools button:disabled{cursor:not-allowed;opacity:.55}
 .primary-choice{align-items:center;display:flex;gap:.4rem;min-height:var(--oew-target-min)}
 .primary-choice input{width:20px;height:20px;accent-color:var(--oew-action)}
 .decision-status,.workspace-status{font-weight:650}
-.workspace-tool-mount textarea,#workspace-tools textarea{margin:.5rem 0}
-.workspace-tool-mount ul,#workspace-tools ul{padding-left:1.2rem}
-.workspace-tool-mount li,#workspace-tools li{margin:.35rem 0}
+#workspace-tools textarea{margin:.5rem 0}
+#workspace-tools ul{padding-left:1.2rem}
+#workspace-tools li{margin:.35rem 0}
 .micro-module-detail{border-top:2px solid var(--oew-accent);margin-top:var(--oew-space-5);padding-top:var(--oew-space-4);max-width:var(--oew-measure)}
 .micro-module-detail:empty{display:none}
 .peer-preview{border:1px solid var(--oew-border);border-radius:var(--oew-radius-sm);background:var(--oew-bg);overflow-x:auto;padding:var(--oew-space-4);white-space:pre-wrap;font-family:var(--oew-font-mono);font-size:var(--oew-text-small)}

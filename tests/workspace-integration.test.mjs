@@ -226,20 +226,3 @@ test("workspace UI renders approval, validation, and peer-preview labels", async
   await click("Ignore peer viewpoint");
   assert.match(text(), /Peer viewpoint ignored/);
 });
-
-test("library, assessment, community and portfolio tools mount in separate page containers", async () => {
-  const storage = fakeStorage();
-  resetApp(storage);
-  globalThis.document = new StubDocument();
-  const guidedRoot = new StubElement("div");
-  const toolsRoot = new StubElement("div");
-  const mounts = Object.fromEntries(["persistence","resource","assessment","community"].map(k => [k, new StubElement("div")]));
-  await bootWorkspace({ guidedRoot, toolsRoot, mounts, storage, confirm: () => true, loadResources: resourceLibrary,
-    loadMicroModules: async () => JSON.parse(await readFile(new URL("../micro-modules.json", import.meta.url), "utf8")) });
-  assert.equal(toolsRoot.children.length, 0);
-  for (const [name, id] of Object.entries({persistence:"portfolio-tools",resource:"library",assessment:"assessment",community:"community"})) {
-    assert.equal(mounts[name].children.length, 1);
-    assert.equal(mounts[name].children[0].id, id);
-    assert.equal(mounts[name].querySelectorAll("p").filter(n => n.attributes.role === "status").length, 1);
-  }
-});

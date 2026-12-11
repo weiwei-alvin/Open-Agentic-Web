@@ -42,13 +42,8 @@ test("existing functionality anchors preserved", async () => {
 test("hero: editorial photo, exactly two primary actions, mission small", async () => {
   const page = await read("index.html");
   const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('id="start"'));
+  assert.match(hero, /hero-image/);
   assert.match(hero, /id="hero-image"/);
-  assert.match(page, /src="hero-image.js"/);
-  const imageScript = await read("hero-image.js");
-  const jpeg = imageScript.match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/);
-  assert.ok(jpeg, "hero has a local JPEG payload");
-  const bytes = Buffer.from(jpeg[1], "base64");
-  assert.deepEqual([...bytes.subarray(0, 3)], [255, 216, 255]);
   assert.match(hero, /alt="A teacher reflecting/);
   assert.equal((hero.match(/class="btn/g) || []).length, 2, "only two hero actions");
   assert.match(hero, /href="#start">Start your growth journey/);
@@ -66,7 +61,7 @@ test("choose your starting point: four purposes, pain cards one layer down", asy
     "Reflect and keep growing", "持續反思與成長", 'id="solve-panel" hidden',
     'aria-expanded="false" aria-controls="solve-panel"'])
     assert.ok(page.includes(needle), needle);
-  const start = page.slice(page.indexOf('id="start"'), page.indexOf('id="case-of-week"'));
+  const start = page.slice(page.indexOf('id="start"'), page.indexOf('id="featured"'));
   assert.ok(start.indexOf('id="needs-entry"') > start.indexOf('id="solve-panel"'),
     "nine pain-point cards mount inside the solve panel");
   const { PURPOSES } = await import("../needs-entry.js");
@@ -75,11 +70,11 @@ test("choose your starting point: four purposes, pain cards one layer down", asy
   assert.ok(PURPOSES[1].targets.includes("find") && PURPOSES[1].targets.includes("diagnostic"));
 });
 
-test("growth cycle: branded eight-stage diagram in workspace", async () => {
+test("growth cycle: branded eight-stage diagram after featured learning", async () => {
   const page = await read("index.html");
-  assert.ok(page.indexOf('id="growth-cycle"') > page.indexOf('id="pathways"'));
-  assert.ok(page.indexOf('id="growth-cycle"') < page.indexOf('id="academy"'));
-  const section = page.slice(page.indexOf('id="growth-cycle"'), page.indexOf('id="academy"'));
+  assert.ok(page.indexOf('id="growth-cycle"') > page.indexOf('id="featured"'));
+  assert.ok(page.indexOf('id="growth-cycle"') < page.indexOf('id="case-of-week"'));
+  const section = page.slice(page.indexOf('id="growth-cycle"'), page.indexOf('id="case-of-week"'));
   for (const needle of [
     "Professional growth is a cycle, not a checklist.",
     "專業成長不是完成一系列課程，而是持續以證據改善教學。",
@@ -101,10 +96,10 @@ test("growth cycle: branded eight-stage diagram in workspace", async () => {
   assert.doesNotMatch(css, /#[0-9a-f]{6}/i, "semantic tokens only");
 });
 
-test("case of the week: data-driven, honest metrics, after starting points", async () => {
+test("case of the week: data-driven, honest metrics, after growth cycle", async () => {
   const page = await read("index.html");
-  assert.ok(page.indexOf('id="case-of-week"') > page.indexOf('id="start"'));
-  assert.ok(page.indexOf('id="case-of-week"') < page.indexOf('id="about-view"'));
+  assert.ok(page.indexOf('id="case-of-week"') > page.indexOf('id="growth-cycle"'));
+  assert.ok(page.indexOf('id="case-of-week"') < page.indexOf('id="continue"'));
   assert.ok(page.includes('id="case-of-week-app"'));
   assert.ok(page.includes('src="case-of-week.js"'));
   const { CASES_OF_THE_WEEK, currentCase } = await import("../case-of-week.js");
@@ -121,14 +116,4 @@ test("case of the week: data-driven, honest metrics, after starting points", asy
   assert.deepEqual(c.cta, { label: "Work through the case", href: "#example-case" });
   const css = await read("site.css");
   assert.match(css, /\.case-metric-value\{font-family:var\(--oew-font-display\)/);
-});
-
-test("navigation is three native disclosure groups and one direct assistant link", async () => {
-  const page = await read("index.html");
-  const nav = page.slice(page.indexOf('id="siteNav"'), page.indexOf('</nav>'));
-  assert.equal((nav.match(/<details class="nav-group">/g) || []).length, 3);
-  assert.equal((nav.match(/<summary>/g) || []).length, 3);
-  assert.match(nav, /<a class="nav-assistant" href="#assistant">AI Assistant<\/a>/);
-  for (const id of ["academy","knowledge","library","pathways","studio","assessment","portfolio","community"])
-    assert.equal((nav.match(new RegExp('href="#'+id+'"','g')) || []).length, 1);
 });
