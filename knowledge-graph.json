@@ -1,13 +1,13 @@
 {
   "id": "oew-knowledge-graph",
   "schemaVersion": "1.0.0",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "approved",
   "titleZh": "Open Educator Web 知識圖譜",
   "titleEn": "Open Educator Web Knowledge Graph",
   "system": "System 01 Curriculum System — 課程知識系統（老師們該學什麼？）",
   "doctrine": {
-    "skeletonNotFixedOrder": "16 門核心學科是知識骨架，不是固定修課順序；學習路徑依教師證據、短板與脈絡生成。",
+    "skeletonNotFixedOrder": "21 門核心學科是知識骨架，不是固定修課順序；學習路徑依教師證據、短板與脈絡生成。",
     "graphNotCatalog": "同一 L6 知識節點只建置一次，以 id 被多個學科、課程與學習路徑引用；關係以 typed edges 表達。",
     "competencyCore": "專業能力架構（D01–D15）是整個系統的核心，而非課程目錄；課程與節點都對應回能力領域。",
     "components": [
@@ -60,7 +60,7 @@
       "node.courseIds (L4 courses)",
       "approved micro-modules only"
     ],
-    "approvalGate": "Creator-approved micro-modules and pilot course may be recommended in a pathway; future pending-human-approval courses are review-only and must not be recommended. External resources remain reference-only."
+    "approvalGate": "Creator-approved courses may be recommended in a pathway; pending-human-approval courses are review-only and must not be recommended. External resources remain reference-only."
   },
   "nodes": [
     {
@@ -1831,7 +1831,8 @@
       "referencedByDisciplineIds": [
         "DISC-08",
         "DISC-05",
-        "DISC-13"
+        "DISC-13",
+        "DISC-17"
       ],
       "competencyDomainCodes": [
         "D04",
@@ -1851,7 +1852,8 @@
             "disciplines": [
               "DISC-08",
               "DISC-05",
-              "DISC-13"
+              "DISC-13",
+              "DISC-17"
             ],
             "competencyDomainCodes": [
               "D04",
@@ -1871,7 +1873,8 @@
           "referencedByDisciplineIds": [
             "DISC-08",
             "DISC-05",
-            "DISC-13"
+            "DISC-13",
+            "DISC-17"
           ],
           "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
         },
@@ -3707,6 +3710,932 @@
       },
       "approvedAt": "2026-12-11",
       "approvedBy": "creator"
+    },
+    {
+      "id": "KN-CLASSROOM-LANGUAGE",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "課堂語言",
+      "titleEn": "Classroom Language",
+      "definitionZh": "教師在課堂中講解、提問、回饋與管理互動所用的語言，須同時可理解、真實且能支架學習。",
+      "primaryDisciplineId": "DISC-17",
+      "referencedByDisciplineIds": [
+        "DISC-17",
+        "DISC-08",
+        "DISC-13"
+      ],
+      "competencyDomainCodes": [
+        "D04",
+        "D07"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Classroom Language",
+          "conciseExplanation": "教師在課堂中講解、提問、回饋與管理互動所用的語言，須同時可理解、真實且能支架學習。",
+          "knowledgeCard": {
+            "titleZh": "課堂語言",
+            "titleEn": "Classroom Language",
+            "disciplines": [
+              "DISC-17",
+              "DISC-08",
+              "DISC-13"
+            ],
+            "competencyDomainCodes": [
+              "D04",
+              "D07"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "教師在課堂中講解、提問、回饋與管理互動所用的語言，須同時可理解、真實且能支架學習。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-17",
+            "DISC-08",
+            "DISC-13"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D04",
+            "D07"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-TEACHER-LANGUAGE-DEVELOPMENT",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "教師語言能力發展",
+      "titleEn": "Teacher Language Development",
+      "definitionZh": "教師維持與提升自身目標語言能力的長期計畫，包含輸入、產出、回饋與檢定參照。",
+      "primaryDisciplineId": "DISC-17",
+      "referencedByDisciplineIds": [
+        "DISC-17",
+        "DISC-16"
+      ],
+      "competencyDomainCodes": [
+        "D04",
+        "D15"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Teacher Language Development",
+          "conciseExplanation": "教師維持與提升自身目標語言能力的長期計畫，包含輸入、產出、回饋與檢定參照。",
+          "knowledgeCard": {
+            "titleZh": "教師語言能力發展",
+            "titleEn": "Teacher Language Development",
+            "disciplines": [
+              "DISC-17",
+              "DISC-16"
+            ],
+            "competencyDomainCodes": [
+              "D04",
+              "D15"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "教師維持與提升自身目標語言能力的長期計畫，包含輸入、產出、回饋與檢定參照。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-17",
+            "DISC-16"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D04",
+            "D15"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-LANGUAGE-PROFICIENCY-SCALES",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "語言能力量尺",
+      "titleEn": "Language Proficiency Scales",
+      "definitionZh": "描述語言能力等級的參照架構，用於設定目標、判讀表現與溝通程度，本身不是教師能力框架。",
+      "primaryDisciplineId": "DISC-17",
+      "referencedByDisciplineIds": [
+        "DISC-17",
+        "DISC-18"
+      ],
+      "competencyDomainCodes": [
+        "D04",
+        "D10"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Language Proficiency Scales",
+          "conciseExplanation": "描述語言能力等級的參照架構，用於設定目標、判讀表現與溝通程度，本身不是教師能力框架。",
+          "knowledgeCard": {
+            "titleZh": "語言能力量尺",
+            "titleEn": "Language Proficiency Scales",
+            "disciplines": [
+              "DISC-17",
+              "DISC-18"
+            ],
+            "competencyDomainCodes": [
+              "D04",
+              "D10"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "描述語言能力等級的參照架構，用於設定目標、判讀表現與溝通程度，本身不是教師能力框架。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-17",
+            "DISC-18"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D04",
+            "D10"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-DIGITAL-TOOL-CHOICE",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "數位工具選擇",
+      "titleEn": "Digital Tool Choice",
+      "definitionZh": "先定義教學目的與學習證據，再評估工具的適用性、成本、公平與隱私風險。",
+      "primaryDisciplineId": "DISC-19",
+      "referencedByDisciplineIds": [
+        "DISC-19",
+        "DISC-11"
+      ],
+      "competencyDomainCodes": [
+        "D14",
+        "D09"
+      ],
+      "courseIds": [
+        "micro-technology-ai-digcompedu-framework"
+      ],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Digital Tool Choice",
+          "conciseExplanation": "先定義教學目的與學習證據，再評估工具的適用性、成本、公平與隱私風險。",
+          "knowledgeCard": {
+            "titleZh": "數位工具選擇",
+            "titleEn": "Digital Tool Choice",
+            "disciplines": [
+              "DISC-19",
+              "DISC-11"
+            ],
+            "competencyDomainCodes": [
+              "D14",
+              "D09"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "先定義教學目的與學習證據，再評估工具的適用性、成本、公平與隱私風險。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-19",
+            "DISC-11"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [
+            "micro-technology-ai-digcompedu-framework"
+          ],
+          "competencyDomainCodes": [
+            "D14",
+            "D09"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-LEARNING-DATA-PRIVACY",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "學習資料隱私",
+      "titleEn": "Learning Data Privacy",
+      "definitionZh": "學習者資料的蒐集、使用與保存原則：最小化、知情同意、去識別化與教師可控。",
+      "primaryDisciplineId": "DISC-19",
+      "referencedByDisciplineIds": [
+        "DISC-19",
+        "DISC-20"
+      ],
+      "competencyDomainCodes": [
+        "D14",
+        "D15"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Learning Data Privacy",
+          "conciseExplanation": "學習者資料的蒐集、使用與保存原則：最小化、知情同意、去識別化與教師可控。",
+          "knowledgeCard": {
+            "titleZh": "學習資料隱私",
+            "titleEn": "Learning Data Privacy",
+            "disciplines": [
+              "DISC-19",
+              "DISC-20"
+            ],
+            "competencyDomainCodes": [
+              "D14",
+              "D15"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "學習者資料的蒐集、使用與保存原則：最小化、知情同意、去識別化與教師可控。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-19",
+            "DISC-20"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D14",
+            "D15"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-HUMAN-AI-BOUNDARY",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "人機協作邊界",
+      "titleEn": "Human-AI Collaboration Boundary",
+      "definitionZh": "AI 可協助解說、練習與回饋，但專業判斷、評量認定與教師責任不能外包給模型。",
+      "primaryDisciplineId": "DISC-19",
+      "referencedByDisciplineIds": [
+        "DISC-19",
+        "DISC-04",
+        "DISC-16"
+      ],
+      "competencyDomainCodes": [
+        "D14",
+        "D15"
+      ],
+      "courseIds": [
+        "micro-technology-ai-unesco-teacher-framework"
+      ],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Human-AI Collaboration Boundary",
+          "conciseExplanation": "AI 可協助解說、練習與回饋，但專業判斷、評量認定與教師責任不能外包給模型。",
+          "knowledgeCard": {
+            "titleZh": "人機協作邊界",
+            "titleEn": "Human-AI Collaboration Boundary",
+            "disciplines": [
+              "DISC-19",
+              "DISC-04",
+              "DISC-16"
+            ],
+            "competencyDomainCodes": [
+              "D14",
+              "D15"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "AI 可協助解說、練習與回饋，但專業判斷、評量認定與教師責任不能外包給模型。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-19",
+            "DISC-04",
+            "DISC-16"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [
+            "micro-technology-ai-unesco-teacher-framework"
+          ],
+          "competencyDomainCodes": [
+            "D14",
+            "D15"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-STUDENT-RIGHTS",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "學生權益",
+      "titleEn": "Student Rights",
+      "definitionZh": "學生受教、隱私、申訴與不受歧視等權益，是課堂決策的制度底線。",
+      "primaryDisciplineId": "DISC-20",
+      "referencedByDisciplineIds": [
+        "DISC-20",
+        "DISC-04",
+        "DISC-14"
+      ],
+      "competencyDomainCodes": [
+        "D15",
+        "D12"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Student Rights",
+          "conciseExplanation": "學生受教、隱私、申訴與不受歧視等權益，是課堂決策的制度底線。",
+          "knowledgeCard": {
+            "titleZh": "學生權益",
+            "titleEn": "Student Rights",
+            "disciplines": [
+              "DISC-20",
+              "DISC-04",
+              "DISC-14"
+            ],
+            "competencyDomainCodes": [
+              "D15",
+              "D12"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "學生受教、隱私、申訴與不受歧視等權益，是課堂決策的制度底線。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-20",
+            "DISC-04",
+            "DISC-14"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D15",
+            "D12"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-TEACHER-RIGHTS-DUTIES",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "教師權利義務",
+      "titleEn": "Teacher Rights and Duties",
+      "definitionZh": "教師的專業自主、勞動權益與法定義務邊界，影響教學決策與職業安全。",
+      "primaryDisciplineId": "DISC-20",
+      "referencedByDisciplineIds": [
+        "DISC-20",
+        "DISC-21"
+      ],
+      "competencyDomainCodes": [
+        "D15"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Teacher Rights and Duties",
+          "conciseExplanation": "教師的專業自主、勞動權益與法定義務邊界，影響教學決策與職業安全。",
+          "knowledgeCard": {
+            "titleZh": "教師權利義務",
+            "titleEn": "Teacher Rights and Duties",
+            "disciplines": [
+              "DISC-20",
+              "DISC-21"
+            ],
+            "competencyDomainCodes": [
+              "D15"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "教師的專業自主、勞動權益與法定義務邊界，影響教學決策與職業安全。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-20",
+            "DISC-21"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D15"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-DUE-PROCESS",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "正當程序",
+      "titleEn": "Due Process",
+      "definitionZh": "涉及學生或教師權益的處置須依公開、公平、可救濟的正式程序進行。",
+      "primaryDisciplineId": "DISC-20",
+      "referencedByDisciplineIds": [
+        "DISC-20",
+        "DISC-04"
+      ],
+      "competencyDomainCodes": [
+        "D15",
+        "D13"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Due Process",
+          "conciseExplanation": "涉及學生或教師權益的處置須依公開、公平、可救濟的正式程序進行。",
+          "knowledgeCard": {
+            "titleZh": "正當程序",
+            "titleEn": "Due Process",
+            "disciplines": [
+              "DISC-20",
+              "DISC-04"
+            ],
+            "competencyDomainCodes": [
+              "D15",
+              "D13"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "涉及學生或教師權益的處置須依公開、公平、可救濟的正式程序進行。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-20",
+            "DISC-04"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D15",
+            "D13"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-PARENT-COMMUNICATION",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "親師溝通",
+      "titleEn": "Parent-Teacher Communication",
+      "definitionZh": "以學習證據為基礎、尊重家庭脈絡的雙向溝通，共同支持學習者。",
+      "primaryDisciplineId": "DISC-21",
+      "referencedByDisciplineIds": [
+        "DISC-21",
+        "DISC-13"
+      ],
+      "competencyDomainCodes": [
+        "D15",
+        "D11"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Parent-Teacher Communication",
+          "conciseExplanation": "以學習證據為基礎、尊重家庭脈絡的雙向溝通，共同支持學習者。",
+          "knowledgeCard": {
+            "titleZh": "親師溝通",
+            "titleEn": "Parent-Teacher Communication",
+            "disciplines": [
+              "DISC-21",
+              "DISC-13"
+            ],
+            "competencyDomainCodes": [
+              "D15",
+              "D11"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "以學習證據為基礎、尊重家庭脈絡的雙向溝通，共同支持學習者。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-21",
+            "DISC-13"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D15",
+            "D11"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-PROFESSIONAL-COMMUNITY",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "專業學習社群",
+      "titleEn": "Professional Learning Community",
+      "definitionZh": "教師共同備課、互評與探究的協作結構，使個人經驗成為共享專業知識。",
+      "primaryDisciplineId": "DISC-21",
+      "referencedByDisciplineIds": [
+        "DISC-21",
+        "DISC-16",
+        "DISC-15"
+      ],
+      "competencyDomainCodes": [
+        "D15"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Professional Learning Community",
+          "conciseExplanation": "教師共同備課、互評與探究的協作結構，使個人經驗成為共享專業知識。",
+          "knowledgeCard": {
+            "titleZh": "專業學習社群",
+            "titleEn": "Professional Learning Community",
+            "disciplines": [
+              "DISC-21",
+              "DISC-16",
+              "DISC-15"
+            ],
+            "competencyDomainCodes": [
+              "D15"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "教師共同備課、互評與探究的協作結構，使個人經驗成為共享專業知識。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-21",
+            "DISC-16",
+            "DISC-15"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D15"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-TEACHER-WELLBEING",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "教師福祉",
+      "titleEn": "Teacher Wellbeing",
+      "definitionZh": "教師身心健康、工作負荷與職業永續的經營，是長期專業成長的前提。",
+      "primaryDisciplineId": "DISC-21",
+      "referencedByDisciplineIds": [
+        "DISC-21",
+        "DISC-16"
+      ],
+      "competencyDomainCodes": [
+        "D15"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Teacher Wellbeing",
+          "conciseExplanation": "教師身心健康、工作負荷與職業永續的經營，是長期專業成長的前提。",
+          "knowledgeCard": {
+            "titleZh": "教師福祉",
+            "titleEn": "Teacher Wellbeing",
+            "disciplines": [
+              "DISC-21",
+              "DISC-16"
+            ],
+            "competencyDomainCodes": [
+              "D15"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "教師身心健康、工作負荷與職業永續的經營，是長期專業成長的前提。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-21",
+            "DISC-16"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D15"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-LANGUAGE-TEST-CONSTRUCT",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "語言測驗構念",
+      "titleEn": "Language Test Construct",
+      "definitionZh": "測驗意圖測量的語言能力定義，決定題型、評分與結果詮釋是否成立。",
+      "primaryDisciplineId": "DISC-18",
+      "referencedByDisciplineIds": [
+        "DISC-18",
+        "DISC-12"
+      ],
+      "competencyDomainCodes": [
+        "D10",
+        "D01"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Language Test Construct",
+          "conciseExplanation": "測驗意圖測量的語言能力定義，決定題型、評分與結果詮釋是否成立。",
+          "knowledgeCard": {
+            "titleZh": "語言測驗構念",
+            "titleEn": "Language Test Construct",
+            "disciplines": [
+              "DISC-18",
+              "DISC-12"
+            ],
+            "competencyDomainCodes": [
+              "D10",
+              "D01"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "測驗意圖測量的語言能力定義，決定題型、評分與結果詮釋是否成立。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-18",
+            "DISC-12"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D10",
+            "D01"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-WASHBACK",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "測驗反撥效應",
+      "titleEn": "Washback",
+      "definitionZh": "測驗對教學內容與方法的反向影響，可正可負，須在設計時預先考量。",
+      "primaryDisciplineId": "DISC-18",
+      "referencedByDisciplineIds": [
+        "DISC-18",
+        "DISC-12",
+        "DISC-07"
+      ],
+      "competencyDomainCodes": [
+        "D10",
+        "D07"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Washback",
+          "conciseExplanation": "測驗對教學內容與方法的反向影響，可正可負，須在設計時預先考量。",
+          "knowledgeCard": {
+            "titleZh": "測驗反撥效應",
+            "titleEn": "Washback",
+            "disciplines": [
+              "DISC-18",
+              "DISC-12",
+              "DISC-07"
+            ],
+            "competencyDomainCodes": [
+              "D10",
+              "D07"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "測驗對教學內容與方法的反向影響，可正可負，須在設計時預先考量。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-18",
+            "DISC-12",
+            "DISC-07"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D10",
+            "D07"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
+    },
+    {
+      "id": "KN-SCORING-CONSISTENCY",
+      "level": 6,
+      "levelName": "Knowledge Node 知識節點",
+      "titleZh": "評分一致性",
+      "titleEn": "Scoring Consistency",
+      "definitionZh": "不同評分者與不同時間對同一表現給出相近判斷的程度，是信度的核心。",
+      "primaryDisciplineId": "DISC-18",
+      "referencedByDisciplineIds": [
+        "DISC-18",
+        "DISC-12"
+      ],
+      "competencyDomainCodes": [
+        "D10"
+      ],
+      "courseIds": [],
+      "status": "structure-adopted-content-pending-review",
+      "presentationLevels": {
+        "L1-quick-understanding": {
+          "coreConcept": "Scoring Consistency",
+          "conciseExplanation": "不同評分者與不同時間對同一表現給出相近判斷的程度，是信度的核心。",
+          "knowledgeCard": {
+            "titleZh": "評分一致性",
+            "titleEn": "Scoring Consistency",
+            "disciplines": [
+              "DISC-18",
+              "DISC-12"
+            ],
+            "competencyDomainCodes": [
+              "D10"
+            ]
+          },
+          "limit": "Orientation only; quick understanding cannot replace full learning."
+        },
+        "L2-conceptual-learning": {
+          "definitionZh": "不同評分者與不同時間對同一表現給出相近判斷的程度，是信度的核心。",
+          "relations": [],
+          "referencedByDisciplineIds": [
+            "DISC-18",
+            "DISC-12"
+          ],
+          "note": "Full theory, relations, cases, and comparisons live in linked courses and discipline outlines; node text is draft pending creator review."
+        },
+        "L3-professional-application": {
+          "courseIds": [],
+          "competencyDomainCodes": [
+            "D10"
+          ],
+          "note": "Tools, practice, design decisions, and assessment are carried by the linked L4 courses."
+        },
+        "L4-academic-inquiry": {
+          "status": "extension-not-entry-threshold",
+          "note": "Primary literature, evidence quality, controversies, and limits are an inquiry extension; not yet curated per node and never an entry threshold."
+        }
+      },
+      "adoptedAt": "2026-12-12",
+      "adoptedBy": "creator"
     }
   ],
   "edges": [
@@ -3961,6 +4890,96 @@
       "to": "KN-TASK-DESIGN",
       "type": "applies-to",
       "rationaleZh": "任務設計須控制同時處理的資訊量。"
+    },
+    {
+      "from": "KN-CLASSROOM-LANGUAGE",
+      "to": "KN-QUESTIONING",
+      "type": "supports",
+      "rationaleZh": "課堂語言品質決定提問能否引發思考與參與。"
+    },
+    {
+      "from": "KN-TEACHER-LANGUAGE-DEVELOPMENT",
+      "to": "KN-GROWTH-PLAN",
+      "type": "part-of",
+      "rationaleZh": "語言能力發展是教師專業成長計畫的一部分。"
+    },
+    {
+      "from": "KN-LANGUAGE-PROFICIENCY-SCALES",
+      "to": "KN-LANGUAGE-TEST-CONSTRUCT",
+      "type": "supports",
+      "rationaleZh": "能力量尺為測驗構念與結果詮釋提供參照。"
+    },
+    {
+      "from": "KN-DIGITAL-TOOL-CHOICE",
+      "to": "KN-AI-OUTPUT-AUDIT",
+      "type": "prerequisite",
+      "rationaleZh": "先依目的選工具，才談得上審查其產出。"
+    },
+    {
+      "from": "KN-LEARNING-DATA-PRIVACY",
+      "to": "KN-STUDENT-RIGHTS",
+      "type": "supports",
+      "rationaleZh": "資料隱私是學生權益在數位環境中的具體化。"
+    },
+    {
+      "from": "KN-HUMAN-AI-BOUNDARY",
+      "to": "KN-TEACHER-AGENCY",
+      "type": "supports",
+      "rationaleZh": "人機邊界保護教師的專業判斷與自主。"
+    },
+    {
+      "from": "KN-STUDENT-RIGHTS",
+      "to": "KN-LEARNER-DIGNITY",
+      "type": "supports",
+      "rationaleZh": "學生權益保障學習者尊嚴的制度底線。"
+    },
+    {
+      "from": "KN-TEACHER-RIGHTS-DUTIES",
+      "to": "KN-DUE-PROCESS",
+      "type": "supports",
+      "rationaleZh": "權利義務的落實需要正當程序保障。"
+    },
+    {
+      "from": "KN-DUE-PROCESS",
+      "to": "KN-TEACHER-POWER",
+      "type": "contrasts",
+      "rationaleZh": "正當程序制衡教師權力的任意行使。"
+    },
+    {
+      "from": "KN-PARENT-COMMUNICATION",
+      "to": "KN-ACTIONABLE-FEEDBACK",
+      "type": "applies-to",
+      "rationaleZh": "親師溝通把可行動的回饋延伸到家庭支持。"
+    },
+    {
+      "from": "KN-PROFESSIONAL-COMMUNITY",
+      "to": "KN-PEER-FEEDBACK",
+      "type": "supports",
+      "rationaleZh": "專業社群提供同儕回饋的信任與結構。"
+    },
+    {
+      "from": "KN-TEACHER-WELLBEING",
+      "to": "KN-GROWTH-PLAN",
+      "type": "prerequisite",
+      "rationaleZh": "福祉是長期成長計畫可持續的前提。"
+    },
+    {
+      "from": "KN-LANGUAGE-TEST-CONSTRUCT",
+      "to": "KN-VALIDITY",
+      "type": "part-of",
+      "rationaleZh": "構念定義是效度論證的核心部分。"
+    },
+    {
+      "from": "KN-WASHBACK",
+      "to": "KN-CURRICULUM-ALIGNMENT",
+      "type": "applies-to",
+      "rationaleZh": "反撥效應檢驗測驗與課程目標是否對齊。"
+    },
+    {
+      "from": "KN-SCORING-CONSISTENCY",
+      "to": "KN-EVIDENCE-QUALITY",
+      "type": "supports",
+      "rationaleZh": "評分一致性決定表現證據的可信程度。"
     }
   ],
   "licensing": "Original OEW content; external sources are reference-only.",

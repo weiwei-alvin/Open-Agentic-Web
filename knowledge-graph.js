@@ -1,11 +1,11 @@
 // Knowledge graph summary + pathway traversal. Canonical data: knowledge-graph.json.
 export const KNOWLEDGE_GRAPH = {
   "id": "oew-knowledge-graph",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "approved",
   "dataUrl": "knowledge-graph.json",
-  "nodeCount": 48,
-  "edgeCount": 42,
+  "nodeCount": 63,
+  "edgeCount": 57,
   "relationTypes": [
     "prerequisite",
     "part-of",
@@ -15,7 +15,7 @@ export const KNOWLEDGE_GRAPH = {
     "contrasts"
   ],
   "doctrine": {
-    "skeletonNotFixedOrder": "16 門核心學科是知識骨架，不是固定修課順序；學習路徑依教師證據、短板與脈絡生成。",
+    "skeletonNotFixedOrder": "21 門核心學科是知識骨架，不是固定修課順序；學習路徑依教師證據、短板與脈絡生成。",
     "graphNotCatalog": "同一 L6 知識節點只建置一次，以 id 被多個學科、課程與學習路徑引用；關係以 typed edges 表達。",
     "competencyCore": "專業能力架構（D01–D15）是整個系統的核心，而非課程目錄；課程與節點都對應回能力領域。",
     "components": [
@@ -60,7 +60,7 @@ export const KNOWLEDGE_GRAPH = {
       "node.courseIds (L4 courses)",
       "approved micro-modules only"
     ],
-    "approvalGate": "Creator-approved courses may be recommended in a pathway; future pending-human-approval courses are review-only. External resources remain reference-only."
+    "approvalGate": "Creator-approved courses may be recommended in a pathway; pending-human-approval courses are review-only and must not be recommended. External resources remain reference-only."
   },
   "nodes": [
     {
@@ -111,7 +111,11 @@ export const KNOWLEDGE_GRAPH = {
       "competencyDomainCodes": [
         "D15"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-ethics-reflection-taking-responsibility-pd",
+        "micro-technology-ai-digcompedu-framework",
+        "micro-technology-ai-unesco-teacher-framework"
+      ]
     },
     {
       "id": "KN-LEARNER-MOTIVATION",
@@ -127,7 +131,9 @@ export const KNOWLEDGE_GRAPH = {
         "D03",
         "D11"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-learner-context-cambridge-learning-and-learner"
+      ]
     },
     {
       "id": "KN-SELF-EFFICACY",
@@ -143,7 +149,9 @@ export const KNOWLEDGE_GRAPH = {
         "D03",
         "D10"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-ethics-reflection-taking-responsibility-pd"
+      ]
     },
     {
       "id": "KN-PSYCHOLOGICAL-SAFETY",
@@ -160,6 +168,7 @@ export const KNOWLEDGE_GRAPH = {
         "D12"
       ],
       "courseIds": [
+        "micro-classroom-interaction-asking-questions",
         "micro-classroom-interaction-collaborative-classroom"
       ]
     },
@@ -177,7 +186,9 @@ export const KNOWLEDGE_GRAPH = {
         "D03",
         "D06"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-classroom-interaction-asking-questions"
+      ]
     },
     {
       "id": "KN-RETRIEVAL-PRACTICE",
@@ -194,7 +205,9 @@ export const KNOWLEDGE_GRAPH = {
         "D03",
         "D10"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-language-expertise-phonemic-chart-activities"
+      ]
     },
     {
       "id": "KN-TRANSFER",
@@ -214,7 +227,8 @@ export const KNOWLEDGE_GRAPH = {
         "D10"
       ],
       "courseIds": [
-        "MOD-C01"
+        "MOD-C01",
+        "micro-instructional-design-ucsd-course-design"
       ]
     },
     {
@@ -232,7 +246,9 @@ export const KNOWLEDGE_GRAPH = {
         "D12",
         "D15"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-assessment-evidence-feedback-that-works"
+      ]
     },
     {
       "id": "KN-TEACHER-POWER",
@@ -316,7 +332,9 @@ export const KNOWLEDGE_GRAPH = {
         "D01",
         "D08"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-language-expertise-jazzing-up-grammar"
+      ]
     },
     {
       "id": "KN-DECLARATIVE-PROCEDURAL",
@@ -332,7 +350,11 @@ export const KNOWLEDGE_GRAPH = {
         "D02",
         "D10"
       ],
-      "courseIds": []
+      "courseIds": [
+        "MOD-C01",
+        "micro-language-expertise-jazzing-up-grammar",
+        "micro-learner-context-cambridge-learning-and-learner"
+      ]
     },
     {
       "id": "KN-COMPREHENSIBLE-INPUT",
@@ -348,7 +370,9 @@ export const KNOWLEDGE_GRAPH = {
         "D02",
         "D07"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-learner-context-cambridge-learning-and-learner"
+      ]
     },
     {
       "id": "KN-INTERLANGUAGE",
@@ -365,7 +389,9 @@ export const KNOWLEDGE_GRAPH = {
         "D08",
         "D10"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-learner-context-cambridge-learning-and-learner"
+      ]
     },
     {
       "id": "KN-TASK-BASED-LEARNING",
@@ -381,7 +407,9 @@ export const KNOWLEDGE_GRAPH = {
         "D07",
         "D06"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-classroom-interaction-collaborative-classroom"
+      ]
     },
     {
       "id": "KN-SCAFFOLDING",
@@ -399,7 +427,8 @@ export const KNOWLEDGE_GRAPH = {
         "D12"
       ],
       "courseIds": [
-        "MOD-C01"
+        "MOD-C01",
+        "micro-instructional-design-cast-udl-guidelines"
       ]
     },
     {
@@ -451,7 +480,9 @@ export const KNOWLEDGE_GRAPH = {
         "D08",
         "D10"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-language-expertise-jazzing-up-grammar"
+      ]
     },
     {
       "id": "KN-TEACHER-LANGUAGE",
@@ -461,13 +492,16 @@ export const KNOWLEDGE_GRAPH = {
       "referencedByDisciplineIds": [
         "DISC-08",
         "DISC-05",
-        "DISC-13"
+        "DISC-13",
+        "DISC-17"
       ],
       "competencyDomainCodes": [
         "D04",
         "D08"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-language-expertise-phonemic-chart-activities"
+      ]
     },
     {
       "id": "KN-BACKWARD-DESIGN",
@@ -504,7 +538,8 @@ export const KNOWLEDGE_GRAPH = {
         "D10"
       ],
       "courseIds": [
-        "MOD-C01"
+        "MOD-C01",
+        "micro-instructional-design-ucsd-course-design"
       ]
     },
     {
@@ -521,7 +556,9 @@ export const KNOWLEDGE_GRAPH = {
         "D05",
         "D02"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-instructional-design-ucsd-course-design"
+      ]
     },
     {
       "id": "KN-TASK-DESIGN",
@@ -586,7 +623,10 @@ export const KNOWLEDGE_GRAPH = {
         "D09",
         "D12"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-technology-ai-digcompedu-framework",
+        "micro-technology-ai-unesco-teacher-framework"
+      ]
     },
     {
       "id": "KN-AI-OUTPUT-AUDIT",
@@ -621,7 +661,8 @@ export const KNOWLEDGE_GRAPH = {
         "D14"
       ],
       "courseIds": [
-        "micro-instructional-design-cast-udl-guidelines"
+        "micro-instructional-design-cast-udl-guidelines",
+        "micro-technology-ai-digcompedu-framework"
       ]
     },
     {
@@ -638,7 +679,9 @@ export const KNOWLEDGE_GRAPH = {
         "D10",
         "D05"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-assessment-evidence-cambridge-formative-assessment-kit"
+      ]
     },
     {
       "id": "KN-FORMATIVE-ASSESSMENT",
@@ -655,7 +698,8 @@ export const KNOWLEDGE_GRAPH = {
         "D03"
       ],
       "courseIds": [
-        "micro-assessment-evidence-cambridge-formative-assessment-kit"
+        "micro-assessment-evidence-cambridge-formative-assessment-kit",
+        "micro-assessment-evidence-feedback-that-works"
       ]
     },
     {
@@ -707,7 +751,9 @@ export const KNOWLEDGE_GRAPH = {
         "D11",
         "D06"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-classroom-interaction-collaborative-classroom"
+      ]
     },
     {
       "id": "KN-BEHAVIOR-SUPPORT",
@@ -740,6 +786,7 @@ export const KNOWLEDGE_GRAPH = {
         "D03"
       ],
       "courseIds": [
+        "micro-instructional-design-cast-udl-guidelines",
         "micro-learner-context-mixed-ability-needs-analysis"
       ]
     },
@@ -759,7 +806,8 @@ export const KNOWLEDGE_GRAPH = {
         "D06"
       ],
       "courseIds": [
-        "micro-instructional-design-cast-udl-guidelines"
+        "micro-instructional-design-cast-udl-guidelines",
+        "micro-learner-context-mixed-ability-needs-analysis"
       ]
     },
     {
@@ -775,7 +823,9 @@ export const KNOWLEDGE_GRAPH = {
         "D12",
         "D10"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-learner-context-mixed-ability-needs-analysis"
+      ]
     },
     {
       "id": "KN-EVIDENCE-QUALITY",
@@ -791,7 +841,10 @@ export const KNOWLEDGE_GRAPH = {
         "D15",
         "D10"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-assessment-evidence-cambridge-formative-assessment-kit",
+        "micro-ethics-reflection-classroom-action-research"
+      ]
     },
     {
       "id": "KN-CORRELATION-CAUSATION",
@@ -806,7 +859,9 @@ export const KNOWLEDGE_GRAPH = {
         "D15",
         "D03"
       ],
-      "courseIds": []
+      "courseIds": [
+        "micro-ethics-reflection-classroom-action-research"
+      ]
     },
     {
       "id": "KN-ACTION-RESEARCH",
@@ -837,6 +892,7 @@ export const KNOWLEDGE_GRAPH = {
         "D15"
       ],
       "courseIds": [
+        "micro-ethics-reflection-classroom-action-research",
         "micro-ethics-reflection-taking-responsibility-pd"
       ]
     },
@@ -870,9 +926,240 @@ export const KNOWLEDGE_GRAPH = {
       "courseIds": [
         "micro-ethics-reflection-taking-responsibility-pd"
       ]
+    },
+    {
+      "id": "KN-CLASSROOM-LANGUAGE",
+      "titleZh": "課堂語言",
+      "titleEn": "Classroom Language",
+      "primaryDisciplineId": "DISC-17",
+      "referencedByDisciplineIds": [
+        "DISC-17",
+        "DISC-08",
+        "DISC-13"
+      ],
+      "competencyDomainCodes": [
+        "D04",
+        "D07"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-TEACHER-LANGUAGE-DEVELOPMENT",
+      "titleZh": "教師語言能力發展",
+      "titleEn": "Teacher Language Development",
+      "primaryDisciplineId": "DISC-17",
+      "referencedByDisciplineIds": [
+        "DISC-17",
+        "DISC-16"
+      ],
+      "competencyDomainCodes": [
+        "D04",
+        "D15"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-LANGUAGE-PROFICIENCY-SCALES",
+      "titleZh": "語言能力量尺",
+      "titleEn": "Language Proficiency Scales",
+      "primaryDisciplineId": "DISC-17",
+      "referencedByDisciplineIds": [
+        "DISC-17",
+        "DISC-18"
+      ],
+      "competencyDomainCodes": [
+        "D04",
+        "D10"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-DIGITAL-TOOL-CHOICE",
+      "titleZh": "數位工具選擇",
+      "titleEn": "Digital Tool Choice",
+      "primaryDisciplineId": "DISC-19",
+      "referencedByDisciplineIds": [
+        "DISC-19",
+        "DISC-11"
+      ],
+      "competencyDomainCodes": [
+        "D14",
+        "D09"
+      ],
+      "courseIds": [
+        "micro-technology-ai-digcompedu-framework"
+      ]
+    },
+    {
+      "id": "KN-LEARNING-DATA-PRIVACY",
+      "titleZh": "學習資料隱私",
+      "titleEn": "Learning Data Privacy",
+      "primaryDisciplineId": "DISC-19",
+      "referencedByDisciplineIds": [
+        "DISC-19",
+        "DISC-20"
+      ],
+      "competencyDomainCodes": [
+        "D14",
+        "D15"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-HUMAN-AI-BOUNDARY",
+      "titleZh": "人機協作邊界",
+      "titleEn": "Human-AI Collaboration Boundary",
+      "primaryDisciplineId": "DISC-19",
+      "referencedByDisciplineIds": [
+        "DISC-19",
+        "DISC-04",
+        "DISC-16"
+      ],
+      "competencyDomainCodes": [
+        "D14",
+        "D15"
+      ],
+      "courseIds": [
+        "micro-technology-ai-unesco-teacher-framework"
+      ]
+    },
+    {
+      "id": "KN-STUDENT-RIGHTS",
+      "titleZh": "學生權益",
+      "titleEn": "Student Rights",
+      "primaryDisciplineId": "DISC-20",
+      "referencedByDisciplineIds": [
+        "DISC-20",
+        "DISC-04",
+        "DISC-14"
+      ],
+      "competencyDomainCodes": [
+        "D15",
+        "D12"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-TEACHER-RIGHTS-DUTIES",
+      "titleZh": "教師權利義務",
+      "titleEn": "Teacher Rights and Duties",
+      "primaryDisciplineId": "DISC-20",
+      "referencedByDisciplineIds": [
+        "DISC-20",
+        "DISC-21"
+      ],
+      "competencyDomainCodes": [
+        "D15"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-DUE-PROCESS",
+      "titleZh": "正當程序",
+      "titleEn": "Due Process",
+      "primaryDisciplineId": "DISC-20",
+      "referencedByDisciplineIds": [
+        "DISC-20",
+        "DISC-04"
+      ],
+      "competencyDomainCodes": [
+        "D15",
+        "D13"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-PARENT-COMMUNICATION",
+      "titleZh": "親師溝通",
+      "titleEn": "Parent-Teacher Communication",
+      "primaryDisciplineId": "DISC-21",
+      "referencedByDisciplineIds": [
+        "DISC-21",
+        "DISC-13"
+      ],
+      "competencyDomainCodes": [
+        "D15",
+        "D11"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-PROFESSIONAL-COMMUNITY",
+      "titleZh": "專業學習社群",
+      "titleEn": "Professional Learning Community",
+      "primaryDisciplineId": "DISC-21",
+      "referencedByDisciplineIds": [
+        "DISC-21",
+        "DISC-16",
+        "DISC-15"
+      ],
+      "competencyDomainCodes": [
+        "D15"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-TEACHER-WELLBEING",
+      "titleZh": "教師福祉",
+      "titleEn": "Teacher Wellbeing",
+      "primaryDisciplineId": "DISC-21",
+      "referencedByDisciplineIds": [
+        "DISC-21",
+        "DISC-16"
+      ],
+      "competencyDomainCodes": [
+        "D15"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-LANGUAGE-TEST-CONSTRUCT",
+      "titleZh": "語言測驗構念",
+      "titleEn": "Language Test Construct",
+      "primaryDisciplineId": "DISC-18",
+      "referencedByDisciplineIds": [
+        "DISC-18",
+        "DISC-12"
+      ],
+      "competencyDomainCodes": [
+        "D10",
+        "D01"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-WASHBACK",
+      "titleZh": "測驗反撥效應",
+      "titleEn": "Washback",
+      "primaryDisciplineId": "DISC-18",
+      "referencedByDisciplineIds": [
+        "DISC-18",
+        "DISC-12",
+        "DISC-07"
+      ],
+      "competencyDomainCodes": [
+        "D10",
+        "D07"
+      ],
+      "courseIds": []
+    },
+    {
+      "id": "KN-SCORING-CONSISTENCY",
+      "titleZh": "評分一致性",
+      "titleEn": "Scoring Consistency",
+      "primaryDisciplineId": "DISC-18",
+      "referencedByDisciplineIds": [
+        "DISC-18",
+        "DISC-12"
+      ],
+      "competencyDomainCodes": [
+        "D10"
+      ],
+      "courseIds": []
     }
   ]
 };
+
 
 // Pathway hook: competency -> nodes -> courses. Future pending micro-modules stay
 // review-only; callers must apply the micro-module approval gate before

@@ -524,10 +524,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     learningPath.type = "button";
     learningPath.disabled = !canGenerateLearningPath(state);
     learningPath.addEventListener("click", () => {
-      if (!canGenerateLearningPath(state)) return;
-      state = { ...state, wizardStep: 2 };
-      focusStepHeading = true;
-      render();
+      render("Diagnosis confirmed. Learning-path generation is the next step in the growth cycle.");
     });
     actions.append(confirm, learningPath);
     confirmation.append(actions);
@@ -538,7 +535,6 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
 
     const journey = element("section", "workspace-card curriculum-journey");
     journey.append(
-      element("p", "notice", "Your diagnosis is confirmed. This example includes a curated learning path and a practice task."),
       element("h3", "", "Next: a short course and a practice task"),
       element("p", "", `${PILOT_MODULE.title} — about ${PILOT_MODULE.estimatedMinutes} minutes. Design one unit, try it in class, and compare the new evidence with your baseline.`),
       element("h4", "", "What you will be able to do"),
@@ -622,7 +618,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     const back = element("button", "", "Back");
     back.type = "button"; back.disabled = step === 0;
     back.addEventListener("click", () => { state = { ...state, wizardStep: step - 1 }; focusStepHeading = true; render(); });
-    const next = element("button", "", step === WIZARD_STEPS.length - 1 ? "Finish — review and save in Portfolio" : "Next");
+    const next = element("button", "", step === WIZARD_STEPS.length - 1 ? "Finish — review and save below" : "Next");
     next.type = "button"; next.disabled = Boolean(stepError);
     next.addEventListener("click", () => {
       if (step < WIZARD_STEPS.length - 1) {
@@ -630,8 +626,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
         focusStepHeading = true;
         render();
       } else {
-        render("Cycle complete. Save it from your Portfolio to keep it in this browser.");
-        if (typeof window !== "undefined") window.location.hash = "portfolio-tools";
+        render("Cycle complete. Save it from your Portfolio tools below to keep it in this browser.");
       }
     });
     nav.append(back, next);

@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 1 | [PHILOSOPHY.md](PHILOSOPHY.md) | 核心理念與不可妥協的原則 | 教育系統 |
 | 2 | [COMPETENCY-FRAMEWORK.md](COMPETENCY-FRAMEWORK.md) | 我們要培養什麼樣的教師 | 教育系統 |
-| 3 | [CURRICULUM-ARCHITECTURE.md](CURRICULUM-ARCHITECTURE.md) | 16 門核心學科與知識架構 | 教育系統 |
+| 3 | [CURRICULUM-ARCHITECTURE.md](CURRICULUM-ARCHITECTURE.md) | 21 門核心學科與知識架構 | 教育系統 |
 | 4 | [LEARNING-FRAMEWORK.md](LEARNING-FRAMEWORK.md) | 教師如何進行自主專業學習 | 教育系統 |
 | 5 | [INSTRUCTIONAL-FRAMEWORK.md](INSTRUCTIONAL-FRAMEWORK.md) | 我們如何設計及教授課程 | 教育系統 |
 | 6 | [LEARNING-SUPPORT-FRAMEWORK.md](LEARNING-SUPPORT-FRAMEWORK.md) | 平台如何支援教師學習 | 教育系統 |

@@ -1,12 +1,18 @@
 # Open Educator Web 核心學科架構
 
-狀態：結構與學科內容已由創作者於 2026-12-11 核准（`approved`）。版本 0.1.0。
+狀態：21 門學科／五大知識領域架構由創作者於 2026-12-12 採用（取代 2026-12-11 核准的 16 門架構）。既有學科內容 2026-12-11 核准；新增學科大綱為 structure-adopted-content-pending-review。版本 0.2.0。
+
+## 編號與穩定 ID
+
+創作者顯示編號 01–21 存於每學科 `number` 欄位；穩定 ID 不因重新編號而改變，避免知識圖譜、課程與階層範例的引用失效。新增學科取得新 ID：09 教師語言能力與課堂語言 `DISC-17`、10 語言測驗與評量 `DISC-18`（自原教育評量與語言測驗拆分）、15 數位教育與人工智慧 `DISC-19`（自原教材設計與教育科技拆分）、20 教育政策、法規與學生權益 `DISC-20`、21 教師專業關係、職涯與福祉 `DISC-21`。原 `DISC-12` 更名為 14 教育評量，原 `DISC-11` 更名為 13 教材設計與資源發展。完整對照見 `core-disciplines.json` 的 `renumbering`。
+
+課程缺口（如實標示於資料 `courseCoverage`）：新增學科尚無專屬課程；15 數位教育與人工智慧有兩門既有相關短課程。01 教育學基礎、04 教育哲學與倫理、13 教材設計與資源發展亦尚無專屬課程。
 
 ## 四個核心問題
 
 本架構與 OEW 全部內容共同回答四個問題，並貫徹 OEW 理念：開放、平等、持續演化的教師專業成長生態系；教師自主、以證據為本、不排名，維護學習者尊嚴、公平與自主；AI 是學習夥伴而非教師替代者；核心成長支持免費或低成本。
 
-1. **老師們該學什麼？** — L1–L6 六層階層、16 核心學科與 D01–D15 能力架構（本文件主要回答此問）。
+1. **老師們該學什麼？** — L1–L6 六層階層、21 核心學科與 D01–D15 能力架構（本文件主要回答此問）。
 2. **老師們怎麼學？** — 成長循環：真實問題、證據、假設、實踐、第二次證據與反思；各學科的可觀察成果即以此方式檢驗。
 3. **我們怎麼教？** — 課程模組、課程與學習單元的設計，包括逆向設計 pilot 與原創微模組。
 4. **我們怎麼幫助老師學？** — 診斷假設、AI 導師與 agents、同儕觀點、短板／進步視圖與核准資源，支持教師自主選擇下一步。
@@ -15,8 +21,8 @@
 
 | 層級 | 名稱 | ID 形式 | 範例 |
 |---|---|---|---|
-| L1 | 知識領域 Domain | `AREA-01..AREA-04` | 課程與教學 |
-| L2 | 核心學科 Discipline | `DISC-01..DISC-16` | 課程設計 |
+| L1 | 知識領域 Domain | `AREA-01..AREA-05` | 課程與教學 |
+| L2 | 核心學科 Discipline | `DISC-01..DISC-21`（穩定 ID；顯示編號見 `number`） | 課程設計 |
 | L3 | 課程模組 Module | `L3-<DISC>-<nn>` | 課程設計理論與架構 |
 | L4 | 課程 Course | `MOD-* / micro-*` | Backward Design |
 | L5 | 學習單元 Unit | `<course>-U<n>` | UbD Stage 1 |
@@ -28,47 +34,43 @@
 
 ### 範例分支：課程設計 → 逆向設計
 
-- L3 `L3-DISC09-01` 課程設計理論與架構（Curriculum Design Theory and Architecture），parent：`DISC-09`
+- L3 `L3-DISC09-01` 課程設計理論與架構，parent：`DISC-09`（顯示編號 11 課程設計）
 - L4 `MOD-C01` 逆向設計（Backward Design for Language Teachers），parent：`L3-DISC09-01`
-- L5 `MOD-C01-U1` 階段一：確認期望結果（UbD Stage 1 — Identify Desired Results），parent：`MOD-C01`
-- L5 `MOD-C01-U2` 階段二：決定可接受證據（UbD Stage 2 — Determine Acceptable Evidence），parent：`MOD-C01`
-- L5 `MOD-C01-U3` 階段三：規劃學習經驗（UbD Stage 3 — Plan Learning Experiences），parent：`MOD-C01`
-- L6 `KN-MODC01-TRANSFER-GOALS` 遷移目標（Transfer Goals），parent：`MOD-C01-U1`
-- L6 `KN-MODC01-ESSENTIAL-QUESTIONS` 核心問題（Essential Questions），parent：`MOD-C01-U1`
-- L6 `KN-MODC01-UNDERSTANDING` 持久理解（Understanding），parent：`MOD-C01-U1`
-- L6 `KN-MODC01-PERFORMANCE-EVIDENCE` 表現證據（Performance Evidence），parent：`MOD-C01-U2`
-- L6 `KN-MODC01-SCAFFOLD-RELEASE` 支架撤除（Scaffold Release），parent：`MOD-C01-U3`
+- L5 單元為 UbD Stage 1/2/3；L6 知識節點含 Transfer Goals、Essential Questions、Understanding 等。
 
-既有 Backward Design pilot（MOD-C01）即 L4 課程，位於 DISC-09 課程設計之下；其 L5 單元為 UbD Stage 1/2/3，L6 知識節點含 Transfer Goals、Essential Questions、Understanding 等。
+## 五大知識領域與二十一核心學科總覽
 
-## 四大知識領域與十六核心學科總覽
-
-| 學科 | 知識領域 | 對應能力領域（主／輔） | 相關模組 | 先備學科 | 建議順序 |
+| 編號 | 學科（穩定 ID） | 知識領域 | 對應能力領域（主／輔） | 相關模組 | 先備學科 |
 |---|---|---|---|---|---|
-| DISC-01 教育學基礎 | 教育基礎 | D15*、D03、D13 | — | — | 1 |
-| DISC-02 教育心理學 | 教育基礎 | D03*、D12 | micro-learner-context-cambridge-learning-and-learner | DISC-01 | 3 |
-| DISC-03 學習科學 | 教育基礎 | D03*、D02、D06 | micro-learner-context-cambridge-learning-and-learner, micro-assessment-evidence-feedback-that-works | DISC-02 | 5 |
-| DISC-04 教育哲學與倫理 | 教育基礎 | D15*、D13、D12 | — | DISC-01 | 4 |
-| DISC-05 英語語言學 | 語言教學基礎 | D01*、D04 | micro-language-expertise-jazzing-up-grammar, micro-language-expertise-phonemic-chart-activities | — | 2 |
-| DISC-06 第二語言習得 | 語言教學基礎 | D02*、D03、D08 | micro-learner-context-cambridge-learning-and-learner, micro-language-expertise-jazzing-up-grammar | DISC-03, DISC-05 | 6 |
-| DISC-07 語言教學法 | 語言教學基礎 | D07*、D08、D06 | micro-classroom-interaction-asking-questions, micro-classroom-interaction-collaborative-classroom, micro-language-expertise-jazzing-up-grammar | DISC-06 | 7 |
-| DISC-08 英語學科教學專業 | 語言教學基礎 | D08*、D04、D07、D01 | micro-language-expertise-phonemic-chart-activities, micro-language-expertise-jazzing-up-grammar, micro-classroom-interaction-asking-questions | DISC-05, DISC-07 | 8 |
-| DISC-09 課程設計 | 課程與教學 | D05*、D06、D10 | MOD-C01, micro-instructional-design-ucsd-course-design | DISC-01, DISC-03 | 9 |
-| DISC-10 教學設計 | 課程與教學 | D06*、D05、D03 | MOD-C01, micro-instructional-design-ucsd-course-design, micro-instructional-design-cast-udl-guidelines | DISC-03, DISC-09 | 10 |
-| DISC-11 教材設計與教育科技 | 課程與教學 | D09*、D14、D06 | micro-technology-ai-unesco-teacher-framework, micro-technology-ai-digcompedu-framework | DISC-10 | 12 |
-| DISC-12 教育評量與語言測驗 | 課程與教學 | D10*、D05 | micro-assessment-evidence-cambridge-formative-assessment-kit, micro-assessment-evidence-feedback-that-works, MOD-C01 | DISC-09, DISC-10 | 11 |
-| DISC-13 班級經營與課室互動 | 課室與專業發展 | D11*、D07、D12 | micro-classroom-interaction-collaborative-classroom, micro-classroom-interaction-asking-questions | DISC-02, DISC-07 | 13 |
-| DISC-14 差異化與融合教育 | 課室與專業發展 | D12*、D03、D09 | micro-learner-context-mixed-ability-needs-analysis, micro-instructional-design-cast-udl-guidelines | DISC-02, DISC-10 | 14 |
-| DISC-15 教育研究方法 | 課室與專業發展 | D15*、D10、D03 | micro-ethics-reflection-classroom-action-research | DISC-03, DISC-12 | 15 |
-| DISC-16 教學實習與反思實踐 | 課室與專業發展 | D15*、D11、D10、D07 | micro-ethics-reflection-taking-responsibility-pd, micro-ethics-reflection-classroom-action-research | DISC-07, DISC-13, DISC-15 | 16 |
+| 01 | 教育學基礎（`DISC-01`） | 教育基礎 | D15*、D03、D13 | —（尚無專屬課程） | — |
+| 02 | 教育心理學（`DISC-02`） | 教育基礎 | D03*、D12 | micro-learner-context-cambridge-learning-and-learner | DISC-01 |
+| 03 | 學習科學（`DISC-03`） | 教育基礎 | D03*、D02、D06 | micro-learner-context-cambridge-learning-and-learner, micro-assessment-evidence-feedback-that-works | DISC-02 |
+| 04 | 教育哲學與倫理（`DISC-04`） | 教育基礎 | D15*、D13、D12 | —（尚無專屬課程） | DISC-01 |
+| 05 | 英語語言學（`DISC-05`） | 語言教育專精 | D01*、D04 | micro-language-expertise-jazzing-up-grammar, micro-language-expertise-phonemic-chart-activities | — |
+| 06 | 第二語言習得（`DISC-06`） | 語言教育專精 | D02*、D03、D08 | micro-learner-context-cambridge-learning-and-learner, micro-language-expertise-jazzing-up-grammar | DISC-03, DISC-05 |
+| 07 | 語言教學法（`DISC-07`） | 語言教育專精 | D07*、D08、D06 | micro-classroom-interaction-asking-questions, micro-classroom-interaction-collaborative-classroom, micro-language-expertise-jazzing-up-grammar | DISC-06 |
+| 08 | 英語學科教學專業（`DISC-08`） | 語言教育專精 | D08*、D04、D07、D01 | micro-language-expertise-phonemic-chart-activities, micro-language-expertise-jazzing-up-grammar, micro-classroom-interaction-asking-questions | DISC-05, DISC-07 |
+| 09 | 教師語言能力與課堂語言（`DISC-17`） | 語言教育專精 | D04*、D01、D08 | —（尚無專屬課程） | DISC-05 |
+| 10 | 語言測驗與評量（`DISC-18`） | 語言教育專精 | D10*、D01、D02 | —（尚無專屬課程） | DISC-05, DISC-06 |
+| 11 | 課程設計（`DISC-09`） | 課程與教學 | D05*、D06、D10 | MOD-C01, micro-instructional-design-ucsd-course-design | DISC-01, DISC-03 |
+| 12 | 教學設計（`DISC-10`） | 課程與教學 | D06*、D05、D03 | MOD-C01, micro-instructional-design-ucsd-course-design, micro-instructional-design-cast-udl-guidelines | DISC-03, DISC-09 |
+| 13 | 教材設計與資源發展（`DISC-11`） | 課程與教學 | D09*、D06、D12 | —（尚無專屬課程） | DISC-10 |
+| 14 | 教育評量（`DISC-12`） | 課程與教學 | D10*、D05 | micro-assessment-evidence-cambridge-formative-assessment-kit, micro-assessment-evidence-feedback-that-works, MOD-C01 | DISC-09, DISC-10 |
+| 15 | 數位教育與人工智慧（`DISC-19`） | 課程與教學 | D14*、D09、D15 | micro-technology-ai-unesco-teacher-framework, micro-technology-ai-digcompedu-framework | DISC-10 |
+| 16 | 班級經營與課室互動（`DISC-13`） | 課室與教育實踐 | D11*、D07、D12 | micro-classroom-interaction-collaborative-classroom, micro-classroom-interaction-asking-questions | DISC-02, DISC-07 |
+| 17 | 差異化與融合教育（`DISC-14`） | 課室與教育實踐 | D12*、D03、D09 | micro-learner-context-mixed-ability-needs-analysis, micro-instructional-design-cast-udl-guidelines | DISC-02, DISC-10 |
+| 18 | 教學實習與反思實踐（`DISC-16`） | 課室與教育實踐 | D15*、D11、D10、D07 | micro-ethics-reflection-taking-responsibility-pd, micro-ethics-reflection-classroom-action-research | DISC-07, DISC-13, DISC-15 |
+| 19 | 教育研究方法（`DISC-15`） | 教師專業與教育治理 | D15*、D10、D03 | micro-ethics-reflection-classroom-action-research | DISC-03, DISC-12 |
+| 20 | 教育政策、法規與學生權益（`DISC-20`） | 教師專業與教育治理 | D15*、D13、D12 | —（尚無專屬課程） | DISC-01, DISC-04 |
+| 21 | 教師專業關係、職涯與福祉（`DISC-21`） | 教師專業與教育治理 | D15*、D11、D13 | —（尚無專屬課程） | DISC-16 |
 
 （* 為主要對應領域。）
 
-## L1 AREA-01 教育基礎（Foundations of Education）
+## L1 I. 教育基礎（Foundations of Education）
 
 理解教育目的、學習者發展與學習如何發生的基礎知識。
 
-### L2 DISC-01 教育學基礎（Foundations of Education）
+### 01 教育學基礎（Foundations of Education）`DISC-01`
 
 探討教育的目的、學校與社會的關係、教師角色與教育制度如何影響學習機會，作為所有教學判斷的起點。
 
@@ -88,9 +90,9 @@
 
 **對應能力領域**：D15 教師專業發展（primary）、D03 教育心理與學習科學（supporting）、D13 跨文化與多語教育（supporting）
 
-**相關模組**：尚無；**先備學科**：無；**建議順序**：1。
+**相關模組**：尚無專屬課程；**先備學科**：無；**狀態**：approved。
 
-### L2 DISC-02 教育心理學（Educational Psychology）
+### 02 教育心理學（Educational Psychology）`DISC-02`
 
 研究學習者的發展、動機、情緒與個別差異如何影響學習，協助教師理解行為背後的學習需求。
 
@@ -110,9 +112,9 @@
 
 **對應能力領域**：D03 教育心理與學習科學（primary）、D12 差異化與融合教育（supporting）
 
-**相關模組**：micro-learner-context-cambridge-learning-and-learner；**先備學科**：DISC-01；**建議順序**：3。
+**相關模組**：micro-learner-context-cambridge-learning-and-learner；**先備學科**：DISC-01；**狀態**：approved。
 
-### L2 DISC-03 學習科學（Learning Sciences）
+### 03 學習科學（Learning Sciences）`DISC-03`
 
 整合認知科學與教育研究，理解注意力、記憶、提取練習、回饋與遷移如何形成持久學習。
 
@@ -132,9 +134,9 @@
 
 **對應能力領域**：D03 教育心理與學習科學（primary）、D02 第二語言習得（supporting）、D06 教學設計（supporting）
 
-**相關模組**：micro-learner-context-cambridge-learning-and-learner, micro-assessment-evidence-feedback-that-works；**先備學科**：DISC-02；**建議順序**：5。
+**相關模組**：micro-learner-context-cambridge-learning-and-learner、micro-assessment-evidence-feedback-that-works；**先備學科**：DISC-02；**狀態**：approved。
 
-### L2 DISC-04 教育哲學與倫理（Philosophy and Ethics of Education）
+### 04 教育哲學與倫理（Philosophy and Ethics of Education）`DISC-04`
 
 反思知識、自由、公平與尊嚴等價值如何決定教學選擇，並建立教師面對兩難時的倫理判斷。
 
@@ -154,13 +156,13 @@
 
 **對應能力領域**：D15 教師專業發展（primary）、D13 跨文化與多語教育（supporting）、D12 差異化與融合教育（supporting）
 
-**相關模組**：尚無；**先備學科**：DISC-01；**建議順序**：4。
+**相關模組**：尚無專屬課程；**先備學科**：DISC-01；**狀態**：approved。
 
-## L1 AREA-02 語言教學基礎（Foundations of Language Teaching）
+## L1 II. 語言教育專精（Language Education Specialization）
 
-理解英語本身、第二語言習得與語言教學專業判斷的基礎知識。
+語言教師的學科專精：語言本身、習得歷程、教學法、教師語言能力與語言測驗。
 
-### L2 DISC-05 英語語言學（English Linguistics）
+### 05 英語語言學（English Linguistics）`DISC-05`
 
 系統理解英語的語音、詞彙、文法、語篇與語用，知道形式、意義與使用情境之間的關係。
 
@@ -180,9 +182,9 @@
 
 **對應能力領域**：D01 語言學知識（primary）、D04 教師語言能力（supporting）
 
-**相關模組**：micro-language-expertise-jazzing-up-grammar, micro-language-expertise-phonemic-chart-activities；**先備學科**：無；**建議順序**：2。
+**相關模組**：micro-language-expertise-jazzing-up-grammar、micro-language-expertise-phonemic-chart-activities；**先備學科**：無；**狀態**：approved。
 
-### L2 DISC-06 第二語言習得（Second Language Acquisition）
+### 06 第二語言習得（Second Language Acquisition）`DISC-06`
 
 研究第二語言如何從理解、辨識逐步發展為自動化產出，以及輸入、互動與輸出在其中的角色。
 
@@ -202,9 +204,9 @@
 
 **對應能力領域**：D02 第二語言習得（primary）、D03 教育心理與學習科學（supporting）、D08 語言技能教學（supporting）
 
-**相關模組**：micro-learner-context-cambridge-learning-and-learner, micro-language-expertise-jazzing-up-grammar；**先備學科**：DISC-03, DISC-05；**建議順序**：6。
+**相關模組**：micro-learner-context-cambridge-learning-and-learner、micro-language-expertise-jazzing-up-grammar；**先備學科**：DISC-03、DISC-05；**狀態**：approved。
 
-### L2 DISC-07 語言教學法（Language Teaching Methodology）
+### 07 語言教學法（Language Teaching Methodology）`DISC-07`
 
 比較不同語言教學取向的假設與適用條件，依學習問題選擇方法，而非套用單一流派。
 
@@ -224,9 +226,9 @@
 
 **對應能力領域**：D07 語言教學法（primary）、D08 語言技能教學（supporting）、D06 教學設計（supporting）
 
-**相關模組**：micro-classroom-interaction-asking-questions, micro-classroom-interaction-collaborative-classroom, micro-language-expertise-jazzing-up-grammar；**先備學科**：DISC-06；**建議順序**：7。
+**相關模組**：micro-classroom-interaction-asking-questions、micro-classroom-interaction-collaborative-classroom、micro-language-expertise-jazzing-up-grammar；**先備學科**：DISC-06；**狀態**：approved。
 
-### L2 DISC-08 英語學科教學專業（English Subject Pedagogy）
+### 08 英語學科教學專業（English Subject Pedagogy）`DISC-08`
 
 整合英語知識與教學判斷：知道英語各技能如何教、常見困難在哪裡，以及教師自身語言如何成為學習資源。
 
@@ -246,13 +248,57 @@
 
 **對應能力領域**：D08 語言技能教學（primary）、D04 教師語言能力（supporting）、D07 語言教學法（supporting）、D01 語言學知識（supporting）
 
-**相關模組**：micro-language-expertise-phonemic-chart-activities, micro-language-expertise-jazzing-up-grammar, micro-classroom-interaction-asking-questions；**先備學科**：DISC-05, DISC-07；**建議順序**：8。
+**相關模組**：micro-language-expertise-phonemic-chart-activities、micro-language-expertise-jazzing-up-grammar、micro-classroom-interaction-asking-questions；**先備學科**：DISC-05、DISC-07；**狀態**：approved。
 
-## L1 AREA-03 課程與教學（Curriculum and Instruction）
+### 09 教師語言能力與課堂語言（Teacher Language Proficiency and Classroom Language）`DISC-17`
 
-把目標、證據、活動、教材與評量設計成可學習路徑的專業知識。
+教師自身的目標語言能力與課堂語言運用：講解、提問、回饋、鷹架與互動管理所需的語言，是語言教師的核心專業工具。
 
-### L2 DISC-09 課程設計（Curriculum Design）
+**核心問題**
+
+- 教師需要多高、多廣的目標語言能力才能有效教學？
+- 課堂語言如何同時做到可理解與真實溝通？
+- 教師如何持續維持與提升自己的語言能力？
+
+**關鍵概念**：教師語言能力、課堂語言、講解與提問語言、回饋語言、語言維持與發展
+
+**可觀察成果**
+
+- 能以清楚、適齡的目標語言進行講解、提問與回饋
+- 能依學習者程度調整課堂語言的複雜度與支架
+- 能訂定並執行自己的語言能力維持計畫
+
+**對應能力領域**：D04 教師語言能力（primary）、D01 語言學知識（supporting）、D08 語言技能教學（supporting）
+
+**相關模組**：尚無專屬課程；**先備學科**：DISC-05；**狀態**：structure-adopted-content-pending-review。
+
+### 10 語言測驗與評量（Language Testing and Assessment）`DISC-18`
+
+語言能力的測量與判讀：測驗設計、效度、信度、評分規準與測驗對教學的反撥效應，銜接課堂評量與外部檢定。
+
+**核心問題**
+
+- 一份語言測驗測到的真的是想測的能力嗎？
+- 評分如何兼顧一致性與對學習的回饋價值？
+- 測驗結果應如何回饋到教學決策？
+
+**關鍵概念**：構念效度、信度與評分一致性、評分規準、反撥效應、能力量尺
+
+**可觀察成果**
+
+- 能檢視一份語言測驗的構念、效度證據與適用範圍
+- 能設計含評分規準的語言表現任務
+- 能把測驗結果轉化為下一步教學決策
+
+**對應能力領域**：D10 評量與回饋（primary）、D01 語言學知識（supporting）、D02 第二語言習得（supporting）
+
+**相關模組**：尚無專屬課程；**先備學科**：DISC-05、DISC-06；**狀態**：structure-adopted-content-pending-review。
+
+## L1 III. 課程與教學（Curriculum and Instruction）
+
+把教育目的轉化為課程、教學設計、教材、評量與數位學習經驗。
+
+### 11 課程設計（Curriculum Design）`DISC-09`
 
 決定一段學習歷程要達成什麼、證據是什麼、內容如何排序，使目標、評量與活動彼此對齊。
 
@@ -272,9 +318,9 @@
 
 **對應能力領域**：D05 課程設計（primary）、D06 教學設計（supporting）、D10 評量與回饋（supporting）
 
-**相關模組**：MOD-C01, micro-instructional-design-ucsd-course-design；**先備學科**：DISC-01, DISC-03；**建議順序**：9。
+**相關模組**：MOD-C01、micro-instructional-design-ucsd-course-design；**先備學科**：DISC-01、DISC-03；**狀態**：approved。
 
-### L2 DISC-10 教學設計（Instructional Design）
+### 12 教學設計（Instructional Design）`DISC-10`
 
 把課程目標轉化為單堂課與任務層次的學習路徑，設計支架、練習與檢查點。
 
@@ -294,11 +340,11 @@
 
 **對應能力領域**：D06 教學設計（primary）、D05 課程設計（supporting）、D03 教育心理與學習科學（supporting）
 
-**相關模組**：MOD-C01, micro-instructional-design-ucsd-course-design, micro-instructional-design-cast-udl-guidelines；**先備學科**：DISC-03, DISC-09；**建議順序**：10。
+**相關模組**：MOD-C01、micro-instructional-design-ucsd-course-design、micro-instructional-design-cast-udl-guidelines；**先備學科**：DISC-03、DISC-09；**狀態**：approved。
 
-### L2 DISC-11 教材設計與教育科技（Materials Design and Educational Technology）
+### 13 教材設計與資源發展（Materials Design and Resource Development）`DISC-11`
 
-選擇、改編與創作教材與數位工具，使其服務學習目標，並審核內容品質、授權與可近性。
+選擇、改編與發展教材與學習資源，使其對齊學習目標、學習者需求與課室脈絡，並能被檢視與再利用。
 
 **核心問題**
 
@@ -314,13 +360,13 @@
 - 能在採用 AI 或數位工具前完成品質與風險審核
 - 能標示來源、授權狀態與使用邊界
 
-**對應能力領域**：D09 教材設計與資源運用（primary）、D14 數位科技與 AI 教學（supporting）、D06 教學設計（supporting）
+**對應能力領域**：D09 教材設計與資源運用（primary）、D06 教學設計（supporting）、D12 差異化與融合教育（supporting）
 
-**相關模組**：micro-technology-ai-unesco-teacher-framework, micro-technology-ai-digcompedu-framework；**先備學科**：DISC-10；**建議順序**：12。
+**相關模組**：尚無專屬課程；**先備學科**：DISC-10；**狀態**：approved。
 
-### L2 DISC-12 教育評量與語言測驗（Educational Assessment and Language Testing）
+### 14 教育評量（Educational Assessment）`DISC-12`
 
-設計能揭露真實能力的評量任務，判讀證據並給出可行動回饋，同時理解測驗的效度與公平。
+設計與判讀學習證據：形成性評量、回饋、評量規準與效度，使評量服務學習而非只做排名。語言測驗的專門知識見語言測驗與評量。
 
 **核心問題**
 
@@ -338,13 +384,35 @@
 
 **對應能力領域**：D10 評量與回饋（primary）、D05 課程設計（supporting）
 
-**相關模組**：micro-assessment-evidence-cambridge-formative-assessment-kit, micro-assessment-evidence-feedback-that-works, MOD-C01；**先備學科**：DISC-09, DISC-10；**建議順序**：11。
+**相關模組**：micro-assessment-evidence-cambridge-formative-assessment-kit、micro-assessment-evidence-feedback-that-works、MOD-C01；**先備學科**：DISC-09、DISC-10；**狀態**：approved。
 
-## L1 AREA-04 課室與專業發展（Classroom Practice and Professional Development）
+### 15 數位教育與人工智慧（Digital Education and Artificial Intelligence）`DISC-19`
 
-在真實課室中經營互動、照顧差異，並以研究與反思持續精進的專業知識。
+數位工具與 AI 在教育中的判斷與運用：先有教學目的，再選工具；審查 AI 產出、保護隱私，並確保科技服務學習而非取代教師判斷。
 
-### L2 DISC-13 班級經營與課室互動（Classroom Management and Interaction）
+**核心問題**
+
+- 什麼教學問題值得用數位工具或 AI 解決？
+- 如何審查 AI 產出的正確性、偏誤與適用性？
+- 科技使用如何兼顧公平、隱私與學習者自主？
+
+**關鍵概念**：目的先於工具、AI 產出審查、數位公平與無障礙、學習資料隱私、人機協作邊界
+
+**可觀察成果**
+
+- 能依教學目的評估並選擇數位或 AI 工具
+- 能審查 AI 生成教材的正確性與適用性後再使用
+- 能說明科技使用中的隱私與公平風險及因應方式
+
+**對應能力領域**：D14 數位科技與 AI 教學（primary）、D09 教材設計與資源運用（supporting）、D15 教師專業發展（supporting）
+
+**相關模組**：micro-technology-ai-unesco-teacher-framework、micro-technology-ai-digcompedu-framework；**先備學科**：DISC-10；**狀態**：structure-adopted-content-pending-review。
+
+## L1 IV. 課室與教育實踐（Classroom and Educational Practice）
+
+在真實課室中經營互動、回應差異，並透過實習與反思累積實踐知識。
+
+### 16 班級經營與課室互動（Classroom Management and Interaction）`DISC-13`
 
 建立常規、參與結構與互動規範，讓課室時間用於學習，並保護每位學習者的參與尊嚴。
 
@@ -364,9 +432,9 @@
 
 **對應能力領域**：D11 課堂管理（primary）、D07 語言教學法（supporting）、D12 差異化與融合教育（supporting）
 
-**相關模組**：micro-classroom-interaction-collaborative-classroom, micro-classroom-interaction-asking-questions；**先備學科**：DISC-02, DISC-07；**建議順序**：13。
+**相關模組**：micro-classroom-interaction-collaborative-classroom、micro-classroom-interaction-asking-questions；**先備學科**：DISC-02、DISC-07；**狀態**：approved。
 
-### L2 DISC-14 差異化與融合教育（Differentiation and Inclusive Education）
+### 17 差異化與融合教育（Differentiation and Inclusive Education）`DISC-14`
 
 依學習者差異提供多重進入路徑與支持，使不同起點的學習者都能參與同一有價值的學習目標。
 
@@ -386,31 +454,9 @@
 
 **對應能力領域**：D12 差異化與融合教育（primary）、D03 教育心理與學習科學（supporting）、D09 教材設計與資源運用（supporting）
 
-**相關模組**：micro-learner-context-mixed-ability-needs-analysis, micro-instructional-design-cast-udl-guidelines；**先備學科**：DISC-02, DISC-10；**建議順序**：14。
+**相關模組**：micro-learner-context-mixed-ability-needs-analysis、micro-instructional-design-cast-udl-guidelines；**先備學科**：DISC-02、DISC-10；**狀態**：approved。
 
-### L2 DISC-15 教育研究方法（Educational Research Methods）
-
-以系統方法提出問題、收集與判讀證據，區分相關與因果，評估研究結論的適用條件。
-
-**核心問題**
-
-- 這個問題能用什麼證據回答？
-- 結論的適用條件與限制是什麼？
-- 單次前後比較能證明什麼、不能證明什麼？
-
-**關鍵概念**：研究問題、證據品質、相關與因果、行動研究、研究倫理
-
-**可觀察成果**
-
-- 能把教學困惑寫成可檢驗的研究問題
-- 能評估證據品質與結論限制
-- 能設計小型、合倫理的課堂探究
-
-**對應能力領域**：D15 教師專業發展（primary）、D10 評量與回饋（supporting）、D03 教育心理與學習科學（supporting）
-
-**相關模組**：micro-ethics-reflection-classroom-action-research；**先備學科**：DISC-03, DISC-12；**建議順序**：15。
-
-### L2 DISC-16 教學實習與反思實踐（Teaching Practicum and Reflective Practice）
+### 18 教學實習與反思實踐（Teaching Practicum and Reflective Practice）`DISC-16`
 
 在真實教學中整合所有學科知識，透過觀察、回饋與反思循環，把經驗轉化為專業成長。
 
@@ -430,11 +476,81 @@
 
 **對應能力領域**：D15 教師專業發展（primary）、D11 課堂管理（supporting）、D10 評量與回饋（supporting）、D07 語言教學法（supporting）
 
-**相關模組**：micro-ethics-reflection-taking-responsibility-pd, micro-ethics-reflection-classroom-action-research；**先備學科**：DISC-07, DISC-13, DISC-15；**建議順序**：16。
+**相關模組**：micro-ethics-reflection-taking-responsibility-pd、micro-ethics-reflection-classroom-action-research；**先備學科**：DISC-07、DISC-13、DISC-15；**狀態**：approved。
+
+## L1 V. 教師專業與教育治理（Teacher Professionalism and Educational Governance）
+
+以研究、法規權益與專業關係支持教師的自主成長與職業永續。
+
+### 19 教育研究方法（Educational Research Methods）`DISC-15`
+
+以系統方法提出問題、收集與判讀證據，區分相關與因果，評估研究結論的適用條件。
+
+**核心問題**
+
+- 這個問題能用什麼證據回答？
+- 結論的適用條件與限制是什麼？
+- 單次前後比較能證明什麼、不能證明什麼？
+
+**關鍵概念**：研究問題、證據品質、相關與因果、行動研究、研究倫理
+
+**可觀察成果**
+
+- 能把教學困惑寫成可檢驗的研究問題
+- 能評估證據品質與結論限制
+- 能設計小型、合倫理的課堂探究
+
+**對應能力領域**：D15 教師專業發展（primary）、D10 評量與回饋（supporting）、D03 教育心理與學習科學（supporting）
+
+**相關模組**：micro-ethics-reflection-classroom-action-research；**先備學科**：DISC-03、DISC-12；**狀態**：approved。
+
+### 20 教育政策、法規與學生權益（Educational Policy, Law, and Student Rights）`DISC-20`
+
+教師工作所處的政策與法規框架：教師權利義務、學生權益、個資與校園安全、申訴與救濟程序，使專業判斷有制度依據。
+
+**核心問題**
+
+- 教師的權利、義務與責任邊界在哪裡？
+- 學生權益與個資在課堂中如何被保護？
+- 遇到爭議或申訴時，正式程序是什麼？
+
+**關鍵概念**：教師權利義務、學生權益、個人資料保護、校園安全、申訴與救濟
+
+**可觀察成果**
+
+- 能說明與自己教學直接相關的法規義務與權益保障
+- 能在課堂實務中保護學生個資與權益
+- 能辨識需要依正式程序處理的情境並知道管道
+
+**對應能力領域**：D15 教師專業發展（primary）、D13 跨文化與多語教育（supporting）、D12 差異化與融合教育（supporting）
+
+**相關模組**：尚無專屬課程；**先備學科**：DISC-01、DISC-04；**狀態**：structure-adopted-content-pending-review。
+
+### 21 教師專業關係、職涯與福祉（Professional Relationships, Career, and Teacher Wellbeing）`DISC-21`
+
+教師與家長、同事、學校與社群的專業關係，以及職涯發展與身心福祉的長期經營，使專業成長可以持續。
+
+**核心問題**
+
+- 如何與家長建立以學習證據為基礎的溝通？
+- 同儕協作如何真正提升教學而非增加負擔？
+- 教師如何規劃職涯並維持身心福祉？
+
+**關鍵概念**：親師溝通、同儕協作、專業學習社群、職涯發展、教師福祉
+
+**可觀察成果**
+
+- 能以學習證據與家長溝通並共同支持學習者
+- 能參與或建立有效的同儕協作與專業學習社群
+- 能訂定兼顧職涯發展與福祉的個人成長計畫
+
+**對應能力領域**：D15 教師專業發展（primary）、D11 課堂管理（supporting）、D13 跨文化與多語教育（supporting）
+
+**相關模組**：尚無專屬課程；**先備學科**：DISC-16；**狀態**：structure-adopted-content-pending-review。
 
 ## 既有資產分類（L4 課程）
 
-14 個原創微模組分類為 L4 課程，parent 為其主要學科（L2）；已核准（approved，2026-12-11）。
+14 個原創微模組分類為 L4 課程，parent 為其主要學科（L2）；已核准（approved，2026-12-11）。兩門數位／AI 微模組於 2026-12-12 改掛 15 數位教育與人工智慧（`DISC-19`），屬相關課程，非該學科專屬課程。
 
 | 資產 | 層級 | Parent 學科 |
 |---|---|---|
@@ -448,8 +564,8 @@
 | `micro-classroom-interaction-collaborative-classroom` | L4 Course | DISC-13 |
 | `micro-assessment-evidence-cambridge-formative-assessment-kit` | L4 Course | DISC-12 |
 | `micro-assessment-evidence-feedback-that-works` | L4 Course | DISC-12 |
-| `micro-technology-ai-unesco-teacher-framework` | L4 Course | DISC-11 |
-| `micro-technology-ai-digcompedu-framework` | L4 Course | DISC-11 |
+| `micro-technology-ai-unesco-teacher-framework` | L4 Course | DISC-19 |
+| `micro-technology-ai-digcompedu-framework` | L4 Course | DISC-19 |
 | `micro-ethics-reflection-taking-responsibility-pd` | L4 Course | DISC-16 |
 | `micro-ethics-reflection-classroom-action-research` | L4 Course | DISC-15 |
 
@@ -459,9 +575,4 @@ OEW-authored structure and summaries. No third-party framework descriptors copie
 
 ## System 01：骨架、圖譜與能力核心
 
-16 門核心學科是知識骨架，不是固定修課順序。同一 L6 知識節點只建置一次，
-以 id 被多個學科、課程與學習路徑引用（見 `knowledge-graph.json`；每學科的
-`knowledgeNodeIds` 即其引用清單）。系統由 Curriculum Map、Knowledge Graph、
-Competency Framework、Resource Library、Learning Pathways 五部分組成，
-其中專業能力架構（D01–D15）是系統核心，而非課程目錄。
-完整 doctrine 見 `docs/system-01-curriculum-system.md`。
+21 門核心學科是知識骨架，不是固定修課順序。同一 L6 知識節點只建置一次，以 id 被多個學科、課程與學習路徑引用（見 `knowledge-graph.json`；每學科的 `knowledgeNodeIds` 即其引用清單）。系統由 Curriculum Map、Knowledge Graph、Competency Framework、Resource Library、Learning Pathways 五部分組成，其中專業能力架構（D01–D15）是系統核心，而非課程目錄。完整 doctrine 見 `docs/system-01-curriculum-system.md`。
