@@ -6,10 +6,10 @@ import { App } from "../script.js";
 
 const readJson = async (name) => JSON.parse(await readFile(new URL(`../${name}`, import.meta.url), "utf8"));
 
-test("knowledge graph: >=40 unique L6 nodes across 16 disciplines, stored once", async () => {
+test("knowledge graph: >=60 unique L6 nodes across 21 disciplines, stored once", async () => {
   const kg = await readJson("knowledge-graph.json");
   const cd = await readJson("core-disciplines.json");
-  assert.ok(kg.nodes.length >= 40, kg.nodes.length);
+  assert.ok(kg.nodes.length >= 60, kg.nodes.length);
   const ids = kg.nodes.map((n) => n.id);
   assert.equal(new Set(ids).size, ids.length, "node ids unique, no duplicate definitions");
   const titles = kg.nodes.map((n) => n.titleZh);
@@ -24,7 +24,7 @@ test("knowledge graph: >=40 unique L6 nodes across 16 disciplines, stored once",
     for (const d of node.referencedByDisciplineIds) assert.ok(discIds.has(d), `${node.id} ${d}`);
     primary.add(node.primaryDisciplineId);
   }
-  assert.equal(primary.size, 16, "every discipline is primary for at least one node");
+  assert.equal(primary.size, 21, "every discipline is primary for at least one node");
   // Disciplines reference nodes by id only.
   for (const disc of cd.disciplines) {
     assert.ok(Array.isArray(disc.knowledgeNodeIds) && disc.knowledgeNodeIds.length, disc.id);

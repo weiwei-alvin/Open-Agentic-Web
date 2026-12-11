@@ -4,40 +4,36 @@ import test from "node:test";
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), "utf8");
 
-test("lean homepage separates courses, growth model and philosophy", async () => {
+test("homepage is seven sections; workspaces separated into workspace view", async () => {
   const page = await read("index.html");
-  const home = page.slice(page.indexOf('id="home-view"'), page.indexOf('id="about-view"'));
-  const order = ['class="hero"', 'id="continue"', 'id="start"', 'id="case-of-week"'];
+  const home = page.slice(page.indexOf('id="home-view"'), page.indexOf('id="workspace-view"'));
+  const order = ['class="hero"', 'id="start"', 'id="featured"', 'id="growth-cycle"',
+    'id="case-of-week"', 'id="continue"', 'id="about"'];
   let last = -1;
   for (const needle of order) {
     const at = home.indexOf(needle);
     assert.ok(at > last, `${needle} in homepage order`);
     last = at;
   }
-  for (const banned of ['id="featured"', 'id="growth-cycle"', 'id="about"', 'id="course-finder"', 'id="diagnostic-quiz"', 'id="example-case-app"',
+  for (const banned of ['id="course-finder"', 'id="diagnostic-quiz"', 'id="example-case-app"',
     'id="knowledge-graph-explorer"', 'id="studio-app"', 'id="agent-app"', "教育學基礎"])
     assert.ok(!home.includes(banned), `${banned} not stacked on homepage`);
   const workspace = page.slice(page.indexOf('id="workspace-view"'));
-  for (const id of ["pathways", "growth-cycle", "featured", "example-case", "academy", "find", "diagnostic",
+  for (const id of ["pathways", "example-case", "academy", "find", "diagnostic",
     "course-reader", "knowledge", "studio", "portfolio", "assistant"])
     assert.ok(workspace.includes(`id="${id}"`), `${id} reachable in workspace`);
   assert.match(workspace, /href="#top">← Home/);
   const { routeForHash } = await import("../views.js");
-  for (const hash of ["", "#top", "#start", "#case-of-week", "#continue"])
+  for (const hash of ["", "#top", "#start", "#featured", "#growth-cycle", "#case-of-week", "#continue", "#about"])
     assert.equal(routeForHash(hash), "home", hash);
-  for (const [hash, page] of Object.entries({
-    "#featured":"academy", "#growth-cycle":"pathways", "#academy":"academy", "#find":"academy",
-    "#diagnostic":"diagnostic", "#example-case":"pathways", "#library":"library", "#assessment":"assessment",
-    "#community":"community", "#studio":"studio", "#assistant":"assistant",
-    "#course=backward-design-for-language-teachers":"course", "#portfolio-tools":"portfolio",
-  })) assert.equal(routeForHash(hash), page, hash);
-  assert.equal(routeForHash("#about"), "about");
-  assert.equal(routeForHash("#philosophy"), "about");
+  for (const hash of ["#academy", "#find", "#diagnostic", "#example-case", "#library",
+    "#assessment", "#community", "#studio", "#assistant", "#course=backward-design-for-language-teachers"])
+    assert.equal(routeForHash(hash), "workspace", hash);
 });
 
 test("06 continue your journey: real local records only, hidden for new visitors", async () => {
   const page = await read("index.html");
-  const section = page.slice(page.indexOf('id="continue"'), page.indexOf('id="start"'));
+  const section = page.slice(page.indexOf('id="continue"'), page.indexOf('id="about"'));
   assert.match(section, /hidden>/);
   assert.match(section, /Welcome back, educator\./);
   assert.match(section, /繼續我的專業成長/);
