@@ -179,7 +179,7 @@
   ],
   "teachingCase": {
     "baseline": "24 of 28 learners answered target-grammar multiple-choice items correctly; accurate free-writing use was 32% of attempted target structures; only 9 of 28 attempted the structure more than once.",
-    "context": "Taiwan junior-high English, ages 13–15, CEFR A2, 28 students. Reconstructed, illustrative demo data.",
+    "context": "Taiwan junior-high English, ages 13–15, CEFR A2, 28 students. Example case with illustrative aggregate data.",
     "designMove": "Define free-writing evidence first, then plan guided sentence-combining, removable sentence frames, focused feedback, immediate revision, and a parallel free-writing check.",
     "diagnosisShortfall": "Goal, evidence, and practice are misaligned: recognition is measured and rehearsed, while independent written use is the stated goal."
   },
@@ -254,7 +254,7 @@
   },
   "workedExample": {
     "title": "Worked example (lightweight, pending creator review)",
-    "scenario": "{'baseline': '24 of 28 learners answered target-grammar multiple-choice items correctly; accurate free-writing use was 32% of attempted target structures; only 9 of 28 attempted the structure more than once.', 'context': 'Taiwan junior-high English, ages 13–15, CEFR A2, 28 students. Reconstructed, illustrative demo data.', 'designMove': 'Define free-writing evidence first, then plan guided sentence-combining, removable sentence frames, focused feedback, immediate revision, and a parallel free-writing check.', 'diagnosisShortfall': 'Goal, evidence, and practice are misaligned: recognition is me",
+    "scenario": "{'baseline': '24 of 28 learners answered target-grammar multiple-choice items correctly; accurate free-writing use was 32% of attempted target structures; only 9 of 28 attempted the structure more than once.', 'context': 'Taiwan junior-high English, ages 13–15, CEFR A2, 28 students. Example case with illustrative aggregate data.', 'designMove': 'Define free-writing evidence first, then plan guided sentence-combining, removable sentence frames, focused feedback, immediate revision, and a parallel free-writing check.', 'diagnosisShortfall': 'Goal, evidence, and practice are misaligned: recognition is me",
     "steps": [
       "Start from the outcome: Rewrite a grammar goal as observable free-writing performance, not only selected-response accuracy",
       "Name the concept doing the work: desired results.",

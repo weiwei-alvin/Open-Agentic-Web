@@ -12,145 +12,105 @@
     .tagline { font-size: 1.25rem; font-weight: 650; }
     .domains { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
     .domains article { border:1px solid #8886; border-radius:12px; padding:1rem; }
+    nav.areas { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 2rem; }
+    nav.areas a { border:1px solid #8886; border-radius:999px; padding:.35rem .9rem; text-decoration:none; }
+    section { scroll-margin-top:1rem; }
   </style>
   <script type="module" src="script.js"></script>
   <script type="module" src="guided-demo.js"></script>
   <script type="module" src="workspace-integration.js"></script>
   <script type="module" src="site.js"></script>
   <script type="module" src="knowledge-graph-ui.js"></script>
-  <script type="module" src="systems-ui.js"></script>
 </head>
 <body>
   <main>
     <h1>Open Educator Web</h1>
     <p class="tagline">Empowering every educator to become a better educator.</p>
-    <p>Open Educator Web helps language teachers turn one real classroom challenge into an evidence-based professional growth cycle: describe the challenge, collect baseline evidence, form testable hypotheses, learn, experiment, and reflect.</p>
-    <p>A good teacher is not defined by the highest degree, the most certificates, or charisma. A good teacher understands learners in context, sets worthwhile goals, designs effective learning experiences, gathers and interprets evidence, adjusts teaching, and keeps reflecting while protecting learner dignity, equity, and autonomy.</p>
-    <section id="guided-demo" aria-labelledby="guided-demo-heading">
-      <h2 id="guided-demo-heading">Guided demo — no API key required</h2>
-      <p>Walk through a structured diagnosis workspace using reconstructed, illustrative demo data. This is separate from live BYOK mode below: nothing here calls an LLM provider, and no API key is needed.</p>
-      <div id="guided-demo-app"></div>
-      <div id="workspace-tools"></div>
+    <p>Bring one real classroom challenge. Diagnose it from evidence, learn what the diagnosis points to, try a small change in your next lesson, and see what changed.</p>
+    <p><a href="#assistant">Start with your own classroom evidence</a> · <a href="#example-case">Try an example case first</a></p>
+    <nav class="areas" aria-label="Open Educator Web areas">
+      <a href="#academy">Academy</a>
+      <a href="#knowledge">Knowledge</a>
+      <a href="#library">Library</a>
+      <a href="#pathways">Pathways</a>
+      <a href="#studio">Studio</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#community">Community</a>
+      <a href="#assistant">AI assistant</a>
+    </nav>
+
+    <section id="pathways" aria-labelledby="pathways-heading">
+      <h2 id="pathways-heading">Pathways — start a growth cycle</h2>
+      <p>Choose how you want to learn today. Every route uses the same courses and workspace; you can switch routes at any time.</p>
+      <div class="domains">
+        <article><h3>系統化研修 Structured</h3><p>Build professional knowledge step by step across the disciplines.</p><p><a href="#academy">Browse the Academy</a></p></article>
+        <article><h3>能力本位研修 Competency-based</h3><p>Start from a diagnosis and fill the specific shortfall the evidence shows.</p><p><a href="#example-case">Try the example case</a></p></article>
+        <article><h3>即時需求學習 Just-in-time</h3><p>Start from a teaching problem you face now and find the relevant course.</p><p><a href="#library">Find a short course</a></p></article>
+        <article><h3>專案導向學習 Project-based</h3><p>Design a unit, material, or assessment and learn by making it.</p><p><a href="#studio">Open the Studio task</a></p></article>
+        <article><h3>自主探究學習 Self-directed inquiry</h3><p>Pick a concept and trace how it connects across disciplines.</p><p><a href="#knowledge">Explore the knowledge graph</a></p></article>
+        <article><h3>協作學習 Collaborative</h3><p>Get another viewpoint on your challenge before you decide.</p><p><a href="#community">Ask for a peer viewpoint</a></p></article>
+      </div>
+      <section id="example-case" aria-labelledby="example-case-heading">
+        <h3 id="example-case-heading">Try an example case 案例 — no API key required</h3>
+        <p>Work through a complete growth cycle: evidence, hypotheses you confirm or reject, a course, a one-lesson experiment, second evidence, and your shortfalls and progress. <small>Example case with illustrative aggregate data.</small> Nothing here calls an LLM provider. To work on your own classroom evidence instead, start with the assistant below.</p>
+        <div id="example-case-app"></div>
+        <div id="workspace-tools"></div>
+      </section>
     </section>
-    <section aria-labelledby="framework-heading">
-      <h2 id="framework-heading">Language teacher competency framework — fifteen domains</h2>
-      <p>Teachers can see dimension-level shortfalls and progress over time. The framework is a learning map, not a ranking, certification, or performance-evaluation system.</p>
+
+    <section id="academy" aria-labelledby="academy-heading">
+      <h2 id="academy-heading">Academy — choose a topic</h2>
+      <p>Start anywhere — pick the topic closest to the problem you face now. Featured course: <strong>Backward Design for Language Teachers</strong> （課程設計） — design a unit whose goals, evidence, and activities align, then test it in a real lesson.</p>
+      <h3>教育基礎 — Foundations of Education</h3>
       <div class="domains">
-        <article><h3>D01 Linguistic Knowledge</h3><p>Do I understand form, meaning, and use?</p></article>
-        <article><h3>D02 Second Language Acquisition</h3><p>How does recognition become usable knowledge?</p></article>
-        <article><h3>D03 Learning Sciences</h3><p>What conditions support durable learning?</p></article>
-        <article><h3>D04 Teacher Language Proficiency</h3><p>Can I model accurate, appropriate language?</p></article>
-        <article><h3>D05 Curriculum Design</h3><p>Are outcomes, evidence, and activities aligned?</p></article>
-        <article><h3>D06 Instructional Design</h3><p>How does a lesson become a learnable path?</p></article>
-        <article><h3>D07 Language Teaching Methodology</h3><p>Which method fits this learning problem?</p></article>
-        <article><h3>D08 Language Skills Pedagogy</h3><p>What support does each skill need?</p></article>
-        <article><h3>D09 Materials and Resources</h3><p>Do materials support the goal and learners?</p></article>
-        <article><h3>D10 Assessment and Feedback</h3><p>How do I know learning happened?</p></article>
-        <article><h3>D11 Classroom Management</h3><p>Do routines protect participation and dignity?</p></article>
-        <article><h3>D12 Differentiation and Inclusion</h3><p>How can every learner enter the task?</p></article>
-        <article><h3>D13 Intercultural and Multilingual Education</h3><p>How are language and culture respected?</p></article>
-        <article><h3>D14 Digital and AI Pedagogy</h3><p>How can tools expand learning responsibly?</p></article>
-        <article><h3>D15 Professional Development</h3><p>How do I keep becoming a better teacher?</p></article>
+        <article><h4>教育學基礎</h4><p>Foundations of Education</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>教育心理學</h4><p>Educational Psychology</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>學習科學</h4><p>Learning Sciences</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>教育哲學與倫理</h4><p>Philosophy and Ethics of Education</p><p><a href="#library">See related short courses</a></p></article>
+      </div>
+      <h3>語言教學基礎 — Foundations of Language Teaching</h3>
+      <div class="domains">
+        <article><h4>英語語言學</h4><p>English Linguistics</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>第二語言習得</h4><p>Second Language Acquisition</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>語言教學法</h4><p>Language Teaching Methodology</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>英語學科教學專業</h4><p>English Subject Pedagogy</p><p><a href="#library">See related short courses</a></p></article>
+      </div>
+      <h3>課程與教學 — Curriculum and Instruction</h3>
+      <div class="domains">
+        <article><h4>課程設計</h4><p>Curriculum Design</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>教學設計</h4><p>Instructional Design</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>教材設計與教育科技</h4><p>Materials Design and Educational Technology</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>教育評量與語言測驗</h4><p>Educational Assessment and Language Testing</p><p><a href="#library">See related short courses</a></p></article>
+      </div>
+      <h3>課室與專業發展 — Classroom Practice and Professional Development</h3>
+      <div class="domains">
+        <article><h4>班級經營與課室互動</h4><p>Classroom Management and Interaction</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>差異化與融合教育</h4><p>Differentiation and Inclusive Education</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>教育研究方法</h4><p>Educational Research Methods</p><p><a href="#library">See related short courses</a></p></article>
+        <article><h4>教學實習與反思實踐</h4><p>Teaching Practicum and Reflective Practice</p><p><a href="#library">See related short courses</a></p></article>
       </div>
     </section>
-    <section id="core-disciplines" aria-labelledby="core-disciplines-heading">
-      <h2 id="core-disciplines-heading">Core disciplines — sixteen disciplines, four knowledge areas</h2>
-      <p>Foundation layer of the curriculum: L1 Domain （知識領域） &gt; L2 Discipline （核心學科） &gt; L3 Module （課程模組） &gt; L4 Course （課程） &gt; L5 Unit （學習單元） &gt; L6 Knowledge Node （知識節點）. The D01–D15 competency domains are a cross-cutting competency layer mapped onto each discipline. Structure and discipline content creator-approved 2026-12-11. Full data: <a href="core-disciplines.json">core-disciplines.json</a>.</p>
-      <p>Four guiding questions: What should teachers learn? How do teachers learn? How do we teach? How do we help teachers learn? This section answers the first; the growth cycle, module design, and AI/peer support answer the rest — with teacher agency, evidence, no ranking, and AI as a partner, not a replacement.</p>
-      <h3>AREA-01 教育基礎 — Foundations of Education</h3>
-      <div class="domains">
-        <article><h4>DISC-01 教育學基礎</h4><p>Foundations of Education</p><p>Competency domains: D15, D03, D13. Related modules: —.</p></article>
-        <article><h4>DISC-02 教育心理學</h4><p>Educational Psychology</p><p>Competency domains: D03, D12. Related modules: micro-learner-context-cambridge-learning-and-learner.</p></article>
-        <article><h4>DISC-03 學習科學</h4><p>Learning Sciences</p><p>Competency domains: D03, D02, D06. Related modules: micro-learner-context-cambridge-learning-and-learner, micro-assessment-evidence-feedback-that-works.</p></article>
-        <article><h4>DISC-04 教育哲學與倫理</h4><p>Philosophy and Ethics of Education</p><p>Competency domains: D15, D13, D12. Related modules: —.</p></article>
-      </div>
-      <h3>AREA-02 語言教學基礎 — Foundations of Language Teaching</h3>
-      <div class="domains">
-        <article><h4>DISC-05 英語語言學</h4><p>English Linguistics</p><p>Competency domains: D01, D04. Related modules: micro-language-expertise-jazzing-up-grammar, micro-language-expertise-phonemic-chart-activities.</p></article>
-        <article><h4>DISC-06 第二語言習得</h4><p>Second Language Acquisition</p><p>Competency domains: D02, D03, D08. Related modules: micro-learner-context-cambridge-learning-and-learner, micro-language-expertise-jazzing-up-grammar.</p></article>
-        <article><h4>DISC-07 語言教學法</h4><p>Language Teaching Methodology</p><p>Competency domains: D07, D08, D06. Related modules: micro-classroom-interaction-asking-questions, micro-classroom-interaction-collaborative-classroom, micro-language-expertise-jazzing-up-grammar.</p></article>
-        <article><h4>DISC-08 英語學科教學專業</h4><p>English Subject Pedagogy</p><p>Competency domains: D08, D04, D07, D01. Related modules: micro-language-expertise-phonemic-chart-activities, micro-language-expertise-jazzing-up-grammar, micro-classroom-interaction-asking-questions.</p></article>
-      </div>
-      <h3>AREA-03 課程與教學 — Curriculum and Instruction</h3>
-      <div class="domains">
-        <article><h4>DISC-09 課程設計</h4><p>Curriculum Design</p><p>Competency domains: D05, D06, D10. Related modules: MOD-C01, micro-instructional-design-ucsd-course-design.</p></article>
-        <article><h4>DISC-10 教學設計</h4><p>Instructional Design</p><p>Competency domains: D06, D05, D03. Related modules: MOD-C01, micro-instructional-design-ucsd-course-design, micro-instructional-design-cast-udl-guidelines.</p></article>
-        <article><h4>DISC-11 教材設計與教育科技</h4><p>Materials Design and Educational Technology</p><p>Competency domains: D09, D14, D06. Related modules: micro-technology-ai-unesco-teacher-framework, micro-technology-ai-digcompedu-framework.</p></article>
-        <article><h4>DISC-12 教育評量與語言測驗</h4><p>Educational Assessment and Language Testing</p><p>Competency domains: D10, D05. Related modules: micro-assessment-evidence-cambridge-formative-assessment-kit, micro-assessment-evidence-feedback-that-works, MOD-C01.</p></article>
-      </div>
-      <h3>AREA-04 課室與專業發展 — Classroom Practice and Professional Development</h3>
-      <div class="domains">
-        <article><h4>DISC-13 班級經營與課室互動</h4><p>Classroom Management and Interaction</p><p>Competency domains: D11, D07, D12. Related modules: micro-classroom-interaction-collaborative-classroom, micro-classroom-interaction-asking-questions.</p></article>
-        <article><h4>DISC-14 差異化與融合教育</h4><p>Differentiation and Inclusive Education</p><p>Competency domains: D12, D03, D09. Related modules: micro-learner-context-mixed-ability-needs-analysis, micro-instructional-design-cast-udl-guidelines.</p></article>
-        <article><h4>DISC-15 教育研究方法</h4><p>Educational Research Methods</p><p>Competency domains: D15, D10, D03. Related modules: micro-ethics-reflection-classroom-action-research.</p></article>
-        <article><h4>DISC-16 教學實習與反思實踐</h4><p>Teaching Practicum and Reflective Practice</p><p>Competency domains: D15, D11, D10, D07. Related modules: micro-ethics-reflection-taking-responsibility-pd, micro-ethics-reflection-classroom-action-research.</p></article>
-      </div>
-    </section>
-    <section id="knowledge-graph" aria-labelledby="knowledge-graph-heading">
-      <h2 id="knowledge-graph-heading">Knowledge graph — System 01 Curriculum System</h2>
-      <p>The sixteen disciplines are a knowledge skeleton, not a fixed course order. Each L6 knowledge node is stored once and referenced by multiple disciplines, competency domains, and courses — for example, 學習遷移 (Transfer) spans 學習科學， 課程設計， 評量， and 語言習得. The competency framework (D01–D15) is the system core, not the course catalog. Full data: <a href="knowledge-graph.json">knowledge-graph.json</a>.</p>
+
+    <section id="knowledge" aria-labelledby="knowledge-heading">
+      <h2 id="knowledge-heading">Knowledge — explore concepts</h2>
+      <p>Search a concept to see what it means, what it connects to, and which courses teach it.</p>
       <div id="knowledge-graph-explorer">
         <label>Search <input type="search" data-kg-search placeholder="遷移 / transfer / feedback"></label>
-        <label>Discipline <select data-kg-discipline><option value="">All disciplines</option></select></label>
+        <label>Topic <select data-kg-discipline><option value="">All topics</option></select></label>
         <ul data-kg-list></ul>
         <div data-kg-detail aria-live="polite"></div>
       </div>
     </section>
-    <section id="learning-system" aria-labelledby="learning-system-heading">
-      <h2 id="learning-system-heading">Learning system — System 02 （老師們怎麼學？)</h2>
-      <p>No teacher is assumed to start from an education introduction, and nobody must finish the sixteen disciplines in the same order. One knowledge system supports six learning modes; materials are shared, never remade per mode. Full data: <a href="learning-system.json">learning-system.json</a>.</p>
-      <div class="domains">
-        <article><h3>系統化研修 Structured Learning</h3><p>For teachers without a training background who want complete professional knowledge.</p></article>
-        <article><h3>能力本位研修 Competency-based Learning</h3><p>Diagnosis-driven: fill the specific competency shortfall the evidence shows.</p></article>
-        <article><h3>即時需求學習 Just-in-time Learning</h3><p>Start from a real teaching problem you face now; find the relevant knowledge.</p></article>
-        <article><h3>專案導向學習 Project-based Learning</h3><p>Design a curriculum, material, or assessment that integrates several disciplines.</p></article>
-        <article><h3>自主探究學習 Self-directed Inquiry</h3><p>Choose an education issue; read literature and research; build knowledge.</p></article>
-        <article><h3>協作學習 Collaborative Learning</h3><p>Peer discussion, observation, lesson-plan review, and co-planning.</p></article>
-      </div>
-      <h3>Teacher professional learning cycle</h3>
-      <ol>
-        <li><strong>Diagnose</strong> — prior knowledge and competency gaps.</li>
-        <li><strong>Explore</strong> — questions and core literature.</li>
-        <li><strong>Understand</strong> — conceptual framework; explain the theory.</li>
-        <li><strong>Practice</strong> — case analysis and guided practice.</li>
-        <li><strong>Apply</strong> — in your real teaching context.</li>
-        <li><strong>Assess</strong> — evidence that proves the competency.</li>
-        <li><strong>Reflect</strong> — outcomes, errors, next improvement.</li>
-        <li><strong>Share</strong> — experience, materials, professional knowledge.</li>
-      </ol>
-      <p>The cycle moves teachers from <strong>knowledge consumer</strong> to <strong>knowledge practitioner</strong> to <strong>knowledge contributor</strong>.</p>
+
+    <section id="studio" aria-labelledby="studio-heading">
+      <h2 id="studio-heading">Studio — design and practise</h2>
+      <p>Every course ends in something you make and try: a redesigned task, a questioning plan, a feedback routine, a one-lesson experiment with success evidence defined in advance. Open a course in the <a href="#library">Library</a> and go straight to its practice task, or work the Backward Design course from the <a href="#academy">Academy</a>.</p>
     </section>
-    <section id="instructional-system" aria-labelledby="instructional-system-heading">
-      <h2 id="instructional-system-heading">Instructional system — System 03 （我們怎麼教？)</h2>
-      <p>We practise what we teach: every course uses backward design. We do not collect materials first and decide later what teachers should learn. Full data: <a href="instructional-system.json">instructional-system.json</a>.</p>
-      <div class="domains">
-        <article><h3>Stage 1 — Desired Results</h3><p>What should the teacher independently do afterwards? Competency, transfer goals, enduring understandings, essential questions, necessary knowledge and skills.</p></article>
-        <article><h3>Stage 2 — Assessment Evidence</h3><p>What evidence proves the competency? Performance task, authentic teaching outcome, dimension rubric, case analysis, independent application.</p></article>
-        <article><h3>Stage 3 — Learning Plan</h3><p>Diagnostic entry, literature, modelling, scaffolding that fades, practice, feedback, reflection, transfer activity.</p></article>
-      </div>
-      <h3>Standardized unit components</h3>
-      <p>Learning Outcomes · Essential Questions · Prior Knowledge Check · Conceptual Overview · Core Readings · Explicit Explanation · Worked Examples · Case Studies · Guided Practice · Independent Practice · Retrieval Practice · Performance Task · Feedback · Reflection · Transfer Task · References. Order and weight adjust by content; absence must be explicit, never silent.</p>
-      <h3>Quality gates and anti-patterns</h3>
-      <p>Gates: competency first, evidence before activities, authentic performance, active production, scaffold fade, formative loop, no ranking, licensing. Anti-patterns we refuse: content-first collecting, quiz-only evidence, video dump, scaffold forever, evidence theatre.</p>
-      <h3>Four knowledge presentation levels</h3>
-      <p>Quick understanding orients but cannot replace full learning; academic inquiry is an extension, never an entry threshold.</p>
-      <div role="group" aria-label="Filter by presentation level">
-        <button type="button" data-level-filter="all" aria-pressed="true">All levels</button>
-        <button type="button" data-level-filter="L1-quick-understanding" aria-pressed="false">L1 Quick Understanding</button>
-        <button type="button" data-level-filter="L2-conceptual-learning" aria-pressed="false">L2 Conceptual Learning</button>
-        <button type="button" data-level-filter="L3-professional-application" aria-pressed="false">L3 Professional Application</button>
-        <button type="button" data-level-filter="L4-academic-inquiry" aria-pressed="false">L4 Academic Inquiry</button>
-      </div>
-      <div class="domains">
-        <article data-level-panel="L1-quick-understanding"><h4>L1 快速理解 Quick Understanding</h4><p>Core concept, concise explanation, knowledge card. Orientation only.</p></article>
-        <article data-level-panel="L2-conceptual-learning"><h4>L2 概念學習 Conceptual Learning</h4><p>Full theory, relations, cases, comparisons. Default course entry level.</p></article>
-        <article data-level-panel="L3-professional-application"><h4>L3 專業應用 Professional Application</h4><p>Tools, practice, design decisions, assessment in real teaching.</p></article>
-        <article data-level-panel="L4-academic-inquiry"><h4>L4 學術探究 Academic Inquiry</h4><p>Primary literature, evidence, controversies, limits. Extension, not a threshold.</p></article>
-      </div>
-    </section>
+
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Live BYOK mode</h2>
-      <p>Use your own API key to describe a real teaching challenge and de-identified classroom evidence. This live assistant is separate from the guided demo above.</p>
+      <h2 id="assistant-heading">Start a growth cycle with your own classroom evidence</h2>
+      <p>Bring a real teaching challenge and de-identified classroom evidence. The assistant uses your own API key, so your cycle stays yours; it is separate from the example case above.</p>
       <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       <div id="agent-app">
@@ -161,6 +121,11 @@
         </div>
         <div data-ns-slot="settings"></div>
       </div>
+    </section>
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">Why this exists</h2>
+      <p>A good teacher is not the one with the most certificates. It is someone who understands their learners, sets goals worth reaching, designs learning that works, looks at evidence honestly, adjusts, and keeps improving — while protecting every learner's dignity and autonomy.</p>
+      <p>Open Educator Web is open to every educator, whatever their background or resources. You decide what to work on; nothing here ranks you. AI is a partner for thinking, practice, and feedback — the teaching judgment stays yours.</p>
     </section>
   </main>
 </body>

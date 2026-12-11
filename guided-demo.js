@@ -5,7 +5,7 @@ export const GUIDED_DEMO = {
   requiresApiKey: false,
   title: "Correct on the grammar test, inaccurate in free writing",
   context: "Taiwan junior-high English group class, ages 13–15, CEFR A2, 28 students.",
-  dataStatus: "Reconstructed, illustrative demo data — not measured results and not current student data.",
+  dataStatus: "Example case with illustrative aggregate data — not measured results and not current student data.",
   challenge:
     "Learners answer grammar multiple-choice items correctly, but cannot use the same target grammar accurately in free writing. The teacher needs to work out whether the gap reflects knowledge that is only recognisable, task conditions, or practice and feedback design — without treating the selected-response score as proof of usable grammar.",
   baselineEvidence: {
@@ -227,7 +227,7 @@ export function diagnosisConfirmationError(state) {
     return "Choose an accepted or edited hypothesis as the primary hypothesis.";
   }
   if (!primary.competencyIds.includes(state.priorityCompetencyId)) {
-    return "Choose one priority competency linked to the primary hypothesis.";
+    return "Choose one skill linked to the main hypothesis.";
   }
   return "";
 }
@@ -354,10 +354,10 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
 
     const caseCard = element("article", "workspace-card");
     caseCard.append(
-      element("p", "workspace-eyebrow", "Guided demo case"),
+      element("p", "workspace-eyebrow", "Example case 案例"),
       element("h3", "", GUIDED_DEMO.title),
       element("p", "", GUIDED_DEMO.context),
-      element("p", "demo-data-status", GUIDED_DEMO.dataStatus),
+      element("p", "example-data-status", GUIDED_DEMO.dataStatus),
       element("h4", "", "Challenge"),
       element("p", "", GUIDED_DEMO.challenge),
     );
@@ -391,7 +391,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
         ["Supporting evidence", hypothesis.supportingEvidence],
         ["Opposing evidence", hypothesis.opposingEvidence],
         ["Missing information", hypothesis.missingInformation],
-        ["Relevant competencies", hypothesis.competencyIds.map((id) => `${hypothesis.competencyNames[id]} (${id})`)],
+        ["Skills this touches", hypothesis.competencyIds.map((id) => hypothesis.competencyNames[id])],
       ]) {
         card.append(element("h4", "", heading), list(items));
       }
@@ -429,13 +429,13 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     const confirmation = element("section", "workspace-card");
     confirmation.append(element("h3", "", "Teacher confirmation"));
     const primary = state.hypotheses.find((item) => item.id === state.primaryHypothesisId);
-    const priorityLabel = element("label", "", "Priority competency");
+    const priorityLabel = element("label", "", "Skill to work on first");
     const priority = element("select");
-    const placeholder = element("option", "", primary ? "Choose one competency" : "Choose a primary hypothesis first");
+    const placeholder = element("option", "", primary ? "Choose one skill" : "Choose a main hypothesis first");
     placeholder.value = "";
     priority.append(placeholder);
     for (const id of primary?.competencyIds || []) {
-      const option = element("option", "", `${primary.competencyNames[id]} (${id})`);
+      const option = element("option", "", primary.competencyNames[id]);
       option.value = id;
       option.selected = state.priorityCompetencyId === id;
       priority.append(option);
@@ -443,7 +443,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     priority.disabled = !primary;
     priority.addEventListener("change", () => {
       state = selectPriorityCompetency(state, priority.value);
-      render("Priority competency selected.");
+      render("First skill selected.");
     });
     priorityLabel.append(priority);
     confirmation.append(priorityLabel);
@@ -479,14 +479,13 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
 
     const journey = element("section", "workspace-card curriculum-journey");
     journey.append(
-      element("h3", "", "From shortfall to practice: Backward Design micro-module"),
-      element("p", "", CURRICULUM_MAP.p0Narrative),
-      element("p", "", `${PILOT_MODULE.id} ${PILOT_MODULE.title} (${PILOT_MODULE.estimatedMinutes} minutes, ${PILOT_MODULE.approvalStatus}). Target competencies: ${PILOT_MODULE.targetCompetencies.join(", ")}.`),
-      element("h4", "", "Module outcomes"),
+      element("h3", "", "Next: a short course and a practice task"),
+      element("p", "", `${PILOT_MODULE.title} — about ${PILOT_MODULE.estimatedMinutes} minutes. Design one unit, try it in class, and compare the new evidence with your baseline.`),
+      element("h4", "", "What you will be able to do"),
       list(PILOT_MODULE.learningOutcomes),
-      element("h4", "", "Authentic practice task"),
+      element("h4", "", "Practice task for your next lesson"),
       element("p", "", PILOT_MODULE.practiceTask.instructions),
-      element("h4", "", "Feedback rubric dimensions"),
+      element("h4", "", "How to judge your design"),
       list(PILOT_MODULE.rubricDimensions),
       element("h4", "", "Reflection"),
       list(PILOT_MODULE.reflectionQuestions),
@@ -504,7 +503,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
     saveReflection.disabled = !canGenerateLearningPath(state);
     saveReflection.addEventListener("click", () => {
       state = { ...state, practiceReflection: reflection.value };
-      render("Reflection saved in this demo state. Review your shortfalls and progress below.");
+      render("Reflection saved for this example case. Review your shortfalls and progress below.");
     });
     journey.append(saveReflection);
     if (!canGenerateLearningPath(state)) {
@@ -522,7 +521,7 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
       item.append(
         element("h4", "", dimension.name),
         element("p", "", `Current evidence: ${dimension.currentEvidence}`),
-        element("p", "", dimension.shortfall ? `Shortfall: ${dimension.shortfall}` : "Shortfall: none identified in this demo evidence."),
+        element("p", "", dimension.shortfall ? `Shortfall: ${dimension.shortfall}` : "Shortfall: none identified in this example evidence."),
         element("p", "", `Baseline level ${dimension.baselineLevel} → revised level ${dimension.revisedLevel} (change ${dimension.revisedChange >= 0 ? "+" : ""}${dimension.revisedChange}); independent transfer level ${dimension.transferLevel} (change ${dimension.transferChange >= 0 ? "+" : ""}${dimension.transferChange}).`),
       );
       progress.append(item);
@@ -540,5 +539,5 @@ export function mountGuidedDemo(root, { initialState = null, onStateChange = nul
 }
 
 if (typeof window !== "undefined" && !document.querySelector("#workspace-tools")) {
-  mountGuidedDemo(document.querySelector("#guided-demo-app"));
+  mountGuidedDemo(document.querySelector("#example-case-app"));
 }

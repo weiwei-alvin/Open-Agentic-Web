@@ -1,5 +1,5 @@
 {
-  "dataStatus": "Reconstructed, illustrative demo data — not measured results and not current student data.",
+  "dataStatus": "Example case with illustrative aggregate data — not measured results and not current student data.",
   "diagnosis": {
     "createdAt": "2026-12-11T13:20:41+08:00",
     "cycleId": "cycle-demo-rs001",

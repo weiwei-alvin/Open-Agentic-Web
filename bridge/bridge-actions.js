@@ -15,7 +15,7 @@ class BridgeActions {
     });
     actions.register({
       name: "get_demo_growth_cycle",
-      description: "Read the public de-identified demo growth cycle about learners who answer grammar multiple-choice items correctly but cannot use the target grammar accurately in free writing. Call when the teacher asks for an example. Changes nothing.",
+      description: "Read the public example case growth cycle (illustrative aggregate data): grammar multiple-choice success vs free-writing use. Call for an example. Changes nothing.",
       effect: "read",
       availability: "bridge",
       callerOrigins: ["*"],
