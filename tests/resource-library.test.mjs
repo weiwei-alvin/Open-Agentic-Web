@@ -5,6 +5,7 @@ import {
   createLearningPath,
   recommendResources,
   validateExperiment,
+  resourceCoverage,
   validateResourceLibrary,
 } from "../resource-library.js";
 
@@ -15,17 +16,20 @@ const framework = JSON.parse(
   await readFile(new URL("../competency-framework.json", import.meta.url), "utf8"),
 );
 
-test("resource library covers every domain twice with complete metadata", () => {
+test("resource library honestly reports fifteen-domain coverage gaps", () => {
   assert.deepEqual(validateResourceLibrary(library, framework), []);
   assert.equal(library.resources.length, 14);
-
-  for (const domain of framework.domains) {
-    assert.equal(
-      library.resources.filter((resource) => resource.domainId === domain.id).length,
-      2,
-      domain.id,
-    );
-  }
+  assert.equal(framework.domains.length, 15);
+  const coverage = resourceCoverage(library, framework);
+  assert.equal(coverage.totalResources, 14);
+  assert.deepEqual(coverage.uncoveredDomainIds, [
+    "d03-learning-sciences",
+    "d04-teacher-language-proficiency",
+    "d06-instructional-design",
+    "d09-materials-and-resources",
+    "d13-intercultural-and-multilingual-education",
+  ]);
+  assert.ok(library.resources.every((resource) => resource.approvalStatus === "pending-human-approval"));
 
   for (const resource of library.resources) {
     assert.match(resource.sourceUrl, /^https:\/\//);
@@ -67,17 +71,17 @@ test("recommendations accept only known approved resource IDs", () => {
 test("learning path contains one approved micro-module and constrained experiment", () => {
   const resource = {
     ...library.resources.find(
-      (item) => item.domainId === "classroom-interaction",
+      (item) => item.domainId === "d11-classroom-management",
     ),
     approvalStatus: "approved",
   };
   const fixture = { ...library, resources: [resource] };
   const experiment = {
-    title: "Pair rehearsal before whole-class sharing",
-    primaryVariable: "90-second pair rehearsal",
+    title: "Guided sentence-combining before free writing",
+    primaryVariable: "guided sentence-combining practice",
     preparationMinutes: 10,
     purchasesRequired: false,
-    measures: ["speakers", "mean response length", "wait time"],
+    measures: ["accurate target-grammar use", "attempt rate"],
     stopConditions: ["Stop if learners cannot understand the task after modelling."],
     adjustmentConditions: ["Shorten rehearsal if pairs finish and become off-task."],
   };

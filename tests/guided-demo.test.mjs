@@ -33,14 +33,16 @@ test("guided demo is labelled as reconstructed illustrative data with the agreed
 test("baseline evidence separates aggregate observations from interpretations", () => {
   assert.ok(GUIDED_DEMO.baselineEvidence.observations.length >= 3);
   assert.ok(GUIDED_DEMO.baselineEvidence.interpretations.length >= 1);
-  assert.match(GUIDED_DEMO.baselineEvidence.observations.join(" "), /5 of 28 students/);
-  assert.match(GUIDED_DEMO.baselineEvidence.observations.join(" "), /2–5 words/);
-  assert.match(GUIDED_DEMO.baselineEvidence.observations.join(" "), /wait time.*1 second/i);
+  assert.match(GUIDED_DEMO.challenge, /multiple-choice/i);
+  assert.match(GUIDED_DEMO.challenge, /free writing/i);
+  assert.match(GUIDED_DEMO.baselineEvidence.observations.join(" "), /24 of 28/);
+  assert.match(GUIDED_DEMO.baselineEvidence.observations.join(" "), /32%/);
+  assert.match(GUIDED_DEMO.baselineEvidence.observations.join(" "), /avoid/i);
   assert.doesNotMatch(JSON.stringify(GUIDED_DEMO.baselineEvidence), /student name|school name|class identifier/i);
 });
 
 test("diagnosis has at most three complete falsifiable hypotheses and no scoring fields", () => {
-  assert.ok(GUIDED_DEMO.hypotheses.length >= 1);
+  assert.equal(GUIDED_DEMO.hypotheses.length, 3);
   assert.ok(GUIDED_DEMO.hypotheses.length <= 3);
   for (const hypothesis of GUIDED_DEMO.hypotheses) {
     assert.ok(hypothesis.statement);
@@ -58,9 +60,10 @@ test("teacher reviews every hypothesis before learning-path generation is unlock
   assert.equal(canGenerateLearningPath(state), false);
   assert.equal(confirmDiagnosis(state).ok, false);
 
-  const [first, second] = GUIDED_DEMO.hypotheses;
+  const [first, second, third] = GUIDED_DEMO.hypotheses;
   state = reviewHypothesis(state, first.id, "edited", "Edited hypothesis from the teacher.");
   state = reviewHypothesis(state, second.id, "rejected");
+  state = reviewHypothesis(state, third.id, "accepted");
   state = selectPrimaryHypothesis(state, first.id);
   state = selectPriorityCompetency(state, first.competencyIds[0]);
 
@@ -77,9 +80,10 @@ test("teacher reviews every hypothesis before learning-path generation is unlock
 
 test("a rejected hypothesis cannot become the primary hypothesis", () => {
   let state = createGuidedDemoState();
-  const [first, second] = GUIDED_DEMO.hypotheses;
+  const [first, second, third] = GUIDED_DEMO.hypotheses;
   state = reviewHypothesis(state, first.id, "accepted");
   state = reviewHypothesis(state, second.id, "rejected");
+  state = reviewHypothesis(state, third.id, "accepted");
   state = selectPrimaryHypothesis(state, second.id);
   state = selectPriorityCompetency(state, second.competencyIds[0]);
   assert.equal(confirmDiagnosis(state).ok, false);
@@ -95,9 +99,9 @@ test("workspace renders the diagnosis review and blocks learning path until conf
   assert.equal(button("Generate learning path").disabled, true);
   assert.equal(button("Confirm diagnosis").disabled, true);
 
-  // Accept the first hypothesis and reject the second.
   buttons().filter((item) => item.textContent === "Accept")[0].dispatch("click");
   buttons().filter((item) => item.textContent === "Reject")[1].dispatch("click");
+  buttons().filter((item) => item.textContent === "Accept")[2].dispatch("click");
 
   const primary = root.querySelectorAll("input")[0];
   primary.checked = true;
@@ -113,4 +117,30 @@ test("workspace renders the diagnosis review and blocks learning path until conf
 
   assert.equal(workspace.getState().status, "diagnosis-confirmed");
   assert.equal(button("Generate learning path").disabled, false);
+});
+
+test("teacher progress view shows shortfalls and dimension-level change without ranking", async () => {
+  const progress = GUIDED_DEMO.teacherProgress;
+  assert.ok(progress.dimensions.length >= 4);
+  for (const dimension of progress.dimensions) {
+    assert.ok(dimension.currentEvidence);
+    assert.ok(Number.isFinite(dimension.baselineLevel));
+    assert.ok(Number.isFinite(dimension.revisedLevel));
+    assert.ok(Number.isFinite(dimension.transferLevel));
+    assert.equal(dimension.revisedChange, dimension.revisedLevel - dimension.baselineLevel);
+    assert.equal(dimension.transferChange, dimension.transferLevel - dimension.baselineLevel);
+  }
+  assert.ok(progress.dimensions.some((dimension) => dimension.shortfall));
+  assert.ok(progress.nextLearningFocus);
+  assert.match(progress.notice, /not.*rank|no ranking/i);
+  assert.doesNotMatch(JSON.stringify(progress), /teacherRank|totalScore|percentile/i);
+
+  const framework = JSON.parse(await readFile(new URL("../competency-framework.json", import.meta.url), "utf8"));
+  assert.equal(framework.domains.length, 15);
+  assert.deepEqual(framework.domains.map((d) => d.code), ["D01","D02","D03","D04","D05","D06","D07","D08","D09","D10","D11","D12","D13","D14","D15"]);
+  assert.deepEqual(framework.stages.map((stage) => stage.id), ["foundation", "application", "integration", "innovation"]);
+  for (const domain of framework.domains) {
+    assert.ok(domain.competencies.length >= 3);
+    for (const competency of domain.competencies) assert.ok(competency.observableIndicators.length >= 1);
+  }
 });

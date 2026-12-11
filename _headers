@@ -12,3 +12,13 @@
   Access-Control-Allow-Origin: *
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+/competency-framework.json
+  Access-Control-Allow-Origin: *
+/resources.json
+  Access-Control-Allow-Origin: *
+/curriculum-map.json
+  Access-Control-Allow-Origin: *
+/backward-design-module.json
+  Access-Control-Allow-Origin: *
+/demo-growth-cycle.json
+  Access-Control-Allow-Origin: *

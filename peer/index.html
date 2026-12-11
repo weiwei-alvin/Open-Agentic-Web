@@ -4,30 +4,59 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Open Educator Peer Viewpoint</title>
+    <link rel="stylesheet" href="assistant.css">
     <style>
-      body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 2rem auto; max-width: 52rem; padding: 0 1rem; }
+      :root { --ns-primary:#14532d; --ns-accent:#166534; color-scheme: light dark; }
+      body { font-family: system-ui, sans-serif; line-height: 1.6; margin: 0 auto; max-width: 960px; padding: 2rem 1rem; }
       textarea, pre { box-sizing: border-box; width: 100%; }
-      textarea { min-height: 16rem; }
-      pre { background: #f4f4f4; overflow: auto; padding: 1rem; white-space: pre-wrap; }
+      textarea { min-height: 14rem; }
+      pre { background: #8882; overflow: auto; padding: 1rem; white-space: pre-wrap; }
       button { font: inherit; padding: 0.6rem 1rem; }
     </style>
+    <script type="module" src="peer.js"></script>
+    <script type="module" src="site.js"></script>
   </head>
   <body>
     <main>
       <h1>Open Educator Peer Viewpoint</h1>
       <p>
-        This isolated skeleton accepts only a de-identified peer-viewpoint request and returns
-        an alternative viewpoint plus one practice from another teaching context. It does not
-        modify a teacher record or replace a confirmed diagnosis.
+        An independent peer site for Open Educator Web. It accepts only a de-identified
+        summary — after the calling site shows the exact destination, purpose, and payload
+        and the teacher consents to that call — and returns one alternative viewpoint plus
+        one practice from another teaching context. It cannot modify a teacher record or
+        replace a confirmed diagnosis; the teacher may accept, edit, or ignore the viewpoint.
       </p>
-      <form id="peer-form">
-        <label for="peer-payload">De-identified peer payload JSON</label>
-        <textarea id="peer-payload" required></textarea>
-        <p><button type="submit">Create peer viewpoint</button></p>
-      </form>
-      <h2>Response</h2>
-      <pre id="peer-output" aria-live="polite">No response yet.</pre>
+      <p>
+        Public discovery for other agents:
+        <a href="agent-manifest.json">agent-manifest.json</a>,
+        <a href="open_educator_peer.network.json">open_educator_peer.network.json</a>,
+        <a href="public-catalog.json">public-catalog.json</a> (framework, module, and
+        resource metadata with source and licence fields).
+      </p>
+      <section aria-labelledby="contract-form-heading">
+        <h2 id="contract-form-heading">Deterministic contract preview (no API key)</h2>
+        <p>Paste a <code>peer-viewpoint-request.v1</code> payload to preview the response shape locally. Nothing is sent anywhere.</p>
+        <form id="peer-form">
+          <label for="peer-payload">De-identified peer payload JSON</label>
+          <textarea id="peer-payload" required></textarea>
+          <p><button type="submit">Create peer viewpoint</button></p>
+        </form>
+        <h3>Response</h3>
+        <pre id="peer-output" aria-live="polite">No response yet.</pre>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the peer assistant (BYOK)</h2>
+        <p>Use your own API key. Your messages go to the LLM provider you choose. Never enter student names, school identifiers, raw evidence, drafts, or saved cycles.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
     </main>
-    <script type="module" src="./peer.js"></script>
   </body>
 </html>

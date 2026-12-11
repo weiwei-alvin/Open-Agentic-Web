@@ -10,8 +10,8 @@ import {
 } from "../diagnosis-validation.js";
 
 const competencyIds = [
-  "instructional-design.backward-design",
-  "classroom-interaction.participation-structures",
+  "d10-assessment-and-feedback.assessment-alignment",
+  "d02-second-language-acquisition.declarative-procedural-knowledge",
 ];
 const resourceIds = ["resource-backward-design-1"];
 const citationIds = ["citation-approved-1"];
@@ -21,12 +21,12 @@ function validDiagnosis() {
     hypotheses: [
       {
         id: "hypothesis-1",
-        statement: "The lesson moves to whole-class speaking before low-risk rehearsal.",
-        supportingEvidence: ["5 of 28 students spoke during discussion."],
+        statement: "Practice stops at recognition before productive writing.",
+        supportingEvidence: ["Accurate target-grammar use in free writing was 32%."],
         opposingEvidence: ["Students spoke more during pair work."],
         missingInformation: ["Student safety feedback"],
-        testMethod: "Add pair rehearsal and compare speaker count using the same measure.",
-        competencyIds: ["instructional-design.backward-design"],
+        testMethod: "Add guided sentence-combining and compare accurate use using the same measure.",
+        competencyIds: ["d10-assessment-and-feedback.assessment-alignment"],
         resourceIds: ["resource-backward-design-1"],
         citationIds: ["citation-approved-1"],
         confidence: "medium",
@@ -156,7 +156,7 @@ test("failure states preserve the draft and explain the next step", () => {
   const draft = {
     challenge: "Students understand grammar but rarely speak.",
     context: "Group class",
-    evidenceSummary: "5 of 28 students spoke.",
+    evidenceSummary: "Accurate target-grammar use in free writing was 32%.",
   };
 
   for (const kind of [

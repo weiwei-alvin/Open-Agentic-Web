@@ -171,6 +171,18 @@ function reflectionText(cycle) {
   return parts.join("\n\n") || asText(reflection);
 }
 
+function teacherProgressText(cycle) {
+  const progress = cycle.teacherProgress;
+  if (!progress?.dimensions?.length) return "";
+  const parts = [];
+  if (progress.notice) parts.push(asText(progress.notice));
+  for (const dimension of progress.dimensions) {
+    parts.push(`### ${dimension.name}\n\nCurrent evidence: ${asText(dimension.currentEvidence)}\n\nShortfall: ${asText(dimension.shortfall) || "None identified in this evidence."}\n\nBaseline level ${dimension.baselineLevel} → revised level ${dimension.revisedLevel} (change ${dimension.revisedChange}); independent transfer level ${dimension.transferLevel} (change ${dimension.transferChange}).`);
+  }
+  if (progress.nextLearningFocus) parts.push(`Next learning focus: ${asText(progress.nextLearningFocus)}`);
+  return parts.join("\n\n");
+}
+
 export function exportGrowthCycleMarkdown(input) {
   const cycle = sanitizeGrowthCycle(input || {});
   const growthCycle = cycle.growthCycle || {};
@@ -188,6 +200,7 @@ export function exportGrowthCycleMarkdown(input) {
     section("Experiment", experimentText(cycle)),
     section("Second evidence", evidenceText(cycle, "second")),
     section("Reflection", reflectionText(cycle)),
+    section("Teacher shortfalls and progress", teacherProgressText(cycle)),
   ];
   return `${lines.filter(Boolean).join("\n").trim()}\n`;
 }

@@ -265,10 +265,10 @@ class AgentifiedSiteTest {
       kind: "action",
       action: AgentifiedSiteTest.ref(registry, WRITE_ACTION),
       arguments: {
-        challenge: "Students understand grammar but will not speak in whole-class discussion.",
+        challenge: "Students answer grammar multiple-choice items correctly but cannot use the target grammar accurately in free writing.",
         context: "Language group class",
-        evidenceSummary: "5 of 28 students spoke in 10 minutes.",
-        priorityCompetencyIds: ["classroom-interaction.participation-structures"],
+        evidenceSummary: "24 of 28 learners answered selected-response grammar items correctly; accurate target-grammar use in free writing was 32%.",
+        priorityCompetencyIds: ["d02-second-language-acquisition.declarative-procedural-knowledge"],
       },
     });
     await registry.execute(plan, AgentifiedSiteTest.approve, "test-arrange");
@@ -282,14 +282,14 @@ class AgentifiedSiteTest {
    */
   static irreversibleArguments(state) {
     return {
-      challenge: "Students understand grammar but will not speak in whole-class discussion.",
+      challenge: "Students answer grammar multiple-choice items correctly but cannot use the target grammar accurately in free writing.",
       context: "Language group class",
-      evidenceSummary: "5 of 28 students spoke in 10 minutes; most answers were 2-5 words.",
+      evidenceSummary: "24 of 28 learners answered selected-response grammar items correctly; accurate target-grammar use in free writing was 32%.",
       priorityCompetencyIds: [
-        "instructional-design.backward-design",
-        "classroom-interaction.participation-structures",
-        "instructional-design.scaffolding",
-        "classroom-interaction.wait-time",
+        "d10-assessment-and-feedback.assessment-alignment",
+        "d02-second-language-acquisition.declarative-procedural-knowledge",
+        "d06-instructional-design.scaffolding",
+        "d08-language-skills-pedagogy.writing-pedagogy",
       ],
     };
   }
@@ -533,7 +533,7 @@ class AgentifiedSiteTest {
     const receipt = await dispatchToolCall(ctx, entry, {
       challenge: "A new de-identified classroom challenge for the draft test.",
       evidenceSummary: "Baseline evidence for the draft test.",
-      priorityCompetencyIds: ["classroom-interaction.wait-time"],
+      priorityCompetencyIds: ["d08-language-skills-pedagogy.writing-pedagogy"],
     }, null, []);
     assert.equal(receipt.status, "succeeded");
     assert.notEqual(receipt.result.ok, false, receipt.result.reason);
@@ -746,7 +746,7 @@ class AgentifiedSiteTest {
         action: AgentifiedSiteTest.ref(registry, WRITE_ACTION),
         arguments: {
           challenge: "Bundled draft challenge",
-          priorityCompetencyIds: ["classroom-interaction.wait-time"],
+          priorityCompetencyIds: ["d08-language-skills-pedagogy.writing-pedagogy"],
         },
       }),
       ...registry.prepare({

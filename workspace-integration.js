@@ -247,7 +247,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
       element(
         "p",
         "blocked-note",
-        `${libraryStatus.total} candidate resources loaded; ${libraryStatus.approved} approved, ${libraryStatus.pendingHumanApproval} pending creator approval. Pending resources are shown for review only and cannot be recommended or used in a learning path until the creator approves source, link, competency fit, and practice task.`,
+        `${libraryStatus.total} candidate resources loaded; ${libraryStatus.approved} approved, ${libraryStatus.pendingHumanApproval} pending creator approval. Pending resources are shown for review only and cannot be recommended or used in a learning path until the creator approves source, link, competency fit, and practice task. Fifteen-domain coverage is incomplete; uncovered domains: ${(libraryStatus.coverage?.uncoveredDomainIds || []).join(", ") || "none"}.`,
       ),
     );
     const list = element("ul");
@@ -268,13 +268,13 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
         const result = controller.tryLearningPath({
           competencyId: state.priorityCompetencyId,
           experiment: {
-            title: "One-lesson participation experiment",
-            primaryVariable: "pair rehearsal before whole-class sharing",
+            title: "One-lesson productive grammar experiment",
+            primaryVariable: "guided sentence-combining before free writing",
             preparationMinutes: 10,
             purchasesRequired: false,
-            measures: ["speaker count", "answer length"],
-            stopConditions: ["students show visible distress"],
-            adjustmentConditions: ["speaker count does not change after two lessons"],
+            measures: ["accurate target-grammar use", "attempt rate"],
+            stopConditions: ["learners cannot understand the writing task after modelling"],
+            adjustmentConditions: ["attempt rate rises but accurate use does not after two lessons"],
           },
         });
         say(
@@ -306,7 +306,7 @@ export function mountWorkspaceTools(root, controller, { getGuidedState, onLocalD
   liveEvidence.placeholder = "De-identified aggregate baseline evidence";
   const liveOutput = element("textarea");
   liveOutput.setAttribute("aria-label", "Structured diagnosis JSON from the live model");
-  liveOutput.placeholder = '{"hypotheses":[{"statement":"…","supportingEvidence":["…"],"opposingEvidence":[],"missingInformation":["…"],"testMethod":"…","competencyIds":["classroom-interaction.wait-time"]}]}';
+  liveOutput.placeholder = '{"hypotheses":[{"statement":"…","supportingEvidence":["…"],"opposingEvidence":[],"missingInformation":["…"],"testMethod":"…","competencyIds":["d08-language-skills-pedagogy.writing-pedagogy"]}]}';
   liveOutput.rows = 6;
   const liveActions = element("div", "workspace-actions");
   liveActions.append(

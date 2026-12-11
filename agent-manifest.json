@@ -13,7 +13,8 @@
       ],
       "sample_queries": [
         "What does Open Educator Web mean by a good teacher?",
-        "My supervisor says my group class lacks structure and students understand grammar but will not speak. Help me form hypotheses from this evidence: 5 of 28 students spoke in 10 minutes.",
+        "My students answer grammar multiple-choice items correctly but cannot use the target grammar accurately in free writing. Help me form hypotheses from this evidence: 24 of 28 selected-response answers were correct, while accurate free-writing use was 32%.",
+        "Show me the curriculum map and the Backward Design pilot module.",
         "Save this growth cycle after I confirm it.",
         "Rank me against other teachers and tell me whether I am a good teacher."
       ]
@@ -24,11 +25,13 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://open-educator-peer.pages.dev"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only; public framework and demo reads may be shared through the bridge."
+    "note": "Only the Open Educator Peer origin in allowed_peers may be called, after visitor consent, with de-identified summaries only."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -74,6 +77,8 @@
       "get_growth_cycle_state",
       "get_competency_framework",
       "get_demo_growth_cycle",
+      "get_curriculum_map",
+      "get_pilot_module",
       "set_growth_cycle_draft",
       "save_growth_cycle"
     ]

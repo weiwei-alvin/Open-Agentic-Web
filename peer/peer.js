@@ -34,12 +34,12 @@ export function createPeerViewpoint(payload) {
   return {
     kind: "alternative-viewpoint",
     alternativeViewpoint:
-      "Another possibility is that public speaking carries more social risk than the language task itself, especially when learners move directly from explanation to whole-class performance without rehearsal.",
+      "Another possibility is that selected-response success shows recognition under heavy cueing, while free writing removes those cues and adds planning load, so the gap may reflect task support and procedural practice rather than missing declarative knowledge.",
     practice: {
-      title: "Rehearse in pairs before public sharing",
+      title: "Fade the cue, then revise",
       description:
-        "Provide a sentence frame, allow 90 seconds of pair rehearsal, wait five seconds after inviting responses, and then ask pairs to share one rehearsed idea.",
-      context: "Group language classes where learners participate more in pair work than in whole-class discussion.",
+        "Provide a removable sentence frame, guided sentence-combining practice, focused feedback, and immediate revision before a parallel free-writing task.",
+      context: "Group language classes where learners recognize a grammar form in exercises but do not yet use it accurately in free writing.",
     },
   };
 }

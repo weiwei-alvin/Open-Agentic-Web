@@ -36,9 +36,10 @@ function resetApp(storage) {
 
 function confirmedState() {
   let state = createGuidedDemoState();
-  const [first, second] = GUIDED_DEMO.hypotheses;
+  const [first, second, third] = GUIDED_DEMO.hypotheses;
   state = reviewHypothesis(state, first.id, "accepted");
   state = reviewHypothesis(state, second.id, "rejected");
+  state = reviewHypothesis(state, third.id, "accepted");
   state = selectPrimaryHypothesis(state, first.id);
   state = selectPriorityCompetency(state, first.competencyIds[0]);
   return confirmDiagnosis(state).state;
@@ -103,13 +104,13 @@ test("#5 resources load as pending and learning path stays blocked by approval g
   assert.equal(result.pendingHumanApproval, 14);
 
   const path = controller.tryLearningPath({
-    competencyId: "instructional-design.backward-design",
+    competencyId: "d10-assessment-and-feedback.assessment-alignment",
     experiment: {
       title: "Experiment",
-      primaryVariable: "pair rehearsal",
+      primaryVariable: "guided sentence-combining practice",
       preparationMinutes: 10,
       purchasesRequired: false,
-      measures: ["speaker count"],
+      measures: ["accurate target-grammar use in free writing"],
       stopConditions: ["distress"],
       adjustmentConditions: ["no change"],
     },
@@ -122,14 +123,14 @@ test("#4 invalid live diagnosis is rejected at workspace and site-action seams, 
   const storage = fakeStorage();
   resetApp(storage);
   const controller = createWorkspaceController({ storage, confirm: () => true });
-  const draft = { challenge: "Students will not speak.", evidenceSummary: "5 of 28 spoke." };
+  const draft = { challenge: "Students cannot use target grammar accurately in free writing.", evidenceSummary: "Accurate free-writing use was 32%." };
   const invalid = {
     hypotheses: [{
-      statement: "Wait time is too short.",
-      supportingEvidence: ["1 second wait"],
+      statement: "Practice does not require productive grammar use.",
+      supportingEvidence: ["Accurate free-writing use was 32%."],
       opposingEvidence: [],
-      missingInformation: ["safety feedback"],
-      testMethod: "Wait five seconds.",
+      missingInformation: ["writing task conditions"],
+      testMethod: "Add guided sentence-combining and compare accurate use.",
       competencyIds: ["not-a-competency"],
       confidence: "80%",
     }],
@@ -139,12 +140,12 @@ test("#4 invalid live diagnosis is rejected at workspace and site-action seams, 
   assert.equal(rejected.liveDiagnosis.diagnosis, null);
   assert.equal(rejected.liveDiagnosis.draft.challenge, draft.challenge);
 
-  const draftResult = App.page.setDraft({ ...draft, priorityCompetencyIds: ["classroom-interaction.wait-time"], diagnosis: invalid });
+  const draftResult = App.page.setDraft({ ...draft, priorityCompetencyIds: ["d08-language-skills-pedagogy.writing-pedagogy"], diagnosis: invalid });
   assert.equal(draftResult.ok, false);
   assert.equal(App.page.draft, null);
 
   const valid = structuredClone(invalid);
-  valid.hypotheses[0].competencyIds = ["classroom-interaction.wait-time"];
+  valid.hypotheses[0].competencyIds = ["d08-language-skills-pedagogy.writing-pedagogy"];
   delete valid.hypotheses[0].confidence;
   const accepted = controller.submitLiveDiagnosis(draft, JSON.stringify(valid));
   assert.equal(accepted.ok, true);

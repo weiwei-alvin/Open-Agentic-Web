@@ -44,26 +44,33 @@ Site actions exposed as `website_*` tools:
 | Action | Effect | Purpose |
 |---|---|---|
 | `get_growth_cycle_state` | read | Current draft, saved cycle, and version |
-| `get_competency_framework` | read | Public seven-domain, 52-competency framework |
+| `get_competency_framework` | read | Public RS-001 fifteen-domain (D01–D15), 45-competency framework |
+| `get_curriculum_map` | read | Five-layer curriculum map, D01–D15, P0 path |
+| `get_pilot_module` | read | MOD-C01 Backward Design pilot module |
 | `get_demo_growth_cycle` | read | Public de-identified demo cycle |
 | `set_growth_cycle_draft` | write | Replace the in-page draft; does not save permanently |
 | `save_growth_cycle` | irreversible | Save in browser local storage after confirmation |
 
-Other agent websites can call this network and receive only the bridge-shared public reads: `get_competency_framework` and `get_demo_growth_cycle`. Drafts and saved cycles are not shared. This site currently calls no partner sites; `allowed_peers` is empty and `peer_policy.mode` is `closed`.
+Other agent websites can call this network and receive only the bridge-shared public reads: `get_competency_framework`, `get_curriculum_map`, `get_pilot_module`, and `get_demo_growth_cycle`. Drafts and saved cycles are not shared. This site currently calls no partner sites; `allowed_peers` is empty and `peer_policy.mode` is `closed`.
 
 ## Workspace integration (Issues #4–#7)
 
 `workspace-integration.js` wires the isolated modules into the guided-demo workspace:
 
 - **Persistence (#6):** save with explicit confirmation, reload/restore guided-demo decisions on boot, Markdown/JSON export downloads, delete-all with confirmation. API keys and identifiers are sanitized out.
-- **Resources (#5):** `resources.json` is fetched and validated against the framework and shown in the UI. All 14 resources are currently `pending-human-approval`; they are review-only, cannot be recommended, and learning-path generation refuses them until the creator approves each one. No new site action was added, to avoid hand-editing the generated manifest.
+- **Resources (#5):** `resources.json` is fetched and validated against the framework and shown in the UI. All 14 resources are currently `pending-human-approval`; they are review-only, cannot be recommended, and learning-path generation refuses them until the creator approves each one. Remapped to the fifteen-domain framework, coverage is incomplete: D03, D04, D06, D09, and D13 have no candidate resource yet. No new site action was added, to avoid hand-editing the generated manifest.
 - **Live diagnosis validation (#4):** structured diagnosis JSON submitted in the workspace panel, or via the `diagnosis` field of the draft/save site actions, is validated (approved competency IDs, approved-only resource IDs, no citations, no numeric confidence) before entering a cycle; invalid output is rejected with the draft preserved. Limitation: the copied runtime exposes no model-output interception hook, so free-text chat replies are not validated — only structured output at those seams is. Live provider verification with a real key is still outstanding.
 - **Peer viewpoint (#7):** exact payload/destination/purpose preview, per-attempt consent that is consumed by the attempt, and accept/edit/ignore UI. Transport currently runs the `peer/` skeleton locally in the browser and is labelled a local contract preview; no payload leaves the browser. A deployed cross-origin peer with CORS/agent-network proof is still outstanding.
+
+## Curriculum P0
+
+`curriculum-map.json` maps five layers (Foundation/Core/Applied/Specialization/Advanced) across D01–D15 with prerequisites and a highlighted P0 path. `backward-design-module.json` is the complete MOD-C01 pilot module (pending human approval), connected to the grammar selected-response/free-writing demo: diagnosis shortfall -> module -> authentic practice task -> feedback/reflection -> dimension-level progress. Human-readable versions: `docs/curriculum-map.md` and `docs/modules/backward-design-for-language-teachers.md`.
 
 ## Key files
 
 - `index.html` — public page and assistant mount.
-- `script.js` — page state, framework summary, demo data, draft/save rules.
+- `script.js` — page state, demo data, draft/save rules.
+- `framework-data.js` — RS-001 fifteen-domain framework summary shared by page state and validation.
 - `site.js` — runtime mount, greeting, and save-confirmation dialog.
 - `site-actions.js` — local page actions.
 - `open_educator_web.hocon` — source of truth for the agent network.
@@ -105,3 +112,9 @@ A Netlify-compatible `_headers` file is included. Do not send `X-Frame-Options` 
 - The LLM provider must allow browser CORS requests.
 - Everything in `open_educator_web.network.json`, including agent instructions, is public.
 - This prototype has not yet been deployed to a public HTTPS URL, so public conformance and cross-site calling from another deployed origin remain to be verified after hosting.
+
+## RS-001 refactor
+
+The guided demo now uses the RS-001 case: learners answer grammar multiple-choice items correctly but cannot use the target grammar accurately in free writing. The competency framework is the fifteen-domain D01–D15 working framework (45 competencies, Foundation/Application/Integration/Innovation stages) with original OEW descriptors; unlicensed external framework text is not included. The workspace shows dimension-level teacher shortfalls and baseline-to-revised/transfer progress change without ranking, certification, or a single teacher score.
+
+`open_educator_web.hocon` was updated for the new scenario and progress rules. Regenerate `open_educator_web.network.json`, `agent-manifest.json`, and bridge files with the official agentify-website build before deployment; do not hand-edit those generated files.

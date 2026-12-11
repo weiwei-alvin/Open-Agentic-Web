@@ -26,9 +26,7 @@ export function validateResourceLibrary(library, framework) {
 
   if (!isNonEmptyString(library?.id)) errors.push("Library id is required.");
   if (!isNonEmptyString(library?.version)) errors.push("Library version is required.");
-  if (resources.length !== domains.length * 2) {
-    errors.push(`Resource library must contain exactly ${domains.length * 2} resources.`);
-  }
+  if (resources.length === 0) errors.push("Resource library must contain at least one resource.");
 
   const seenIds = new Set();
   const domainCounts = new Map();
@@ -92,12 +90,6 @@ export function validateResourceLibrary(library, framework) {
     }
     if (!isNonEmptyString(resource?.verificationBasis)) {
       errors.push(`${label}: verificationBasis is required.`);
-    }
-  }
-
-  for (const domain of domains) {
-    if (domainCounts.get(domain.id) !== 2) {
-      errors.push(`Domain ${domain.id} must contain exactly two resources.`);
     }
   }
 
@@ -188,5 +180,21 @@ export function createLearningPath(library, { resourceId, competencyId, experime
         ? experiment.primaryVariable[0]
         : experiment.primaryVariable,
     },
+  };
+}
+
+export function resourceCoverage(library, framework) {
+  const domains = Array.isArray(framework?.domains) ? framework.domains : [];
+  const resources = resourcesOf(library);
+  const countsByDomain = Object.fromEntries(domains.map((domain) => [domain.id, 0]));
+  for (const resource of resources) {
+    if (Object.hasOwn(countsByDomain, resource.domainId)) countsByDomain[resource.domainId] += 1;
+  }
+  return {
+    totalResources: resources.length,
+    domainCount: domains.length,
+    countsByDomain,
+    uncoveredDomainIds: domains.filter((domain) => countsByDomain[domain.id] === 0).map((domain) => domain.id),
+    singleResourceDomainIds: domains.filter((domain) => countsByDomain[domain.id] === 1).map((domain) => domain.id),
   };
 }

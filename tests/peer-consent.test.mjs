@@ -13,9 +13,9 @@ const summary = {
   challenge: "Students understand grammar exercises but rarely speak in whole-class discussion.",
   teachingSetting: "group",
   learnerContext: "Junior-high English learners, CEFR A2, 28 students",
-  aggregateEvidence: "5 of 28 students spoke during a 10-minute discussion; most answers were 2–5 words.",
+  aggregateEvidence: "24 of 28 learners answered grammar multiple-choice items correctly; accurate free-writing use was 32%.",
   confirmedHypothesis: "The jump from explanation to public speaking may not provide enough rehearsal or language support.",
-  priorityCompetencyIds: ["instructional-design.scaffolding"],
+  priorityCompetencyIds: ["d06-instructional-design.scaffolding"],
 };
 
 function makePreview(overrides = {}) {
