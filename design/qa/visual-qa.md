@@ -31,3 +31,10 @@ Playwright browsers unavailable, as in Phase 4). Visual confirmation at
 390/768/1024/1440/1920 still needs a machine with a browser. Local HTTP
 smoke test passed: /, site.css, course-finder.js, tokens.css,
 micro-modules.json all 200.
+
+## Priority build additions (2026-12-11)
+Needs cards, wizard steps/panels, course reader, Studio stages, and
+Portfolio timeline use semantic Modern Academic tokens only
+(workspace.css), ≥44px targets, visible focus, single-column collapse
+at 560px. Visual rendering at 390/768/1024/1440/1920 not verified in
+this VM (no browser); structural/responsive rules only.

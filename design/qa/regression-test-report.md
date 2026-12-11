@@ -21,3 +21,33 @@ Command: `node --test "tests/*.test.mjs"`
 ## Not verified
 Live BYOK conversation, real peer cross-origin call, and browser visual
 rendering (no browser in VM) — unchanged from pre-redesign status.
+
+## Priority build P0/P1 (2026-12-11, creator priority list)
+
+- P0-1 Growth Cycle stepwise wizard (guided-demo.js): five steps
+  Evidence → Hypotheses (teacher confirms) → Learn and practise →
+  Second evidence → Reflect and progress; progress indicator, step jump
+  buttons, Back/Next with per-step validation, draft resume from
+  browser-local storage, keyboard-native controls, focus moves to the
+  step heading. Example case and own-evidence (assistant) entries kept.
+- P0-2 Needs-oriented homepage entry (needs-entry.js): nine plain-language
+  needs routing to a preset course search, the two-minute check, the
+  example-case cycle, or the assistant with own evidence.
+- P1-1 Course reader (course-reader.js): Backward Design + 14 short
+  courses as full lessons — essential question, outcomes, sections,
+  practice task, success evidence, reflection, related concepts,
+  previous/next course, local progress checklist. Academy, Library,
+  course finder, and quiz link into `#course=<id>`.
+- P1-2 Studio (studio.js): operable backward-design planner — Stage 1
+  results, Stage 2 evidence/rubric, Stage 3 plan, alignment check,
+  local save/reopen, Markdown/JSON export. Teacher edits; AI optional.
+- P1-3 Portfolio dashboard (dashboard.js): timeline, dimension
+  shortfall/progress against own baseline (no ranking/total score),
+  next actions, Markdown/JSON export, delete-all-local, honest empty
+  state. Sources: saved cycles + course progress + Studio drafts only.
+- Tests: 120 → **126/126 pass** (tests/priority-build.test.mjs, 6 new;
+  course-finder href expectation updated to course-reader links).
+- Local HTTP smoke: index, new modules, data JSON all 200.
+- Not verified: browser visual rendering / screen reader / real-device
+  touch (no browser in VM) — unchanged limitation. Live BYOK and peer
+  cross-origin human flow remain previously unverified.

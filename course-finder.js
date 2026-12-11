@@ -51,7 +51,7 @@ export const CATALOG = [
     title: "Backward Design for Language Teachers",
     estimatedMinutes: 40,
     domainId: "d05-curriculum-design",
-    href: "#academy",
+    href: "#course=backward-design-for-language-teachers",
     kind: "Featured course",
   },
   ...MICRO_MODULE_INDEX.map((m) => ({
@@ -59,7 +59,7 @@ export const CATALOG = [
     title: m.title,
     estimatedMinutes: m.estimatedMinutes,
     domainId: m.domainId,
-    href: "#library",
+    href: `#course=${m.id}`,
     kind: "Short course",
   })),
 ].map((c) => ({
@@ -226,7 +226,7 @@ export function mountCourseFinder(root) {
       const div = el("div");
       div.append(el("h3", "", c.title),
         el("p", "", `${c.kind} · about ${c.estimatedMinutes} min · ${c.discipline} · ${c.skill}`));
-      const link = el("a", "", c.href === "#academy" ? "Open in Academy" : "Read in Library");
+      const link = el("a", "", "Open course");
       link.href = c.href;
       li.append(div, link);
       return li;
@@ -282,7 +282,7 @@ export function mountDiagnosticQuiz(root) {
         const div = el("div");
         div.append(el("h3", "", c.title),
           el("p", "", `About ${c.estimatedMinutes} min · ${c.discipline}. Why this one: ${c.rationale}.`));
-        const link = el("a", "", c.href === "#academy" ? "Open in Academy" : "Read in Library");
+        const link = el("a", "", "Open course");
         link.href = c.href;
         li.append(div, link);
         list.append(li);
