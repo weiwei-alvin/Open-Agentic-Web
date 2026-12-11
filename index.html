@@ -3,130 +3,213 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Educator Web</title>
-  <link rel="stylesheet" href="assistant.css">
+  <title>Open Educator Web — Empowering every educator to become a better educator</title>
+  <meta name="description" content="An open professional-growth service for language teachers: diagnose a classroom challenge from evidence, learn what the diagnosis points to, and test a small change in your next lesson.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design/system/tokens.css">
+  <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="workspace.css">
-  <style>
-    :root { --ns-primary:#14532d; --ns-accent:#166534; color-scheme: light dark; }
-    body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 960px; padding: 2rem 1rem; line-height: 1.6; }
-    .tagline { font-size: 1.25rem; font-weight: 650; }
-    .domains { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
-    .domains article { border:1px solid #8886; border-radius:12px; padding:1rem; }
-    nav.areas { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 2rem; }
-    nav.areas a { border:1px solid #8886; border-radius:999px; padding:.35rem .9rem; text-decoration:none; }
-    section { scroll-margin-top:1rem; }
-  </style>
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="nav.js"></script>
   <script type="module" src="script.js"></script>
   <script type="module" src="guided-demo.js"></script>
   <script type="module" src="workspace-integration.js"></script>
   <script type="module" src="site.js"></script>
   <script type="module" src="knowledge-graph-ui.js"></script>
+  <script type="module" src="course-finder.js"></script>
 </head>
 <body>
-  <main>
-    <h1>Open Educator Web</h1>
-    <p class="tagline">Empowering every educator to become a better educator.</p>
-    <p>Bring one real classroom challenge. Diagnose it from evidence, learn what the diagnosis points to, try a small change in your next lesson, and see what changed.</p>
-    <p><a href="#assistant">Start with your own classroom evidence</a> · <a href="#example-case">Try an example case first</a></p>
-    <nav class="areas" aria-label="Open Educator Web areas">
-      <a href="#academy">Academy</a>
-      <a href="#knowledge">Knowledge</a>
-      <a href="#library">Library</a>
-      <a href="#pathways">Pathways</a>
-      <a href="#studio">Studio</a>
-      <a href="#assessment">Assessment</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#community">Community</a>
-      <a href="#assistant">AI assistant</a>
-    </nav>
-
-    <section id="pathways" aria-labelledby="pathways-heading">
-      <h2 id="pathways-heading">Pathways — start a growth cycle</h2>
-      <p>Choose how you want to learn today. Every route uses the same courses and workspace; you can switch routes at any time.</p>
-      <div class="domains">
-        <article><h3>系統化研修 Structured</h3><p>Build professional knowledge step by step across the disciplines.</p><p><a href="#academy">Browse the Academy</a></p></article>
-        <article><h3>能力本位研修 Competency-based</h3><p>Start from a diagnosis and fill the specific shortfall the evidence shows.</p><p><a href="#example-case">Try the example case</a></p></article>
-        <article><h3>即時需求學習 Just-in-time</h3><p>Start from a teaching problem you face now and find the relevant course.</p><p><a href="#library">Find a short course</a></p></article>
-        <article><h3>專案導向學習 Project-based</h3><p>Design a unit, material, or assessment and learn by making it.</p><p><a href="#studio">Open the Studio task</a></p></article>
-        <article><h3>自主探究學習 Self-directed inquiry</h3><p>Pick a concept and trace how it connects across disciplines.</p><p><a href="#knowledge">Explore the knowledge graph</a></p></article>
-        <article><h3>協作學習 Collaborative</h3><p>Get another viewpoint on your challenge before you decide.</p><p><a href="#community">Ask for a peer viewpoint</a></p></article>
-      </div>
-      <section id="example-case" aria-labelledby="example-case-heading">
-        <h3 id="example-case-heading">Try an example case 案例 — no API key required</h3>
-        <p>Work through a complete growth cycle: evidence, hypotheses you confirm or reject, a course, a one-lesson experiment, second evidence, and your shortfalls and progress. <small>Example case with illustrative aggregate data.</small> Nothing here calls an LLM provider. To work on your own classroom evidence instead, start with the assistant below.</p>
-        <div id="example-case-app"></div>
-        <div id="workspace-tools"></div>
-      </section>
-    </section>
-
-    <section id="academy" aria-labelledby="academy-heading">
-      <h2 id="academy-heading">Academy — choose a topic</h2>
-      <p>Start anywhere — pick the topic closest to the problem you face now. Featured course: <strong>Backward Design for Language Teachers</strong> （課程設計） — design a unit whose goals, evidence, and activities align, then test it in a real lesson.</p>
-      <h3>教育基礎 — Foundations of Education</h3>
-      <div class="domains">
-        <article><h4>教育學基礎</h4><p>Foundations of Education</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>教育心理學</h4><p>Educational Psychology</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>學習科學</h4><p>Learning Sciences</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>教育哲學與倫理</h4><p>Philosophy and Ethics of Education</p><p><a href="#library">See related short courses</a></p></article>
-      </div>
-      <h3>語言教學基礎 — Foundations of Language Teaching</h3>
-      <div class="domains">
-        <article><h4>英語語言學</h4><p>English Linguistics</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>第二語言習得</h4><p>Second Language Acquisition</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>語言教學法</h4><p>Language Teaching Methodology</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>英語學科教學專業</h4><p>English Subject Pedagogy</p><p><a href="#library">See related short courses</a></p></article>
-      </div>
-      <h3>課程與教學 — Curriculum and Instruction</h3>
-      <div class="domains">
-        <article><h4>課程設計</h4><p>Curriculum Design</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>教學設計</h4><p>Instructional Design</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>教材設計與教育科技</h4><p>Materials Design and Educational Technology</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>教育評量與語言測驗</h4><p>Educational Assessment and Language Testing</p><p><a href="#library">See related short courses</a></p></article>
-      </div>
-      <h3>課室與專業發展 — Classroom Practice and Professional Development</h3>
-      <div class="domains">
-        <article><h4>班級經營與課室互動</h4><p>Classroom Management and Interaction</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>差異化與融合教育</h4><p>Differentiation and Inclusive Education</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>教育研究方法</h4><p>Educational Research Methods</p><p><a href="#library">See related short courses</a></p></article>
-        <article><h4>教學實習與反思實踐</h4><p>Teaching Practicum and Reflective Practice</p><p><a href="#library">See related short courses</a></p></article>
-      </div>
-    </section>
-
-    <section id="knowledge" aria-labelledby="knowledge-heading">
-      <h2 id="knowledge-heading">Knowledge — explore concepts</h2>
-      <p>Search a concept to see what it means, what it connects to, and which courses teach it.</p>
-      <div id="knowledge-graph-explorer">
-        <label>Search <input type="search" data-kg-search placeholder="遷移 / transfer / feedback"></label>
-        <label>Topic <select data-kg-discipline><option value="">All topics</option></select></label>
-        <ul data-kg-list></ul>
-        <div data-kg-detail aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section id="studio" aria-labelledby="studio-heading">
-      <h2 id="studio-heading">Studio — design and practise</h2>
-      <p>Every course ends in something you make and try: a redesigned task, a questioning plan, a feedback routine, a one-lesson experiment with success evidence defined in advance. Open a course in the <a href="#library">Library</a> and go straight to its practice task, or work the Backward Design course from the <a href="#academy">Academy</a>.</p>
-    </section>
-
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Start a growth cycle with your own classroom evidence</h2>
-      <p>Bring a real teaching challenge and de-identified classroom evidence. The assistant uses your own API key, so your cycle stays yours; it is separate from the example case above.</p>
-      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="wordmark" href="#top" aria-label="Open Educator Web home">
+        <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><circle cx="5" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="29" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10h16" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Open Educator <em>Web</em></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" aria-label="Primary">
+        <div class="nav-group"><span class="nav-label">Explore</span>
+          <a href="#academy">Academy</a><a href="#knowledge">Knowledge</a><a href="#library">Library</a></div>
+        <div class="nav-group"><span class="nav-label">Develop</span>
+          <a href="#pathways">Pathways</a><a href="#studio">Studio</a><a href="#assessment">Assessment</a></div>
+        <div class="nav-group"><span class="nav-label">Connect &amp; Reflect</span>
+          <a href="#portfolio">Portfolio</a><a href="#community">Community</a><a href="#assistant">AI assistant</a></div>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Better educators.<br><span class="line2">Better learning.</span></h1>
+          <p class="lede">Empowering every educator to become a better educator. Bring one real classroom challenge: diagnose it from evidence, learn what the diagnosis points to, try a small change in your next lesson, and see what changed.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#academy">Explore the Academy</a>
+            <a class="btn" href="#example-case">Try a Growth Cycle</a>
+          </div>
+          <p><a href="#assistant">Start with your own classroom evidence</a> — or <a href="#example-case">try an example case first</a>, no API key required.</p>
         </div>
-        <div data-ns-slot="settings"></div>
+        <aside class="evidence-note" aria-label="Example case evidence">
+          <p><span class="tag tag-example">Example case</span></p>
+          <p class="figures">24 of 28 choose it right.<br>32% use it in free writing.</p>
+          <p class="muted">Learners can pick the correct grammar form in multiple choice, yet rarely use it when they write freely. What would you change first — and how would you know it worked?</p>
+          <p class="small muted">Example case with illustrative aggregate data.</p>
+        </aside>
+      </div>
+      <div class="wrap">
+        <ol class="cycle" aria-label="The growth cycle">
+          <li><b>Diagnose</b><span>evidence first</span></li>
+          <li><b>Explore</b><span>concepts and courses</span></li>
+          <li><b>Understand</b><span>why it happens</span></li>
+          <li><b>Practice</b><span>guided rehearsal</span></li>
+          <li><b>Apply</b><span>one real lesson</span></li>
+          <li><b>Assess</b><span>second evidence</span></li>
+          <li><b>Reflect</b><span>keep, adjust, stop</span></li>
+          <li><b>Share</b><span>another viewpoint</span></li>
+        </ol>
+      </div>
+    </div>
+
+
+    <section class="section" id="find" aria-labelledby="find-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="find-heading">Find your next course</h2>
+        <p class="measure">Search the real catalog — the featured Backward Design course and fourteen short courses across the sixteen Academy topics — by topic, skill, or the time you have.</p>
+        <div id="course-finder"></div>
+        <h3 id="quiz-heading">Not sure where to start? Take the two-minute check</h3>
+        <div id="diagnostic-quiz"></div>
       </div>
     </section>
-    <section id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">Why this exists</h2>
-      <p>A good teacher is not the one with the most certificates. It is someone who understands their learners, sets goals worth reaching, designs learning that works, looks at evidence honestly, adjusts, and keeps improving — while protecting every learner's dignity and autonomy.</p>
-      <p>Open Educator Web is open to every educator, whatever their background or resources. You decide what to work on; nothing here ranks you. AI is a partner for thinking, practice, and feedback — the teaching judgment stays yours.</p>
+
+    <section class="section" id="pathways" aria-labelledby="pathways-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="pathways-heading">Pathways — start a growth cycle</h2>
+        <p class="measure">Choose how you want to learn today. Every route uses the same courses and workspace; you can switch routes at any time.</p>
+        <ul class="rows">
+          <li><div><h3><span lang="zh-Hant">系統化研修</span> Structured</h3><p>Build professional knowledge step by step across the disciplines.</p></div><a href="#academy">Browse the Academy</a></li>
+          <li><div><h3><span lang="zh-Hant">能力本位研修</span> Competency-based</h3><p>Start from a diagnosis and fill the specific shortfall the evidence shows.</p></div><a href="#example-case">Try the example case</a></li>
+          <li><div><h3><span lang="zh-Hant">即時需求學習</span> Just-in-time</h3><p>Start from a teaching problem you face now and find the relevant course.</p></div><a href="#library">Find a short course</a></li>
+          <li><div><h3><span lang="zh-Hant">專案導向學習</span> Project-based</h3><p>Design a unit, material, or assessment and learn by making it.</p></div><a href="#studio">Open the Studio task</a></li>
+          <li><div><h3><span lang="zh-Hant">自主探究學習</span> Self-directed inquiry</h3><p>Pick a concept and trace how it connects across disciplines.</p></div><a href="#knowledge">Explore the knowledge graph</a></li>
+          <li><div><h3><span lang="zh-Hant">協作學習</span> Collaborative</h3><p>Get another viewpoint on your challenge before you decide.</p></div><a href="#community">Ask for a peer viewpoint</a></li>
+        </ul>
+        <section id="example-case" aria-labelledby="example-case-heading">
+          <h3 id="example-case-heading">Try an example case <span lang="zh-Hant">案例</span> — no API key required</h3>
+          <p class="measure">Work through a complete growth cycle: evidence, hypotheses you confirm or reject, a course, a one-lesson experiment, second evidence, and your shortfalls and progress. <small>Example case with illustrative aggregate data.</small> Nothing here calls an LLM provider. To work on your own classroom evidence instead, start with the assistant below.</p>
+          <div id="example-case-app"></div>
+        </section>
+        <div id="workspace-tools"></div>
+      </div>
+    </section>
+
+    <section class="section" id="academy" aria-labelledby="academy-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="academy-heading">Academy — choose a topic</h2>
+        <p class="measure">Start anywhere — pick the topic closest to the problem you face now. There is no fixed order to follow.</p>
+        <div class="notice">
+          <h3>Featured course: Backward Design for Language Teachers <span lang="zh-Hant">（課程設計）</span></h3>
+          <p>Design a unit whose goals, evidence, and activities align, then test it in a real lesson. <a href="#library">Read short courses in the Library</a></p>
+        </div>
+      <div class="area-head"><h3 lang="zh-Hant">教育基礎</h3><p class="muted">Foundations of Education</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">教育學基礎</h3><p>Foundations of Education</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教育心理學</h3><p>Educational Psychology</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">學習科學</h3><p>Learning Sciences</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教育哲學與倫理</h3><p>Philosophy and Ethics of Education</p></div><a href="#library">See related short courses</a></li>
+      </ul>
+      <div class="area-head"><h3 lang="zh-Hant">語言教學基礎</h3><p class="muted">Foundations of Language Teaching</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">英語語言學</h3><p>English Linguistics</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">第二語言習得</h3><p>Second Language Acquisition</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">語言教學法</h3><p>Language Teaching Methodology</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">英語學科教學專業</h3><p>English Subject Pedagogy</p></div><a href="#library">See related short courses</a></li>
+      </ul>
+      <div class="area-head"><h3 lang="zh-Hant">課程與教學</h3><p class="muted">Curriculum and Instruction</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">課程設計</h3><p>Curriculum Design</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教學設計</h3><p>Instructional Design</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教材設計與教育科技</h3><p>Materials Design and Educational Technology</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教育評量與語言測驗</h3><p>Educational Assessment and Language Testing</p></div><a href="#library">See related short courses</a></li>
+      </ul>
+      <div class="area-head"><h3 lang="zh-Hant">課室與專業發展</h3><p class="muted">Classroom Practice and Professional Development</p></div>
+      <ul class="rows">
+        <li><div><h3 lang="zh-Hant">班級經營與課室互動</h3><p>Classroom Management and Interaction</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">差異化與融合教育</h3><p>Differentiation and Inclusive Education</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教育研究方法</h3><p>Educational Research Methods</p></div><a href="#library">See related short courses</a></li>
+        <li><div><h3 lang="zh-Hant">教學實習與反思實踐</h3><p>Teaching Practicum and Reflective Practice</p></div><a href="#library">See related short courses</a></li>
+      </ul>
+      </div>
+    </section>
+
+    <section class="section" id="knowledge" aria-labelledby="knowledge-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="knowledge-heading">Knowledge — explore concepts</h2>
+        <p class="measure">Search a concept to see what it means, what it connects to, and which courses teach it.</p>
+        <div id="knowledge-graph-explorer">
+          <div class="filters">
+            <div><label for="kg-search">Search</label><input id="kg-search" type="search" data-kg-search placeholder="遷移 / transfer / feedback"></div>
+            <div><label for="kg-topic">Topic</label><select id="kg-topic" data-kg-discipline><option value="">All topics</option></select></div>
+          </div>
+          <ul data-kg-list></ul>
+          <div data-kg-detail aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="studio" aria-labelledby="studio-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="studio-heading">Studio — design and practise</h2>
+        <p class="measure">Every course ends in something you make and try: a redesigned task, a questioning plan, a feedback routine, a one-lesson experiment with success evidence defined in advance. Open a course in the <a href="#library">Library</a> and go straight to its practice task, or work the Backward Design course from the <a href="#academy">Academy</a>.</p>
+        <p class="measure"><span class="tag tag-later">Coming later</span> A dedicated design canvas for units and materials is not available yet; practice tasks live inside each course today.</p>
+      </div>
+    </section>
+
+    <section id="assistant" class="section assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <hr class="rule">
+        <h2 id="assistant-heading">Start a growth cycle with your own classroom evidence</h2>
+        <p class="measure">Bring a real teaching challenge and de-identified classroom evidence. The assistant uses your own API key, so your cycle stays yours; it is separate from the example case above.</p>
+        <p class="assistant-note measure">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="wrap measure">
+        <hr class="rule">
+        <h2 id="about-heading">Why this exists</h2>
+        <p>A good teacher is not the one with the most certificates. It is someone who understands their learners, sets goals worth reaching, designs learning that works, looks at evidence honestly, adjusts, and keeps improving — while protecting every learner's dignity and autonomy.</p>
+        <p>Open Educator Web is open to every educator, whatever their background or resources. You decide what to work on; nothing here ranks you. AI is a partner for thinking, practice, and feedback — the teaching judgment stays yours.</p>
+      </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div>
+        <p class="wordmark">Open Educator <em>Web</em></p>
+        <p class="muted">Empowering every educator to become a better educator.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#academy">Academy</a><a href="#knowledge">Knowledge</a><a href="#library">Library</a>
+        <a href="#pathways">Pathways</a><a href="#portfolio">Portfolio</a><a href="#about">Why this exists</a>
+      </nav>
+      <p class="muted small">Public reading, no registration. Your records stay on your device until you export them.</p>
+    </div>
+  </footer>
 </body>
 </html>
