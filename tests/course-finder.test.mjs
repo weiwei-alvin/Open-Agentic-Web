@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { CATALOG, DISCIPLINES, QUIZ, SKILLS, filterCourses, recommend } from "../course-finder.js";
+import { CATALOG, DISCIPLINES, FEATURED_COURSES, QUIZ, SKILLS, filterCourses, recommend } from "../course-finder.js";
 import { MICRO_MODULE_INDEX } from "../micro-modules-index.js";
 
 test("catalog is the real courses: Backward Design + 14 micro-modules", () => {
@@ -56,11 +56,30 @@ test("recommendations follow answers, carry rationale, and never rank", () => {
   assert.deepEqual(recommend({}), { courses: [], shortfallAreas: [], answered: 0 });
 });
 
-test("homepage mounts finder and quiz below the hero with honest labeling", async () => {
+test("featured learning: four homepage courses, full finder and quiz in Academy", async () => {
+  assert.equal(FEATURED_COURSES.length, 4);
+  assert.equal(FEATURED_COURSES[0].id, "backward-design-for-language-teachers");
+  assert.equal(new Set(FEATURED_COURSES.map((c) => c.discipline)).size, 4, "across disciplines");
   const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.ok(page.indexOf('id="course-finder"') > page.indexOf('class="hero"'));
-  assert.ok(page.indexOf('id="diagnostic-quiz"') > page.indexOf('id="course-finder"'));
-  assert.ok(page.indexOf('id="diagnostic-quiz"') < page.indexOf('id="pathways"'));
+  const featured = page.slice(page.indexOf('id="featured"'), page.indexOf('id="growth-cycle"'));
+  assert.match(featured, /Featured learning/);
+  assert.equal((featured.match(/class="featured-course/g) || []).length, 4);
+  for (const c of FEATURED_COURSES) {
+    assert.ok(featured.includes(c.title), c.id);
+    assert.ok(featured.includes(c.discipline), c.id);
+    assert.ok(featured.includes(`About ${c.estimatedMinutes} min`), c.id);
+    assert.ok(featured.includes(c.topic), c.id);
+    assert.ok(featured.includes(c.outcome), c.id);
+    assert.ok(featured.includes(`href="#course=${c.id}"`), c.id);
+  }
+  assert.match(featured, /href="#find">Explore all courses in the Academy/);
+  assert.ok(!featured.includes('id="course-finder"'), "full search not on homepage");
+  const academy = page.slice(page.indexOf('id="academy"'), page.indexOf('id="diagnostic"'));
+  assert.ok(academy.includes('id="find"') && academy.includes('id="course-finder"'));
+  assert.ok(!academy.includes('id="diagnostic-quiz"'), "quiz is a standalone diagnostic flow");
+  const diagnostic = page.slice(page.indexOf('id="diagnostic"'), page.indexOf('id="course-reader"'));
+  assert.ok(diagnostic.includes('id="quiz-heading"') && diagnostic.includes('id="diagnostic-quiz"'));
+  assert.ok(page.indexOf('id="featured"') > page.indexOf('id="start"'));
   const js = await readFile(new URL("../course-finder.js", import.meta.url), "utf8");
   assert.match(js, /self-reflection guide/);
   assert.match(js, /not a validated assessment/);
