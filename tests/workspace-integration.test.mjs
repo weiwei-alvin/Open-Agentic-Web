@@ -1,0 +1,225 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { App } from "../script.js";
+import {
+  GUIDED_DEMO,
+  confirmDiagnosis,
+  createGuidedDemoState,
+  reviewHypothesis,
+  selectPrimaryHypothesis,
+  selectPriorityCompetency,
+} from "../guided-demo.js";
+import { bootWorkspace, createWorkspaceController } from "../workspace-integration.js";
+import { StubDocument } from "./stub_document.mjs";
+import { StubElement } from "./stub_element.mjs";
+
+function fakeStorage() {
+  const map = new Map();
+  return {
+    map,
+    getItem: (key) => map.get(key) ?? null,
+    setItem: (key, value) => map.set(key, value),
+    removeItem: (key) => map.delete(key),
+  };
+}
+
+function resetApp(storage) {
+  App.page.version = 0;
+  App.page.savedCycle = null;
+  App.page.draft = null;
+  App.page.resourceLibrary = null;
+  App.page.resourceLibraryErrors = [];
+  App.page.persistence = null;
+  App.page.configureStorage(storage);
+}
+
+function confirmedState() {
+  let state = createGuidedDemoState();
+  const [first, second] = GUIDED_DEMO.hypotheses;
+  state = reviewHypothesis(state, first.id, "accepted");
+  state = reviewHypothesis(state, second.id, "rejected");
+  state = selectPrimaryHypothesis(state, first.id);
+  state = selectPriorityCompetency(state, first.competencyIds[0]);
+  return confirmDiagnosis(state).state;
+}
+
+async function resourceLibrary() {
+  return JSON.parse(await readFile(new URL("../resources.json", import.meta.url), "utf8"));
+}
+
+test("#6 save requires confirmation, reload restores guided state, export/delete exclude secrets", () => {
+  const storage = fakeStorage();
+  resetApp(storage);
+  let allow = false;
+  const downloads = [];
+  const controller = createWorkspaceController({
+    storage,
+    confirm: () => allow,
+    download: (filename, content, mimeType) => downloads.push({ filename, content, mimeType }),
+  });
+  const state = confirmedState();
+
+  assert.equal(controller.saveGuidedDemoCycle(state).ok, false);
+  assert.equal(storage.map.size, 0);
+
+  allow = true;
+  const saved = controller.saveGuidedDemoCycle(state);
+  assert.equal(saved.ok, true);
+  assert.doesNotMatch(JSON.stringify([...storage.map.values()]), /apiKey|studentName|schoolName/i);
+
+  // Simulate reload: fresh page state hydrated from the same storage.
+  resetApp(storage);
+  const reloaded = createWorkspaceController({
+    storage,
+    confirm: () => true,
+    download: (filename, content, mimeType) => downloads.push({ filename, content, mimeType }),
+  });
+  const restored = reloaded.restoredGuidedDemoState();
+  assert.equal(restored.status, "diagnosis-confirmed");
+  assert.equal(restored.primaryHypothesisId, state.primaryHypothesisId);
+  assert.equal(restored.priorityCompetencyId, state.priorityCompetencyId);
+
+  const md = reloaded.exportSavedCycle("markdown");
+  assert.equal(md.ok, true);
+  assert.match(md.content, /Schema version:/);
+  const json = reloaded.exportSavedCycle("json");
+  assert.equal(JSON.parse(json.content).cycle.mode, "guided-demo");
+
+  const deleted = reloaded.deleteAllLocalData();
+  assert.equal(deleted.ok, true);
+  assert.equal(storage.map.size, 0);
+  assert.equal(App.page.savedCycle, null);
+});
+
+test("#5 resources load as pending and learning path stays blocked by approval gate", async () => {
+  const storage = fakeStorage();
+  resetApp(storage);
+  const controller = createWorkspaceController({ storage, confirm: () => true });
+  const result = controller.setResourceLibrary(await resourceLibrary());
+  assert.equal(result.ok, true);
+  assert.equal(result.total, 14);
+  assert.equal(result.approved, 0);
+  assert.equal(result.pendingHumanApproval, 14);
+
+  const path = controller.tryLearningPath({
+    competencyId: "instructional-design.backward-design",
+    experiment: {
+      title: "Experiment",
+      primaryVariable: "pair rehearsal",
+      preparationMinutes: 10,
+      purchasesRequired: false,
+      measures: ["speaker count"],
+      stopConditions: ["distress"],
+      adjustmentConditions: ["no change"],
+    },
+  });
+  assert.equal(path.ok, false);
+  assert.match(path.reason, /not approved/i);
+});
+
+test("#4 invalid live diagnosis is rejected at workspace and site-action seams, draft preserved", () => {
+  const storage = fakeStorage();
+  resetApp(storage);
+  const controller = createWorkspaceController({ storage, confirm: () => true });
+  const draft = { challenge: "Students will not speak.", evidenceSummary: "5 of 28 spoke." };
+  const invalid = {
+    hypotheses: [{
+      statement: "Wait time is too short.",
+      supportingEvidence: ["1 second wait"],
+      opposingEvidence: [],
+      missingInformation: ["safety feedback"],
+      testMethod: "Wait five seconds.",
+      competencyIds: ["not-a-competency"],
+      confidence: "80%",
+    }],
+  };
+  const rejected = controller.submitLiveDiagnosis(draft, invalid);
+  assert.equal(rejected.ok, false);
+  assert.equal(rejected.liveDiagnosis.diagnosis, null);
+  assert.equal(rejected.liveDiagnosis.draft.challenge, draft.challenge);
+
+  const draftResult = App.page.setDraft({ ...draft, priorityCompetencyIds: ["classroom-interaction.wait-time"], diagnosis: invalid });
+  assert.equal(draftResult.ok, false);
+  assert.equal(App.page.draft, null);
+
+  const valid = structuredClone(invalid);
+  valid.hypotheses[0].competencyIds = ["classroom-interaction.wait-time"];
+  delete valid.hypotheses[0].confidence;
+  const accepted = controller.submitLiveDiagnosis(draft, JSON.stringify(valid));
+  assert.equal(accepted.ok, true);
+  assert.equal(accepted.liveDiagnosis.mode, "live-byok");
+  assert.equal(accepted.liveDiagnosis.diagnosis.hypotheses.length, 1);
+});
+
+test("#7 peer preview/consent is per-attempt, local, and decision does not replace diagnosis", async () => {
+  const storage = fakeStorage();
+  resetApp(storage);
+  const sent = [];
+  const controller = createWorkspaceController({
+    storage,
+    confirm: () => true,
+    peerDestination: "http://localhost:8080/peer/",
+    peerTransport: async (payload) => {
+      sent.push(payload);
+      const { createPeerViewpoint } = await import("../peer/peer.js");
+      return createPeerViewpoint(payload);
+    },
+  });
+  const state = confirmedState();
+  const preview = controller.buildPeerPreview(state);
+  assert.equal(preview.destination, "http://localhost:8080/peer/");
+  assert.match(preview.purpose, /Local contract preview only/);
+  assert.match(preview.previewText, /aggregateEvidence/);
+  assert.doesNotMatch(preview.previewText, /apiKey|studentName|savedCycle|draft/i);
+
+  const result = await controller.executePeerCall(state);
+  assert.equal(result.ok, true);
+  assert.equal(sent.length, 1);
+  assert.equal(result.draft.guidedDemoState.status, "diagnosis-confirmed");
+
+  // Consent consumed: a second attempt without a fresh preview is refused.
+  const retry = await controller.executePeerCall(state);
+  assert.equal(retry.ok, false);
+  assert.equal(sent.length, 1);
+
+  const decision = controller.decidePeer("ignore");
+  assert.equal(decision.ok, true);
+  assert.equal(decision.decision.replacesConfirmedDiagnosis, false);
+});
+
+test("workspace UI renders pending-approval, validation, and peer-preview labels", async () => {
+  const storage = fakeStorage();
+  resetApp(storage);
+  globalThis.document = new StubDocument();
+  const guidedRoot = new StubElement("div");
+  const toolsRoot = new StubElement("div");
+  const downloads = [];
+  await bootWorkspace({
+    guidedRoot,
+    toolsRoot,
+    storage,
+    confirm: () => true,
+    download: (filename, content) => downloads.push({ filename, content }),
+    loadResources: resourceLibrary,
+    peerDestination: "http://localhost:8080/peer/",
+  });
+  const text = () => JSON.stringify(toolsRoot.querySelectorAll("p").map((node) => node.textContent));
+  assert.match(text(), /pending creator approval/);
+  assert.match(text(), /not a deployed cross-origin peer/);
+  assert.match(text(), /free-text chat replies .* are not intercepted/);
+
+  const buttons = () => toolsRoot.querySelectorAll("button");
+  const click = async (label) => {
+    buttons().find((item) => item.textContent === label).dispatch("click");
+    await new Promise((resolve) => setImmediate(resolve));
+  };
+  await click("Preview peer payload");
+  const preview = toolsRoot.querySelectorAll("pre")[0].textContent;
+  assert.match(preview, /Destination: http:\/\/localhost:8080\/peer\//);
+  assert.match(preview, /Exact payload:/);
+  await click("Consent and run local peer preview");
+  assert.match(text(), /Peer viewpoint received/);
+  await click("Ignore peer viewpoint");
+  assert.match(text(), /Peer viewpoint ignored/);
+});

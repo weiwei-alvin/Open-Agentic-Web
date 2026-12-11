@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Educator Web</title>
   <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="workspace.css">
   <style>
     :root { --ns-primary:#14532d; --ns-accent:#166534; color-scheme: light dark; }
     body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 960px; padding: 2rem 1rem; line-height: 1.6; }
@@ -13,6 +14,8 @@
     .domains article { border:1px solid #8886; border-radius:12px; padding:1rem; }
   </style>
   <script type="module" src="script.js"></script>
+  <script type="module" src="guided-demo.js"></script>
+  <script type="module" src="workspace-integration.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -21,6 +24,12 @@
     <p class="tagline">Empowering every educator to become a better educator.</p>
     <p>Open Educator Web helps language teachers turn one real classroom challenge into an evidence-based professional growth cycle: describe the challenge, collect baseline evidence, form testable hypotheses, learn, experiment, and reflect.</p>
     <p>A good teacher is not defined by the highest degree, the most certificates, or charisma. A good teacher understands learners in context, sets worthwhile goals, designs effective learning experiences, gathers and interprets evidence, adjusts teaching, and keeps reflecting while protecting learner dignity, equity, and autonomy.</p>
+    <section id="guided-demo" aria-labelledby="guided-demo-heading">
+      <h2 id="guided-demo-heading">Guided demo — no API key required</h2>
+      <p>Walk through a structured diagnosis workspace using reconstructed, illustrative demo data. This is separate from live BYOK mode below: nothing here calls an LLM provider, and no API key is needed.</p>
+      <div id="guided-demo-app"></div>
+      <div id="workspace-tools"></div>
+    </section>
     <section aria-labelledby="framework-heading">
       <h2 id="framework-heading">Language teacher competency framework</h2>
       <div class="domains">
@@ -34,8 +43,8 @@
       </div>
     </section>
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask Open Educator Web</h2>
-      <p>Describe a real teaching challenge and de-identified classroom evidence. The assistant will help form testable hypotheses and a small next experiment.</p>
+      <h2 id="assistant-heading">Live BYOK mode</h2>
+      <p>Use your own API key to describe a real teaching challenge and de-identified classroom evidence. This live assistant is separate from the guided demo above.</p>
       <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not enter student names or other identifying information. You confirm saving a growth cycle before it happens.</p>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       <div id="agent-app">

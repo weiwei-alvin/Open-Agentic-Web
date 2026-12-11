@@ -8,6 +8,34 @@ const cycleProperties = {
     type: "array", maxItems: 4,
     items: { type: "string", maxLength: 100 },
     description: "Up to four competency IDs copied exactly from website_get_competency_framework."
+  },
+  diagnosis: {
+    type: "object",
+    description: "Optional structured diagnosis {hypotheses:[{statement,supportingEvidence,opposingEvidence,missingInformation,testMethod,competencyIds}]}. It is validated before entering the cycle; unknown competency/resource/citation IDs and numeric confidence are rejected and nothing is written.",
+    properties: {
+      hypotheses: {
+        type: "array", minItems: 1, maxItems: 3,
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string", maxLength: 100 },
+            statement: { type: "string", maxLength: 2000 },
+            supportingEvidence: { type: "array", items: { type: "string", maxLength: 1000 } },
+            opposingEvidence: { type: "array", items: { type: "string", maxLength: 1000 } },
+            missingInformation: { type: "array", items: { type: "string", maxLength: 1000 } },
+            testMethod: { type: "string", maxLength: 2000 },
+            competencyIds: { type: "array", items: { type: "string", maxLength: 100 } },
+            resourceIds: { type: "array", items: { type: "string", maxLength: 100 } },
+            citationIds: { type: "array", items: { type: "string", maxLength: 100 } },
+            confidence: { type: "string", enum: ["low", "medium", "high"] }
+          },
+          required: ["statement", "supportingEvidence", "opposingEvidence", "missingInformation", "testMethod", "competencyIds"],
+          additionalProperties: false
+        }
+      }
+    },
+    required: ["hypotheses"],
+    additionalProperties: false
   }
 };
 

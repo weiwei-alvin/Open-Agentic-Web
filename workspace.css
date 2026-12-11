@@ -1,0 +1,86 @@
+/* Structured growth-cycle workspace for the guided demo. */
+#guided-demo { margin-top: 2.5rem; }
+.workspace-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.workspace-steps li {
+  border: 1px solid #8888;
+  border-radius: 999px;
+  padding: .25rem .75rem;
+}
+.workspace-steps .is-current {
+  border-color: #166534;
+  font-weight: 700;
+}
+.workspace-card {
+  border: 1px solid #8886;
+  border-radius: 16px;
+  margin: 1rem 0;
+  padding: 1.25rem;
+}
+.workspace-eyebrow {
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.demo-data-status,
+.blocked-note {
+  border-left: 4px solid #b45309;
+  padding-left: .75rem;
+}
+.hypothesis-card {
+  border-top: 1px solid #8886;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.hypothesis-card textarea,
+.workspace-card select {
+  box-sizing: border-box;
+  display: block;
+  font: inherit;
+  margin-top: .35rem;
+  max-width: 100%;
+  width: 100%;
+}
+.workspace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0;
+}
+.workspace-actions button {
+  font: inherit;
+  padding: .45rem .8rem;
+}
+.workspace-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+.primary-choice {
+  align-items: center;
+  display: flex;
+  gap: .4rem;
+}
+.decision-status,
+.workspace-status { font-weight: 650; }
+#workspace-tools textarea {
+  box-sizing: border-box;
+  display: block;
+  font: inherit;
+  margin: .5rem 0;
+  max-width: 100%;
+  width: 100%;
+}
+.peer-preview {
+  border: 1px solid #8886;
+  border-radius: 12px;
+  overflow-x: auto;
+  padding: 1rem;
+  white-space: pre-wrap;
+}

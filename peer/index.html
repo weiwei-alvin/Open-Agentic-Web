@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open Educator Peer Viewpoint</title>
+    <style>
+      body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 2rem auto; max-width: 52rem; padding: 0 1rem; }
+      textarea, pre { box-sizing: border-box; width: 100%; }
+      textarea { min-height: 16rem; }
+      pre { background: #f4f4f4; overflow: auto; padding: 1rem; white-space: pre-wrap; }
+      button { font: inherit; padding: 0.6rem 1rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Open Educator Peer Viewpoint</h1>
+      <p>
+        This isolated skeleton accepts only a de-identified peer-viewpoint request and returns
+        an alternative viewpoint plus one practice from another teaching context. It does not
+        modify a teacher record or replace a confirmed diagnosis.
+      </p>
+      <form id="peer-form">
+        <label for="peer-payload">De-identified peer payload JSON</label>
+        <textarea id="peer-payload" required></textarea>
+        <p><button type="submit">Create peer viewpoint</button></p>
+      </form>
+      <h2>Response</h2>
+      <pre id="peer-output" aria-live="polite">No response yet.</pre>
+    </main>
+    <script type="module" src="./peer.js"></script>
+  </body>
+</html>

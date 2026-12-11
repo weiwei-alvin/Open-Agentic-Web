@@ -1,3 +1,17 @@
+import { GUIDED_DEMO } from "./guided-demo.js";
+import {
+  createDiagnosisFailureState,
+  createLiveDiagnosisState,
+  sanitizeDiagnosisArtifacts,
+  validateDiagnosisOutput,
+} from "./diagnosis-validation.js";
+import { createGrowthCyclePersistence, sanitizeGrowthCycle } from "./persistence.js";
+import {
+  createLearningPath as createApprovedLearningPath,
+  recommendResources,
+  validateResourceLibrary,
+} from "./resource-library.js";
+
 const FRAMEWORK_SUMMARY = {
   id: "oew-language-teacher-competency-framework",
   version: "0.1.0",
@@ -293,9 +307,117 @@ export class App {
     version: 0,
     savedCycle: null,
     draft: null,
+    liveDiagnosis: createLiveDiagnosisState(),
+    resourceLibrary: null,
+    resourceLibraryErrors: [],
+    persistence: null,
+
+    configureStorage(storage) {
+      this.persistence = storage ? createGrowthCyclePersistence({ storage }) : null;
+      return this.hydrateSavedCycle();
+    },
+
+    ensurePersistence() {
+      if (!this.persistence && globalThis.localStorage) {
+        try {
+          this.persistence = createGrowthCyclePersistence({ storage: globalThis.localStorage });
+        } catch {
+          this.persistence = null;
+        }
+      }
+      return this.persistence;
+    },
+
+    hydrateSavedCycle() {
+      const persistence = this.ensurePersistence();
+      if (persistence) this.savedCycle = persistence.load();
+      return structuredClone(this.savedCycle);
+    },
+
+    approvedResourceIds() {
+      return (this.resourceLibrary?.resources || [])
+        .filter((resource) => resource.approvalStatus === "approved")
+        .map((resource) => resource.id);
+    },
+
+    resourceLibraryStatus() {
+      const resources = this.resourceLibrary?.resources || [];
+      return {
+        loaded: Boolean(this.resourceLibrary),
+        errors: [...this.resourceLibraryErrors],
+        total: resources.length,
+        approved: resources.filter((r) => r.approvalStatus === "approved").length,
+        pendingHumanApproval: resources.filter((r) => r.approvalStatus === "pending-human-approval").length,
+      };
+    },
+
+    setResourceLibrary(library) {
+      this.resourceLibraryErrors = validateResourceLibrary(library, FRAMEWORK_SUMMARY);
+      this.resourceLibrary = this.resourceLibraryErrors.length ? null : structuredClone(library);
+      return { ok: this.resourceLibraryErrors.length === 0, ...this.resourceLibraryStatus() };
+    },
+
+    getResourceLibrary() {
+      return structuredClone({
+        status: this.resourceLibraryStatus(),
+        library: this.resourceLibrary,
+      });
+    },
+
+    recommendResources(resourceIds) {
+      if (!this.resourceLibrary) return { ok: false, reason: "Resource library is not loaded or failed validation." };
+      try {
+        return { ok: true, resources: structuredClone(recommendResources(this.resourceLibrary, resourceIds)) };
+      } catch (error) {
+        return { ok: false, reason: error.message };
+      }
+    },
+
+    createLearningPath(args) {
+      if (!this.resourceLibrary) return { ok: false, reason: "Resource library is not loaded or failed validation." };
+      try {
+        return { ok: true, learningPath: createApprovedLearningPath(this.resourceLibrary, args) };
+      } catch (error) {
+        return { ok: false, reason: error.message };
+      }
+    },
+
+    validateDiagnosis(diagnosis) {
+      return validateDiagnosisOutput(diagnosis, {
+        competencyIds: COMPETENCY_IDS,
+        resourceIds: this.approvedResourceIds(),
+        citationIds: [],
+      });
+    },
+
+    submitLiveDiagnosis({ draft = {}, output } = {}) {
+      const cleanDraft = sanitizeDiagnosisArtifacts({ record: draft }).record || {};
+      const result = this.validateDiagnosis(output);
+      if (!result.ok) {
+        this.liveDiagnosis = {
+          ...createDiagnosisFailureState("invalid-model-output", cleanDraft),
+          validationErrors: result.errors,
+        };
+        return { ok: false, errors: result.errors, liveDiagnosis: structuredClone(this.liveDiagnosis) };
+      }
+      this.liveDiagnosis = {
+        mode: "live-byok",
+        status: "diagnosis-ready",
+        draft: cleanDraft,
+        diagnosis: result.value,
+        error: null,
+      };
+      return { ok: true, liveDiagnosis: structuredClone(this.liveDiagnosis) };
+    },
 
     getState() {
-      return structuredClone({ version: this.version, draft: this.draft, savedCycle: this.savedCycle });
+      return structuredClone({
+        version: this.version,
+        draft: this.draft,
+        savedCycle: this.savedCycle,
+        liveDiagnosis: this.liveDiagnosis,
+        resourceLibrary: this.resourceLibraryStatus(),
+      });
     },
 
     getFramework() {
@@ -303,7 +425,7 @@ export class App {
     },
 
     getDemo() {
-      return structuredClone(DEMO);
+      return structuredClone({ ...DEMO, guidedDemo: GUIDED_DEMO });
     },
 
     checkDraft(args) {
@@ -312,6 +434,17 @@ export class App {
       if (!Array.isArray(ids) || ids.length > 4) return { ok: false, reason: "Choose at most four priority competencies.", field: "priorityCompetencyIds" };
       const unknown = ids.filter((id) => !COMPETENCY_IDS.includes(id));
       if (unknown.length) return { ok: false, reason: `Unknown competency IDs: ${unknown.join(", ")}`, field: "priorityCompetencyIds" };
+      if (args.diagnosis !== undefined) {
+        const validation = this.validateDiagnosis(args.diagnosis);
+        if (!validation.ok) {
+          return {
+            ok: false,
+            reason: `Diagnosis failed structured validation: ${validation.errors.map((e) => e.message).join(" ")}`,
+            field: "diagnosis",
+            errors: validation.errors,
+          };
+        }
+      }
       return { ok: true };
     },
 
@@ -319,13 +452,14 @@ export class App {
       const check = this.checkDraft(args);
       if (!check.ok) return check;
       this.version += 1;
-      this.draft = {
+      this.draft = sanitizeGrowthCycle({
         challenge: args.challenge.trim(),
         context: args.context?.trim() || "",
         evidenceSummary: args.evidenceSummary?.trim() || "",
         priorityCompetencyIds: [...(args.priorityCompetencyIds || [])],
+        ...(args.diagnosis !== undefined ? { diagnosis: this.validateDiagnosis(args.diagnosis).value } : {}),
         version: this.version,
-      };
+      });
       return { ok: true, draft: structuredClone(this.draft) };
     },
 
@@ -337,28 +471,71 @@ export class App {
       }
       const unknown = args.priorityCompetencyIds.filter((id) => !COMPETENCY_IDS.includes(id));
       if (unknown.length) return { ok: false, reason: `Unknown competency IDs: ${unknown.join(", ")}`, field: "priorityCompetencyIds" };
+      if (args.diagnosis !== undefined) {
+        const validation = this.validateDiagnosis(args.diagnosis);
+        if (!validation.ok) {
+          return {
+            ok: false,
+            reason: `Diagnosis failed structured validation: ${validation.errors.map((e) => e.message).join(" ")}`,
+            field: "diagnosis",
+            errors: validation.errors,
+          };
+        }
+      }
       return { ok: true };
     },
 
-    saveGrowthCycle(args) {
+    // The runtime confirmation dialog (or workspace UI confirm) is the explicit
+    // confirmation; persistence.save additionally requires confirmed:true.
+    saveGrowthCycle(args, { confirmed = true } = {}) {
       const check = this.checkSave(args);
       if (!check.ok) return check;
+      if (confirmed !== true) return { ok: false, reason: "Explicit confirmation is required before saving." };
       this.version += 1;
-      this.savedCycle = {
-        id: `cycle-${Date.now()}`,
+      const cycle = sanitizeGrowthCycle({
+        ...(args.id ? { id: args.id } : {}),
+        ...(args.mode ? { mode: args.mode } : {}),
         challenge: args.challenge.trim(),
         context: args.context?.trim() || "",
         evidenceSummary: args.evidenceSummary.trim(),
         priorityCompetencyIds: [...args.priorityCompetencyIds],
+        ...(args.diagnosis !== undefined ? { diagnosis: this.validateDiagnosis(args.diagnosis).value } : {}),
+        ...(args.confirmedHypothesis ? { confirmedHypothesis: args.confirmedHypothesis } : {}),
+        ...(args.baselineEvidence ? { baselineEvidence: args.baselineEvidence } : {}),
+        ...(args.guidedDemoState ? { guidedDemoState: args.guidedDemoState } : {}),
+        frameworkVersion: args.frameworkVersion || "0.1.0",
         version: this.version,
-        savedAt: new Date().toISOString(),
-      };
-      try {
-        globalThis.localStorage?.setItem("oew-growth-cycle", JSON.stringify(this.savedCycle));
-      } catch {
-        // Local storage may be unavailable; the in-page receipt still reports the save.
+      });
+      const persistence = this.ensurePersistence();
+      if (persistence) {
+        const result = persistence.save(cycle, { confirmed: true });
+        if (!result.ok) return result;
+        this.savedCycle = result.savedCycle;
+      } else {
+        this.savedCycle = { ...cycle, id: cycle.id || `cycle-${Date.now()}`, savedAt: new Date().toISOString() };
       }
       return { ok: true, savedCycle: structuredClone(this.savedCycle) };
+    },
+
+    exportSavedCycle(format) {
+      const persistence = this.ensurePersistence();
+      const cycle = this.savedCycle || persistence?.load();
+      if (!cycle) return { ok: false, reason: "No saved growth cycle to export." };
+      if (!persistence) return { ok: false, reason: "Local storage is unavailable in this browser." };
+      return format === "json"
+        ? { ok: true, filename: "open-educator-web-growth-cycle.json", mimeType: "application/json", content: persistence.exportJson(cycle) }
+        : { ok: true, filename: "open-educator-web-growth-cycle.md", mimeType: "text/markdown", content: persistence.exportMarkdown(cycle) };
+    },
+
+    deleteAllLocalData({ confirmed = false } = {}) {
+      if (confirmed !== true) return { ok: false, reason: "Explicit confirmation is required before deleting local data." };
+      const persistence = this.ensurePersistence();
+      const result = persistence ? persistence.deleteAll() : { ok: true, deletedCount: 0 };
+      this.savedCycle = null;
+      this.draft = null;
+      this.liveDiagnosis = createLiveDiagnosisState();
+      this.version += 1;
+      return result;
     },
   };
 }

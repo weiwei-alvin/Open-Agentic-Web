@@ -51,6 +51,15 @@ Site actions exposed as `website_*` tools:
 
 Other agent websites can call this network and receive only the bridge-shared public reads: `get_competency_framework` and `get_demo_growth_cycle`. Drafts and saved cycles are not shared. This site currently calls no partner sites; `allowed_peers` is empty and `peer_policy.mode` is `closed`.
 
+## Workspace integration (Issues #4–#7)
+
+`workspace-integration.js` wires the isolated modules into the guided-demo workspace:
+
+- **Persistence (#6):** save with explicit confirmation, reload/restore guided-demo decisions on boot, Markdown/JSON export downloads, delete-all with confirmation. API keys and identifiers are sanitized out.
+- **Resources (#5):** `resources.json` is fetched and validated against the framework and shown in the UI. All 14 resources are currently `pending-human-approval`; they are review-only, cannot be recommended, and learning-path generation refuses them until the creator approves each one. No new site action was added, to avoid hand-editing the generated manifest.
+- **Live diagnosis validation (#4):** structured diagnosis JSON submitted in the workspace panel, or via the `diagnosis` field of the draft/save site actions, is validated (approved competency IDs, approved-only resource IDs, no citations, no numeric confidence) before entering a cycle; invalid output is rejected with the draft preserved. Limitation: the copied runtime exposes no model-output interception hook, so free-text chat replies are not validated — only structured output at those seams is. Live provider verification with a real key is still outstanding.
+- **Peer viewpoint (#7):** exact payload/destination/purpose preview, per-attempt consent that is consumed by the attempt, and accept/edit/ignore UI. Transport currently runs the `peer/` skeleton locally in the browser and is labelled a local contract preview; no payload leaves the browser. A deployed cross-origin peer with CORS/agent-network proof is still outstanding.
+
 ## Key files
 
 - `index.html` — public page and assistant mount.

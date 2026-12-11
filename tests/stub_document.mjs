@@ -150,6 +150,18 @@ export class StubDocument {
   }
 
   /**
+   * Create a text node stand-in.
+   *
+   * :param text: The text content.
+   * :return: The text node.
+   */
+  createTextNode(text) {
+    const node = new StubElement("#text");
+    node.textContent = text;
+    return node;
+  }
+
+  /**
    * Accept document-level listeners from page code.
    *
    * :param name: The event name.
