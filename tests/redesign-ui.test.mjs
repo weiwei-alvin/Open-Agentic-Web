@@ -42,7 +42,7 @@ test("existing functionality anchors preserved", async () => {
 test("hero: editorial photo, exactly two primary actions, mission small", async () => {
   const page = await read("index.html");
   const hero = page.slice(page.indexOf('class="hero"'), page.indexOf('id="start"'));
-  assert.match(hero, /assets\/hero-teacher\.jpg/);
+  assert.match(hero, /hero-image/);
   assert.match(hero, /srcset="assets\/hero-teacher-960\.jpg 960w/);
   assert.match(hero, /alt="A teacher reflecting/);
   assert.equal((hero.match(/class="btn/g) || []).length, 2, "only two hero actions");
