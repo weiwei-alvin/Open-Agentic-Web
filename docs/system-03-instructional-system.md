@@ -123,7 +123,7 @@ rubric、基線與平行任務、研究證據限制說明，為目前最接近�
 
 Learning Outcomes、Essential Questions、Prior Knowledge Check、Conceptual Overview、Core Readings、Explicit Explanation、Worked Examples、Case Studies、Guided Practice、Independent Practice、Retrieval Practice、Performance Task、Feedback、Reflection、Transfer Task、References。
 
-15 門課程（14 微模組 + MOD-C01）已於 2026-12-11 修復至此標準：補上 transferGoals、enduringUnderstandings、維度 rubric（形成性、不排名）、diagnosticEntry、priorKnowledgeCheck、workedExample（輕量版，待創作者擴充）、retrievalPractice、transferTask、feedbackLoop、shareExit 與 knowledgeNodeIds。Core Readings 仍為 reference-only，標示 partial；課程維持 pending-human-approval，核准前不得推薦。`micro-modules.json` 為 canonical，batch 檔為來源快照。
+15 門課程（14 微模組 + MOD-C01）已於 2026-12-11 修復至此標準：補上 transferGoals、enduringUnderstandings、維度 rubric（形成性、不排名）、diagnosticEntry、priorKnowledgeCheck、workedExample（輕量版，待創作者擴充）、retrievalPractice、transferTask、feedbackLoop、shareExit 與 knowledgeNodeIds。Core Readings 仍為 reference-only，標示 partial。15 門課內容已於 2026-12-11 經創作者核准並核准正式發布與推薦（原 pending-human-approval 為核准前舊標籤，2026-12-12 依 GOV-001.5 修正）；研究／內容／發布三狀態見 `research/governance/course-approval-register.md`，部署狀態未驗證。`micro-modules.json` 為 canonical，batch 檔為來源快照。
 
 ## 四層知識呈現（2026-12-11 補充）
 

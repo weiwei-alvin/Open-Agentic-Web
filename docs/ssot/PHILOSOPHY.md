@@ -17,11 +17,13 @@ OEW 最終不是單純的：
 
 而是整合這些功能的 **Open Educator OS（開放式教育工作者專業發展系統）**：
 一個讓教師有能力自主成長的開放教育環境，而不是一個教老師如何教學的網站。
+GOV-001（2026-12-12）定案：Open Educator OS 是長期**生態系定位**，
+OEW 網站是產品入口；生態系功能未建成前不得宣稱為現行產品功能。
 
 21 門核心學科是知識基礎，四大系統是教育運作架構，
 開放教育理念是所有產品決策的最高準則。
 
-## Mission
+## Mission（GOV-001 定案保留，2026-12-12）
 
 - **Learn to Teach.** 讓每一位教育工作者都有機會學習如何教學。
 - **Teach to Learn.** 讓每一次教學都成為專業學習的機會。
@@ -78,9 +80,9 @@ Tagline：**Empowering every educator to become a better educator.**
 
 ## 待確認決策
 
-- Mission 四句與 Open Educator OS 定位是否定案（目前為 Proposed）。
 - 成功指標的量測方式與隱私邊界（不追蹤原則下如何取得證據）。
-- 營運模式與永續收入（見 OPEN-KNOWLEDGE-POLICY）。
+- 開放核心的服務劃分細節與永續收入（原則已定案，見
+  OPEN-KNOWLEDGE-POLICY 與 GOV-001.8）。
 
 ## 相關文件
 

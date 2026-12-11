@@ -42,3 +42,22 @@
   DISC-17..DISC-21。對照表見 `core-disciplines.json` 的 `renumbering`。
 - 課程缺口如實標示：新增學科尚無專屬課程（15 有兩門既有相關短課程）；
   新增學科大綱與知識節點內容待人工／專家審查，不宣稱為已審查知識體系。
+
+## 2026-12-12 — GOV-001 創作者裁決（DECISIONS-NEEDED 八類事項）
+
+完整紀錄：`research/governance/GOV-001-decisions-2026-12-12.md`。
+要點：核准 P0 COURSE-11 Backward Design 草案試行，32 項 backlog
+改 `approved-for-draft-pilot`（與 `ready-for-writing` 區分，後者
+不存在）；P1–P4 hold-scaling；研究 gate 全數維持 NEEDS REVIEW。
+能力架構三層：OEW-D01–D05 分類、CD01–CD12／78 候選權威、
+D01–D15／45 網站相容層，crosswalk 先行，四階段→五級僅候選映射
+不得直接換算；`teacherProgress` 以證據／狀態／目標／下一步呈現，
+無證據≠未達標，不排名不總分。阻斷項目分級保留不刪除。研究產出
+經 agy 複驗三份 fix log 與敏感檢查後僅進私人 repo，不公開不部署。
+課程核准以可追溯紀錄為準（course-approval-register），研究／
+內容／發布三狀態分離；15 門課內容核准成立。圖譜 63 節點公開層
+與 1,995 節點研究層立案映射。434 筆來源接受為語料不等於逐筆
+核准。Mission 四句保留，Open Educator OS 為生態系定位；授權
+原則 MIT／CC BY 4.0，開放核心營運；D15 定名「教師專業發展與
+倫理」；七子系統＝架構視圖、八大區＝UI 視圖；ENG Phase 00–10
+工程排程、EDU Phase 1–7 教育內容生命週期。

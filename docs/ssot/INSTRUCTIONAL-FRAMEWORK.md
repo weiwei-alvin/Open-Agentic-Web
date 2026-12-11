@@ -78,6 +78,11 @@ Implementation，用來驗證整套平台教育架構。最終專業能力：獨
 
 - implemented：設計標準 schema、品質門檻、反模式、15 門課稽核；
   pilot 模組含維度 rubric 與實踐任務；微模組皆有真實一堂課任務與反思。
+  15 門課內容經創作者核准（2026-12-11，v0.1.0），核准正式發布與
+  推薦，部署未驗證；三狀態見 course-approval-register。
+  COURSE-11 草案試行已核准（GOV-001.1，32 項
+  `approved-for-draft-pilot`，非 `ready-for-writing`），
+  P1–P4 hold-scaling，研究 gate 維持 NEEDS REVIEW。
 - partial：稽核共同缺口修補中（transferGoals、enduringUnderstandings、
   維度 rubric、診斷入口、Share 出口、知識節點引用、單元元件覆蓋）；
   UbD 設計工具與同儕互評未建；參考實作七道門檻無一全數 met。
@@ -85,8 +90,8 @@ Implementation，用來驗證整套平台教育架構。最終專業能力：獨
 
 ## 待確認決策
 
-- 15 門課修補後的人工核准。
 - 參考實作驗證方式（教師 pilot 人數與通過標準）。
+- P0 草案試行產物的審查與是否擴大（gate PASS 前不擴大）。
 
 ## 相關文件與資料
 

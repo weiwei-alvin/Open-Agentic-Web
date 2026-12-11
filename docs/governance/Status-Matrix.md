@@ -1,7 +1,9 @@
 # Open Educator Web — Status Matrix
 
-更新：2026-12-11（Asia/Taipei）
-依據：Master Project Plan v0.1.0（Approved with amendments）、RS-001 核准決策、GitHub Issues #1–#11、本機與公開站驗證紀錄。
+更新：2026-12-12（Asia/Taipei，GOV-001 裁決同步）
+依據：Master Project Plan v0.1.0（Approved with amendments）、RS-001、GOV-001（`research/governance/GOV-001-decisions-2026-12-12.md`）、course-approval-register、GitHub Issues #1–#11。
+
+狀態分離原則（GOV-001.5）：研究／內容／發布三狀態分開記錄；核准發布≠已部署。Phase 引用加前綴：ENG 00–10 工程排程、EDU 1–7 教育內容生命週期。IA：七子系統＝架構視圖、八大區＝UI 視圖。能力架構：OEW-D01–D05 分類／CD01–CD12 候選權威／D01–D15 網站相容層。
 
 狀態定義：Done＝有可查證據；Partial＝已實作但未完整驗收；Missing＝尚未完成；Blocked＝需人類或外部條件。
 
@@ -9,11 +11,11 @@
 
 | P0 項目 | 狀態 | 證據 | 下一步／負責 |
 |---|---|---|---|
-| 公開網站 | Done（已部署版） | https://open-educator-web.pages.dev/ 與 peer https://open-educator-peer.pages.dev/ 已部署（commit bd46345），雙向 partner check 通過；15 課程核准與新架構待 parent 推送部署 | Parent 推送部署後公開驗證 |
+| 公開網站 | Done（已部署版）／新版未驗證 | 已部署版 partner check 通過；15 課程內容核准與新架構之部署狀態未驗證（register: deployment-unverified） | 推送部署後公開驗證並更新 register |
 | 專案願景與使用方式 | Partial | 網站與 README 已呈現；Master Plan 已核准 | 投稿文案定稿 |
-| 初步語言教師能力框架 | Done（v0.2） | 十五領域、45 項能力、observable indicators | 專家／教師審查 |
+| 初步語言教師能力框架 | Done（網站相容層 v0.2）／候選層 NEEDS REVIEW | D01–D15、45 項能力為網站相容層；CD01–CD12、78 項為候選權威，D15 定名「教師專業發展與倫理」 | D↔CD crosswalk、專家／教師審查 |
 | 師培課程地圖 | Done（本機核准） | `curriculum-map.json` status approved（2026-12-11），UI／agent 已整合 | 推送部署與公開驗證 |
-| 至少一個完整師培模組 | Done（本機核准） | Backward Design pilot 與 14 微模組已核准，實踐任務與 rubric 已對齊 | 教師 pilot 驗證 |
+| 至少一個完整師培模組 | 內容 Done（核准）／研究 Partial／部署未驗證 | Backward Design pilot 與 14 微模組內容核准（2026-12-11）並核准發布推薦；COURSE-11 草案試行核准（32 項 approved-for-draft-pilot），P1–P4 hold-scaling | 教師 pilot、部署驗證 |
 | 真實或模擬教學實踐任務 | Partial | 文法落差案例 A/B 與實踐設計已建立 | 與模組及 demo 串接 |
 | 評量規準 | Done（暫定） | 六維度四級 rubric、DQG/ITG、短板／進步 | 專家審查與 pilot 校準 |
 | 教師反思與改善流程 | Partial | 成長循環、第二次證據、keep/adjust/stop 設計已實作部分 | 完整 demo cycle 驗收（Issue #3） |
@@ -24,7 +26,7 @@
 | 公開技術文件 | Partial | README、治理文件、研究文件 | 投稿前整理公開文件 |
 | 可重現展示流程 | Partial | guided demo 可重現；合併敘事尚未完整串接 | 完成 demo 腳本與錄影 |
 
-## Phase Gates
+## Phase Gates（ENG 工程排程）
 
 | Phase | 狀態 | 說明 |
 |---|---|---|
@@ -35,6 +37,17 @@
 | 04 Website and Agentic MVP | Partial | 主站與 peer 已部署且 partner check 通過；新架構待推送，BYOK live 未驗證 |
 | 05 Validation and Submission | Missing | 教師 pilot、投稿材料、影片、Devpost 提交未完成 |
 | 06–10 Expansion | Missing | 長期路線，投稿前不擴張 |
+
+## 研究 Gate（EDU 教育內容生命週期，GOV-001）
+
+| EDU Phase | 狀態 | 說明 |
+|---|---|---|
+| 1 學科研究（21 門） | NEEDS REVIEW | 434 筆來源接受為語料，不等於逐筆核准 |
+| 2 知識整合（INT-007） | NEEDS REVIEW（未 PASS） | 1,995 節點／6,161 邊研究層不公開；63 節點公開層映射已立案 |
+| 3 能力架構（COMP-005） | NEEDS REVIEW（未 PASS） | CD01–CD12 候選權威；4 項 needs-review 能力排除 |
+| 4 課程架構（CURR-005） | NEEDS REVIEW（未 PASS） | 6 blocked 單元不製作；阻斷分級保留 |
+| 5 內容開發 | 僅 P0 草案試行 | 32 項 approved-for-draft-pilot；572 項 hold-scaling；ready-for-writing 不存在 |
+| 6–7 驗證／發布生態 | Missing | pilot、專家審查、研究產出僅私人 repo（agy 複驗＋敏感檢查後） |
 
 ## GitHub Tickets
 
@@ -53,7 +66,8 @@
 
 ## 明確未完成（不得宣稱完成）
 
-- 新架構（15 課程核准、知識圖譜、Systems 01–04）推送部署與公開再驗證。
+- 新架構推送部署與公開再驗證（15 課程內容已核准，部署未驗證）。
+- 研究 gate PASS（EDU 2–4 NEEDS REVIEW）、agy 複驗三份 fix log、圖譜 63↔1,995 映射、D↔CD crosswalk、D15 新名資料檔同步。
 - 14 項外部資源再利用核准（目前 reference-only）。
 - 真實 BYOK provider 驗證。
 - 教師 pilot。

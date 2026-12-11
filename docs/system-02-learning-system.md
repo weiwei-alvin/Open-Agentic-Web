@@ -82,4 +82,4 @@
 
 ## 網站整合（2026-12-11）
 
-System 02 已整合進主站：Learning System 區塊呈現六種學習模式、八階段專業學習循環與「知識消費者 → 知識實踐者 → 知識貢獻者」進程；公開 site action `get_learning_system`（含 bridge）供其他 agent 網站讀取。System 03 同步整合（`get_instructional_system`），15 門課程已修復至逆向設計標準但維持 pending-human-approval。
+System 02 已整合進主站：Learning System 區塊呈現六種學習模式、八階段專業學習循環與「知識消費者 → 知識實踐者 → 知識貢獻者」進程；公開 site action `get_learning_system`（含 bridge）供其他 agent 網站讀取。System 03 同步整合（`get_instructional_system`），15 門課程已修復至逆向設計標準，內容經創作者核准（2026-12-11）並核准發布與推薦，部署未驗證（三狀態見 course-approval-register；2026-12-12 依 GOV-001.5 修正舊標籤）。
