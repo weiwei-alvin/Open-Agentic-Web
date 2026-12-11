@@ -18,12 +18,6 @@ export function neighbours(courseId) {
 }
 
 // Normalise the two real content shapes into reader sections.
-export function formatReference(ref) {
-  if (typeof ref === "string") return ref.trim();
-  if (!ref || typeof ref !== "object") return "";
-  return String(ref.citation || [ref.title, ref.publisher].filter(Boolean).join(" — ") || "").trim();
-}
-
 export function normaliseCourse(raw) {
   if (!raw) return null;
   if (raw.id === "MOD-C01" || raw.authenticTeachingTask) {
@@ -223,16 +217,14 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
       const refs = el("ul");
       for (const ref of course.references) {
         const item = el("li");
-        const label = formatReference(ref);
-        if (!label) continue;
-        if (ref.url && /^https?:\/\//i.test(ref.url)) {
-          const link = el("a", "", label);
+        if (ref.url) {
+          const link = el("a", "", `${ref.title} — ${ref.publisher || ""}`.trim());
           link.href = ref.url;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           item.append(link);
         } else {
-          item.textContent = label;
+          item.textContent = ref.title || String(ref);
         }
         refs.append(item);
       }
@@ -246,10 +238,7 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
       const button = el("button", "btn", label);
       button.type = "button";
       button.disabled = !target;
-      if (target) button.addEventListener("click", () => {
-        if (typeof window !== "undefined") window.location.hash = `course=${target.id}`;
-        else open(target.id);
-      });
+      if (target) button.addEventListener("click", () => open(target.id));
       return button;
     };
     nav.append(

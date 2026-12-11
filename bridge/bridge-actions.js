@@ -33,7 +33,7 @@ class BridgeActions {
     });
     actions.register({
       name: "get_core_disciplines",
-      description: "Read the public sixteen core disciplines (L2) under four knowledge areas (L1), with D01-D15 competency mapping and L3-L6 hierarchy example. Structure approved; content pending review. Changes nothing.",
+      description: "Read the public twenty-one core disciplines (L2) under five knowledge areas (L1), with D01-D15 competency mapping and L3-L6 hierarchy example. Structure approved; content pending review. Changes nothing.",
       effect: "read",
       availability: "bridge",
       callerOrigins: ["*"],

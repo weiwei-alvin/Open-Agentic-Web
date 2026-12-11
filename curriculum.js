@@ -22,10 +22,10 @@ export const CURRICULUM_MAP = {
   coreDisciplines: {
     id: "oew-core-disciplines",
     dataUrl: "core-disciplines.json",
-    role: "Foundation layer: L1 knowledge areas and L2 core disciplines (DISC-01..DISC-16); D01-D15 are the cross-cutting competency layer.",
+    role: "Foundation layer: 5 L1 knowledge areas and 21 L2 core disciplines (stable ids DISC-01..DISC-21, display numbers 01-21); D01-D15 are the cross-cutting competency layer.",
     hierarchy: "L1 Domain > L2 Discipline > L3 Module > L4 Course > L5 Unit > L6 Knowledge Node",
-    knowledgeAreaIds: ["AREA-01", "AREA-02", "AREA-03", "AREA-04"],
-    disciplineIds: ["DISC-01","DISC-02","DISC-03","DISC-04","DISC-05","DISC-06","DISC-07","DISC-08","DISC-09","DISC-10","DISC-11","DISC-12","DISC-13","DISC-14","DISC-15","DISC-16"],
+    knowledgeAreaIds: ["AREA-01", "AREA-02", "AREA-03", "AREA-04", "AREA-05"],
+    disciplineIds: ["DISC-01","DISC-02","DISC-03","DISC-04","DISC-05","DISC-06","DISC-07","DISC-08","DISC-17","DISC-18","DISC-09","DISC-10","DISC-11","DISC-12","DISC-19","DISC-13","DISC-14","DISC-16","DISC-15","DISC-20","DISC-21"],
   },
 };
 

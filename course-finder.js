@@ -1,6 +1,6 @@
 // Academy course finder, homepage featured courses, and diagnostic quiz.
 // Real catalog only: 14 micro-modules (MICRO_MODULE_INDEX), the Backward
-// Design course, and the 16 disciplines. Quiz answers stay in memory on
+// Design course, and the 21 disciplines. Quiz answers stay in memory on
 // this page — nothing is saved or sent anywhere.
 import { MICRO_MODULE_INDEX } from "./micro-modules-index.js";
 
@@ -24,25 +24,35 @@ export const SKILL_DISCIPLINE = {
   "d05-curriculum-design": "課程設計 Curriculum Design",
   "d07-language-teaching-methodology": "語言教學法 Language Teaching Methodology",
   "d08-language-skills-pedagogy": "英語學科教學專業 English Subject Pedagogy",
-  "d10-assessment-and-feedback": "教育評量與語言測驗 Educational Assessment and Language Testing",
+  "d10-assessment-and-feedback": "教育評量 Educational Assessment",
   "d11-classroom-management": "班級經營與課室互動 Classroom Management and Interaction",
   "d12-differentiation-and-inclusion": "差異化與融合教育 Differentiation and Inclusive Education",
-  "d14-digital-and-ai-pedagogy": "教材設計與教育科技 Materials Design and Educational Technology",
+  "d14-digital-and-ai-pedagogy": "數位教育與人工智慧 Digital Education and Artificial Intelligence",
   "d15-professional-development": "教學實習與反思實踐 Teaching Practicum and Reflective Practice",
 };
 
 export const DISCIPLINES = [
-  "教育學基礎 Foundations of Education", "教育心理學 Educational Psychology",
-  "學習科學 Learning Sciences", "教育哲學與倫理 Philosophy and Ethics of Education",
-  "英語語言學 English Linguistics", "第二語言習得 Second Language Acquisition",
-  "語言教學法 Language Teaching Methodology", "英語學科教學專業 English Subject Pedagogy",
-  "課程設計 Curriculum Design", "教學設計 Instructional Design",
-  "教材設計與教育科技 Materials Design and Educational Technology",
-  "教育評量與語言測驗 Educational Assessment and Language Testing",
+  "教育學基礎 Foundations of Education",
+  "教育心理學 Educational Psychology",
+  "學習科學 Learning Sciences",
+  "教育哲學與倫理 Philosophy and Ethics of Education",
+  "英語語言學 English Linguistics",
+  "第二語言習得 Second Language Acquisition",
+  "語言教學法 Language Teaching Methodology",
+  "英語學科教學專業 English Subject Pedagogy",
+  "教師語言能力與課堂語言 Teacher Language Proficiency and Classroom Language",
+  "語言測驗與評量 Language Testing and Assessment",
+  "課程設計 Curriculum Design",
+  "教學設計 Instructional Design",
+  "教材設計與資源發展 Materials Design and Resource Development",
+  "教育評量 Educational Assessment",
+  "數位教育與人工智慧 Digital Education and Artificial Intelligence",
   "班級經營與課室互動 Classroom Management and Interaction",
   "差異化與融合教育 Differentiation and Inclusive Education",
-  "教育研究方法 Educational Research Methods",
   "教學實習與反思實踐 Teaching Practicum and Reflective Practice",
+  "教育研究方法 Educational Research Methods",
+  "教育政策、法規與學生權益 Educational Policy, Law, and Student Rights",
+  "教師專業關係、職涯與福祉 Professional Relationships, Career, and Teacher Wellbeing",
 ];
 
 export const CATALOG = [

@@ -1,7 +1,7 @@
 // Core disciplines summary for site actions. Canonical data: core-disciplines.json.
 export const CORE_DISCIPLINES = {
   "id": "oew-core-disciplines",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "approved",
   "dataUrl": "core-disciplines.json",
   "hierarchyLevels": [
@@ -16,6 +16,7 @@ export const CORE_DISCIPLINES = {
   "knowledgeAreas": [
     {
       "id": "AREA-01",
+      "numeral": "I",
       "level": 1,
       "titleZh": "教育基礎",
       "titleEn": "Foundations of Education",
@@ -28,18 +29,22 @@ export const CORE_DISCIPLINES = {
     },
     {
       "id": "AREA-02",
+      "numeral": "II",
       "level": 1,
-      "titleZh": "語言教學基礎",
-      "titleEn": "Foundations of Language Teaching",
+      "titleZh": "語言教育專精",
+      "titleEn": "Language Education Specialization",
       "disciplineIds": [
         "DISC-05",
         "DISC-06",
         "DISC-07",
-        "DISC-08"
+        "DISC-08",
+        "DISC-17",
+        "DISC-18"
       ]
     },
     {
       "id": "AREA-03",
+      "numeral": "III",
       "level": 1,
       "titleZh": "課程與教學",
       "titleEn": "Curriculum and Instruction",
@@ -47,25 +52,39 @@ export const CORE_DISCIPLINES = {
         "DISC-09",
         "DISC-10",
         "DISC-11",
-        "DISC-12"
+        "DISC-12",
+        "DISC-19"
       ]
     },
     {
       "id": "AREA-04",
+      "numeral": "IV",
       "level": 1,
-      "titleZh": "課室與專業發展",
-      "titleEn": "Classroom Practice and Professional Development",
+      "titleZh": "課室與教育實踐",
+      "titleEn": "Classroom and Educational Practice",
       "disciplineIds": [
         "DISC-13",
         "DISC-14",
-        "DISC-15",
         "DISC-16"
+      ]
+    },
+    {
+      "id": "AREA-05",
+      "numeral": "V",
+      "level": 1,
+      "titleZh": "教師專業與教育治理",
+      "titleEn": "Teacher Professionalism and Educational Governance",
+      "disciplineIds": [
+        "DISC-15",
+        "DISC-20",
+        "DISC-21"
       ]
     }
   ],
   "disciplines": [
     {
       "id": "DISC-01",
+      "number": 1,
       "level": 2,
       "parentId": "AREA-01",
       "titleZh": "教育學基礎",
@@ -78,10 +97,12 @@ export const CORE_DISCIPLINES = {
       "relatedModuleIds": [],
       "prerequisiteDisciplineIds": [],
       "suggestedSequence": 1,
-      "status": "approved"
+      "status": "approved",
+      "courseCoverage": "no-dedicated-course-yet"
     },
     {
       "id": "DISC-02",
+      "number": 2,
       "level": 2,
       "parentId": "AREA-01",
       "titleZh": "教育心理學",
@@ -96,11 +117,13 @@ export const CORE_DISCIPLINES = {
       "prerequisiteDisciplineIds": [
         "DISC-01"
       ],
-      "suggestedSequence": 3,
-      "status": "approved"
+      "suggestedSequence": 2,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-03",
+      "number": 3,
       "level": 2,
       "parentId": "AREA-01",
       "titleZh": "學習科學",
@@ -117,11 +140,13 @@ export const CORE_DISCIPLINES = {
       "prerequisiteDisciplineIds": [
         "DISC-02"
       ],
-      "suggestedSequence": 5,
-      "status": "approved"
+      "suggestedSequence": 3,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-04",
+      "number": 4,
       "level": 2,
       "parentId": "AREA-01",
       "titleZh": "教育哲學與倫理",
@@ -136,10 +161,12 @@ export const CORE_DISCIPLINES = {
         "DISC-01"
       ],
       "suggestedSequence": 4,
-      "status": "approved"
+      "status": "approved",
+      "courseCoverage": "no-dedicated-course-yet"
     },
     {
       "id": "DISC-05",
+      "number": 5,
       "level": 2,
       "parentId": "AREA-02",
       "titleZh": "英語語言學",
@@ -153,11 +180,13 @@ export const CORE_DISCIPLINES = {
         "micro-language-expertise-phonemic-chart-activities"
       ],
       "prerequisiteDisciplineIds": [],
-      "suggestedSequence": 2,
-      "status": "approved"
+      "suggestedSequence": 5,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-06",
+      "number": 6,
       "level": 2,
       "parentId": "AREA-02",
       "titleZh": "第二語言習得",
@@ -176,10 +205,12 @@ export const CORE_DISCIPLINES = {
         "DISC-05"
       ],
       "suggestedSequence": 6,
-      "status": "approved"
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-07",
+      "number": 7,
       "level": 2,
       "parentId": "AREA-02",
       "titleZh": "語言教學法",
@@ -198,10 +229,12 @@ export const CORE_DISCIPLINES = {
         "DISC-06"
       ],
       "suggestedSequence": 7,
-      "status": "approved"
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-08",
+      "number": 8,
       "level": 2,
       "parentId": "AREA-02",
       "titleZh": "英語學科教學專業",
@@ -222,10 +255,53 @@ export const CORE_DISCIPLINES = {
         "DISC-07"
       ],
       "suggestedSequence": 8,
-      "status": "approved"
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
+    },
+    {
+      "id": "DISC-17",
+      "number": 9,
+      "level": 2,
+      "parentId": "AREA-02",
+      "titleZh": "教師語言能力與課堂語言",
+      "titleEn": "Teacher Language Proficiency and Classroom Language",
+      "competencyDomainCodes": [
+        "D04",
+        "D01",
+        "D08"
+      ],
+      "relatedModuleIds": [],
+      "prerequisiteDisciplineIds": [
+        "DISC-05"
+      ],
+      "suggestedSequence": 9,
+      "status": "structure-adopted-content-pending-review",
+      "courseCoverage": "no-dedicated-course-yet"
+    },
+    {
+      "id": "DISC-18",
+      "number": 10,
+      "level": 2,
+      "parentId": "AREA-02",
+      "titleZh": "語言測驗與評量",
+      "titleEn": "Language Testing and Assessment",
+      "competencyDomainCodes": [
+        "D10",
+        "D01",
+        "D02"
+      ],
+      "relatedModuleIds": [],
+      "prerequisiteDisciplineIds": [
+        "DISC-05",
+        "DISC-06"
+      ],
+      "suggestedSequence": 10,
+      "status": "structure-adopted-content-pending-review",
+      "courseCoverage": "no-dedicated-course-yet"
     },
     {
       "id": "DISC-09",
+      "number": 11,
       "level": 2,
       "parentId": "AREA-03",
       "titleZh": "課程設計",
@@ -243,11 +319,13 @@ export const CORE_DISCIPLINES = {
         "DISC-01",
         "DISC-03"
       ],
-      "suggestedSequence": 9,
-      "status": "approved"
+      "suggestedSequence": 11,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-10",
+      "number": 12,
       "level": 2,
       "parentId": "AREA-03",
       "titleZh": "教學設計",
@@ -266,36 +344,37 @@ export const CORE_DISCIPLINES = {
         "DISC-03",
         "DISC-09"
       ],
-      "suggestedSequence": 10,
-      "status": "approved"
+      "suggestedSequence": 12,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-11",
+      "number": 13,
       "level": 2,
       "parentId": "AREA-03",
-      "titleZh": "教材設計與教育科技",
-      "titleEn": "Materials Design and Educational Technology",
+      "titleZh": "教材設計與資源發展",
+      "titleEn": "Materials Design and Resource Development",
       "competencyDomainCodes": [
         "D09",
-        "D14",
-        "D06"
+        "D06",
+        "D12"
       ],
-      "relatedModuleIds": [
-        "micro-technology-ai-unesco-teacher-framework",
-        "micro-technology-ai-digcompedu-framework"
-      ],
+      "relatedModuleIds": [],
       "prerequisiteDisciplineIds": [
         "DISC-10"
       ],
-      "suggestedSequence": 12,
-      "status": "approved"
+      "suggestedSequence": 13,
+      "status": "approved",
+      "courseCoverage": "no-dedicated-course-yet"
     },
     {
       "id": "DISC-12",
+      "number": 14,
       "level": 2,
       "parentId": "AREA-03",
-      "titleZh": "教育評量與語言測驗",
-      "titleEn": "Educational Assessment and Language Testing",
+      "titleZh": "教育評量",
+      "titleEn": "Educational Assessment",
       "competencyDomainCodes": [
         "D10",
         "D05"
@@ -309,11 +388,36 @@ export const CORE_DISCIPLINES = {
         "DISC-09",
         "DISC-10"
       ],
-      "suggestedSequence": 11,
-      "status": "approved"
+      "suggestedSequence": 14,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
+    },
+    {
+      "id": "DISC-19",
+      "number": 15,
+      "level": 2,
+      "parentId": "AREA-03",
+      "titleZh": "數位教育與人工智慧",
+      "titleEn": "Digital Education and Artificial Intelligence",
+      "competencyDomainCodes": [
+        "D14",
+        "D09",
+        "D15"
+      ],
+      "relatedModuleIds": [
+        "micro-technology-ai-unesco-teacher-framework",
+        "micro-technology-ai-digcompedu-framework"
+      ],
+      "prerequisiteDisciplineIds": [
+        "DISC-10"
+      ],
+      "suggestedSequence": 15,
+      "status": "structure-adopted-content-pending-review",
+      "courseCoverage": "no-dedicated-course-yet"
     },
     {
       "id": "DISC-13",
+      "number": 16,
       "level": 2,
       "parentId": "AREA-04",
       "titleZh": "班級經營與課室互動",
@@ -331,11 +435,13 @@ export const CORE_DISCIPLINES = {
         "DISC-02",
         "DISC-07"
       ],
-      "suggestedSequence": 13,
-      "status": "approved"
+      "suggestedSequence": 16,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-14",
+      "number": 17,
       "level": 2,
       "parentId": "AREA-04",
       "titleZh": "差異化與融合教育",
@@ -353,32 +459,13 @@ export const CORE_DISCIPLINES = {
         "DISC-02",
         "DISC-10"
       ],
-      "suggestedSequence": 14,
-      "status": "approved"
-    },
-    {
-      "id": "DISC-15",
-      "level": 2,
-      "parentId": "AREA-04",
-      "titleZh": "教育研究方法",
-      "titleEn": "Educational Research Methods",
-      "competencyDomainCodes": [
-        "D15",
-        "D10",
-        "D03"
-      ],
-      "relatedModuleIds": [
-        "micro-ethics-reflection-classroom-action-research"
-      ],
-      "prerequisiteDisciplineIds": [
-        "DISC-03",
-        "DISC-12"
-      ],
-      "suggestedSequence": 15,
-      "status": "approved"
+      "suggestedSequence": 17,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
     },
     {
       "id": "DISC-16",
+      "number": 18,
       "level": 2,
       "parentId": "AREA-04",
       "titleZh": "教學實習與反思實踐",
@@ -398,8 +485,73 @@ export const CORE_DISCIPLINES = {
         "DISC-13",
         "DISC-15"
       ],
-      "suggestedSequence": 16,
-      "status": "approved"
+      "suggestedSequence": 18,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
+    },
+    {
+      "id": "DISC-15",
+      "number": 19,
+      "level": 2,
+      "parentId": "AREA-05",
+      "titleZh": "教育研究方法",
+      "titleEn": "Educational Research Methods",
+      "competencyDomainCodes": [
+        "D15",
+        "D10",
+        "D03"
+      ],
+      "relatedModuleIds": [
+        "micro-ethics-reflection-classroom-action-research"
+      ],
+      "prerequisiteDisciplineIds": [
+        "DISC-03",
+        "DISC-12"
+      ],
+      "suggestedSequence": 19,
+      "status": "approved",
+      "courseCoverage": "has-related-courses"
+    },
+    {
+      "id": "DISC-20",
+      "number": 20,
+      "level": 2,
+      "parentId": "AREA-05",
+      "titleZh": "教育政策、法規與學生權益",
+      "titleEn": "Educational Policy, Law, and Student Rights",
+      "competencyDomainCodes": [
+        "D15",
+        "D13",
+        "D12"
+      ],
+      "relatedModuleIds": [],
+      "prerequisiteDisciplineIds": [
+        "DISC-01",
+        "DISC-04"
+      ],
+      "suggestedSequence": 20,
+      "status": "structure-adopted-content-pending-review",
+      "courseCoverage": "no-dedicated-course-yet"
+    },
+    {
+      "id": "DISC-21",
+      "number": 21,
+      "level": 2,
+      "parentId": "AREA-05",
+      "titleZh": "教師專業關係、職涯與福祉",
+      "titleEn": "Professional Relationships, Career, and Teacher Wellbeing",
+      "competencyDomainCodes": [
+        "D15",
+        "D11",
+        "D13"
+      ],
+      "relatedModuleIds": [],
+      "prerequisiteDisciplineIds": [
+        "DISC-16"
+      ],
+      "suggestedSequence": 21,
+      "status": "structure-adopted-content-pending-review",
+      "courseCoverage": "no-dedicated-course-yet"
     }
   ],
   "exampleBranch": {
@@ -412,7 +564,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "DISC-09",
         "titleZh": "課程設計理論與架構",
         "titleEn": "Curriculum Design Theory and Architecture",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       },
       {
         "id": "MOD-C01",
@@ -422,7 +574,7 @@ export const CORE_DISCIPLINES = {
         "parentDisciplineId": "DISC-09",
         "titleZh": "逆向設計",
         "titleEn": "Backward Design for Language Teachers",
-        "status": "approved",
+        "status": "pilot-pending-human-approval",
         "dataUrl": "backward-design-module.json"
       },
       {
@@ -432,7 +584,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "MOD-C01",
         "titleZh": "階段一：確認期望結果",
         "titleEn": "UbD Stage 1 — Identify Desired Results",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       },
       {
         "id": "MOD-C01-U2",
@@ -441,7 +593,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "MOD-C01",
         "titleZh": "階段二：決定可接受證據",
         "titleEn": "UbD Stage 2 — Determine Acceptable Evidence",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       },
       {
         "id": "MOD-C01-U3",
@@ -450,7 +602,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "MOD-C01",
         "titleZh": "階段三：規劃學習經驗",
         "titleEn": "UbD Stage 3 — Plan Learning Experiences",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       },
       {
         "id": "KN-MODC01-TRANSFER-GOALS",
@@ -459,7 +611,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "MOD-C01-U1",
         "titleZh": "遷移目標",
         "titleEn": "Transfer Goals",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       },
       {
         "id": "KN-MODC01-ESSENTIAL-QUESTIONS",
@@ -468,7 +620,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "MOD-C01-U1",
         "titleZh": "核心問題",
         "titleEn": "Essential Questions",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       },
       {
         "id": "KN-MODC01-UNDERSTANDING",
@@ -477,7 +629,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "MOD-C01-U1",
         "titleZh": "持久理解",
         "titleEn": "Understanding",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       },
       {
         "id": "KN-MODC01-PERFORMANCE-EVIDENCE",
@@ -486,7 +638,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "MOD-C01-U2",
         "titleZh": "表現證據",
         "titleEn": "Performance Evidence",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       },
       {
         "id": "KN-MODC01-SCAFFOLD-RELEASE",
@@ -495,7 +647,7 @@ export const CORE_DISCIPLINES = {
         "parentId": "MOD-C01-U3",
         "titleZh": "支架撤除",
         "titleEn": "Scaffold Release",
-        "status": "approved"
+        "status": "approved-structure-content-pending-review"
       }
     ]
   },
@@ -595,18 +747,18 @@ export const CORE_DISCIPLINES = {
       "title": "Decide Before You Delegate: Auditing AI Output in the Language Classroom",
       "level": 4,
       "levelName": "Course 課程",
-      "parentId": "DISC-11",
-      "parentDisciplineId": "DISC-11",
-      "classificationNote": "Original OEW micro-learning module classified as an L4 course under its primary discipline; creator-approved 2026-12-11."
+      "parentId": "DISC-19",
+      "parentDisciplineId": "DISC-19",
+      "classificationNote": "Original OEW micro-learning module classified as an L4 course under 數位教育與人工智慧 (DISC-19) after the 2026-12-12 discipline revision; related course, not a dedicated discipline course."
     },
     {
       "assetId": "micro-technology-ai-digcompedu-framework",
       "title": "Choose the Tool After the Purpose: A Digital Resource Decision Routine",
       "level": 4,
       "levelName": "Course 課程",
-      "parentId": "DISC-11",
-      "parentDisciplineId": "DISC-11",
-      "classificationNote": "Original OEW micro-learning module classified as an L4 course under its primary discipline; creator-approved 2026-12-11."
+      "parentId": "DISC-19",
+      "parentDisciplineId": "DISC-19",
+      "classificationNote": "Original OEW micro-learning module classified as an L4 course under 數位教育與人工智慧 (DISC-19) after the 2026-12-12 discipline revision; related course, not a dedicated discipline course."
     },
     {
       "assetId": "micro-ethics-reflection-taking-responsibility-pd",
