@@ -7,7 +7,7 @@
 
 ## 輸入版本
 
-INT-007 Knowledge-Nodes.csv `ffb7a2602b51`、Knowledge-Edges.csv `c8a8108af55c`、Knowledge-Release-Manifest.md `198eaff28483`；COMP-005 Master-Teacher-Competency-Framework.md `f350b07f6f79`；COMP-001 Competency-Register.csv `191f68824e72`；21 門 `disciplines/OEW-R-01..21/04-learning-path.md`；既有 `docs/curriculum-map.md` `49708af8362a`、`micro-modules.json` `0620dc5e9a6d`（14 微模組）、`backward-design-module.json` `d3dd0615d5b3`（MOD-C01）。前置狀態全數 NEEDS REVIEW；排除範圍（INT-007 六項＋COMP-005 四項 needs-review 能力）全數適用。原始檔未覆寫；網站未修改；未新增能力／概念、未重編 ID。
+INT-007 Knowledge-Nodes.csv `5f44bae32859`、Knowledge-Edges.csv `1183ebdf8867`、Knowledge-Release-Manifest.md `9598dcffee47`；COMP-005 Master-Teacher-Competency-Framework.md `646a00835d3e`；COMP-001 Competency-Register.csv `191f68824e72`；21 門 `disciplines/OEW-R-01..21/04-learning-path.md`；既有 `docs/curriculum-map.md` `49708af8362a`、`micro-modules.json` `0620dc5e9a6d`（14 微模組）、`backward-design-module.json` `d3dd0615d5b3`（MOD-C01）。前置狀態全數 NEEDS REVIEW；排除範圍（INT-007 六項＋COMP-005 四項 needs-review 能力）全數適用。原始檔未覆寫；網站未修改；未新增能力／概念、未重編 ID。
 
 ## 完成項目
 

@@ -2,7 +2,7 @@
 
 - 版本：v0.2-needs-review（2026-12-12，Asia/Taipei）；工單 CURR-001
 - 狀態：**NEEDS REVIEW — 前置 gate 未 PASS，本藍圖僅在排除範圍內先行規劃，不得宣稱 Phase 2／3 已驗收、課程已核准上架或具官方認證效力。**
-- 輸入（上游版本 v0.2-needs-review）：INT-007（Knowledge-Nodes.csv `ffb7a2602b51`、Knowledge-Edges.csv `c8a8108af55c`、Knowledge-Release-Manifest.md `198eaff28483`）、COMP-005（Master-Teacher-Competency-Framework.md `f350b07f6f79`）、COMP-001 Competency-Register.csv `191f68824e72`、21 門 `disciplines/OEW-R-01..21/04-learning-path.md`、既有 `docs/curriculum-map.md` `49708af8362a`、`micro-modules.json` `0620dc5e9a6d`、`backward-design-module.json` `d3dd0615d5b3`（sha256 前 12 碼）。
+- 輸入（上游版本 v0.2-needs-review）：INT-007（Knowledge-Nodes.csv `5f44bae32859`、Knowledge-Edges.csv `1183ebdf8867`、Knowledge-Release-Manifest.md `9598dcffee47`）、COMP-005（Master-Teacher-Competency-Framework.md `646a00835d3e`）、COMP-001 Competency-Register.csv `191f68824e72`、21 門 `disciplines/OEW-R-01..21/04-learning-path.md`、既有 `docs/curriculum-map.md` `49708af8362a`、`micro-modules.json` `0620dc5e9a6d`、`backward-design-module.json` `d3dd0615d5b3`（sha256 前 12 碼）。
 - ID 規則：course_id OEW-COURSE-01..21 與 subject_id OEW-R-01..21 一一對應；domain_id OEW-D01–D05；module_id、competency_id 沿前置配置，未重編。
 
 ## 1. 排除範圍（繼承，不得作正式主張）
