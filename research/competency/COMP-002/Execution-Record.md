@@ -12,7 +12,7 @@
 | COMP-001 Competency-Register.csv | 78 項（OEW-C-0001–0078），`191f68824e72` |
 | COMP-001 Teacher-Competency-Framework.md | v0.1-needs-review，`6f2afa8d903d`（§4 #13 層級衝突交本工單裁決） |
 | competency-framework.json（既有四階段） | v0.2.0，`e08f86b64385`；stages：Foundation／Application／Integration／Innovation（舊碼 L1–L4） |
-| docs/ssot/COMPETENCY-FRAMEWORK.md | `675dbc8fc67e`（四階段與不排名原則） |
+| docs/ssot/COMPETENCY-FRAMEWORK.md | `f2a7f176acc6`（四階段與不排名原則） |
 | 21 學科 03-competency-framework.md 三層 | 理解／應用／分析・反思（抽查 R-01／02／03／05／06 原文確認語意） |
 | Phase 2 證據邊界 | 經 COMP-001 繼承 INT-007 排除範圍；本工單未重新核驗來源 |
 

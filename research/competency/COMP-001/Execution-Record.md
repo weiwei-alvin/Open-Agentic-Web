@@ -9,9 +9,9 @@
 
 | 輸入 | 版本／指紋（sha256 前 12 碼） |
 |---|---|
-| INT-007 Knowledge-Release-Manifest.md | v0.1-needs-review，`8937ec42d30a`；排除清單六項全數適用 |
-| INT-007 Knowledge-Nodes.csv | `06d92abb6259`；active 概念 554、needs-review 181、background-only 25 |
-| 21 門 `03-competency-framework.md` | R01 `e76bd767b5ca`、R02 `2cd7646f0eb9`、R03 `bce4c79c021a`、R04 `5e5f9e439ceb`、R05 `cfac19b0ca4e`、R06 `12814f207c61`、R07 `325e54e2e7df`、R08 `12fcfea70fe7`、R09 `b2d07ea67f5b`、R10 `29e05093b685`、R11 `d2b35f8185be`、R12 `c728d833ddfb`、R13 `770abaa2a643`、R14 `c959913b62e8`、R15 `49d3eb318516`、R16 `dac1458aa5ba`、R17 `4f482e303ea7`、R18 `c884504f70b7`、R19 `5515b19eb9ae`、R20 `79ec68346757`、R21 `2eed999ef101` |
+| INT-007 Knowledge-Release-Manifest.md | v0.1-needs-review，`3756d524ddb9`；排除清單六項全數適用 |
+| INT-007 Knowledge-Nodes.csv | `5f44bae32859`；active 概念 554、needs-review 181、background-only 25 |
+| 21 門 `03-competency-framework.md` | R01 `e76bd767b5ca`、R02 `2cd7646f0eb9`、R03 `bce4c79c021a`、R04 `5e5f9e439ceb`、R05 `cfac19b0ca4e`、R06 `12814f207c61`、R07 `325e54e2e7df`、R08 `12fcfea70fe7`、R09 `b2d07ea67f5b`、R10 `29e05093b685`、R11 `d2b35f8185be`、R12 `ffe24fda3057`、R13 `770abaa2a643`、R14 `c959913b62e8`、R15 `49d3eb318516`、R16 `dac1458aa5ba`、R17 `4f482e303ea7`、R18 `c884504f70b7`、R19 `5515b19eb9ae`、R20 `79ec68346757`、R21 `2eed999ef101` |
 | 既有 `competency-framework.json` | v0.2.0（D01–D15、45 項），`e08f86b64385` |
 
 原始檔未覆寫；網站程式與資料未修改。

@@ -19,8 +19,8 @@
 | `competency/COMP-004/Competency-Diagnostic-Spec.md` | `4959514c9366` |
 | `competency/COMP-004/Diagnostic-Decision-Table.csv` | `08614665346d` |
 | `competency/COMP-004/Growth-Record-Schema.md` | `30f41c2f1bbb` |
-| `integration/INT-007/Knowledge-Nodes.csv` | `06d92abb6259` |
-| `integration/INT-007/Knowledge-Release-Manifest.md` | `8937ec42d30a` |
+| `integration/INT-007/Knowledge-Nodes.csv` | `5f44bae32859` |
+| `integration/INT-007/Knowledge-Release-Manifest.md` | `9598dcffee47` |
 
 前置狀態：COMP-001～004 與 INT-007 全數 NEEDS REVIEW；INT-007 Phase 2 gate 未 PASS，排除範圍六項全數適用（background-only 25、needs-review 181 概念、HOLD 主張 87、gap-blocking 8 題、provisional 關係、未確認英文術語）。
 
