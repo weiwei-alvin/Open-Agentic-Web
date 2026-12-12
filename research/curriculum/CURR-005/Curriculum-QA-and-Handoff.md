@@ -129,7 +129,7 @@ D01–D05 字面三重碰撞（D05 同時指課程設計能力領域與「教師
 
 ### 5.3 63 節點網站圖譜 vs INT-007 研究圖譜
 
-網站 `knowledge-graph.json`（v0.2.0、status approved、63 節點／57 邊、KN- 前綴、DISC 學科、D01–D15 能力代碼）與 INT-007 v0.2 研究圖譜（1,995 節點／6,161 邊；concept 760、module 157、source 391、claim 431、knowledge_gap 105 等；OEW-K／OEW-M ID）是**不同粒度、不同 ID 系的兩張圖**。輸入中無 KN- ↔ OEW-K 逐項映射表（INT-006 尚有 39 個 KN 節點未映射）；63 節點不得宣稱涵蓋 760 概念或 157 模組，INT-007 亦未取代網站圖譜。Phase 5 引用概念以 OEW-K 為準；網站整合須另立映射工單（KN→OEW-K／OEW-M、DISC→OEW-R、D→CD／OEW-D 對照與審查），本工單未改網站程式或資料。
+網站 `knowledge-graph.json`（v0.2.0、status approved、63 節點／57 邊、KN- 前綴、DISC 學科、D01–D15 能力代碼）與 INT-007 v0.2 研究圖譜（QA-003 攝入後 2,000 節點／6,173 邊；concept 760、module 157、source 393、claim 434、knowledge_gap 105 等；OEW-K／OEW-M ID）是**不同粒度、不同 ID 系的兩張圖**。輸入中無 KN- ↔ OEW-K 逐項映射表（INT-006 尚有 39 個 KN 節點未映射）；63 節點不得宣稱涵蓋 760 概念或 157 模組，INT-007 亦未取代網站圖譜。Phase 5 引用概念以 OEW-K 為準；網站整合須另立映射工單（KN→OEW-K／OEW-M、DISC→OEW-R、D→CD／OEW-D 對照與審查），本工單未改網站程式或資料。
 
 ### 5.4 其他已記錄不一致
 

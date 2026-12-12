@@ -15,7 +15,7 @@
 | CURR-003 Learning-Path-Catalog.csv／Learning-Path-Specifications.md | a6eb6a2e4481／2dff8eb0faee | NEEDS REVIEW |
 | CURR-004 Course-Assessment-Blueprint.csv／Practice-Task-Specifications.md／Completion-and-Portfolio-Policy.md | 41989711d299／6cc5cf57b391／c5651180642d | NEEDS REVIEW |
 | COMP-005 Master-Teacher-Competency-Framework.md／Competency-QA-Report.md | f350b07f6f79／c68da21d1b8d | NEEDS REVIEW（Phase 3 gate 未 PASS） |
-| INT-007 Knowledge-Nodes.csv／Knowledge-Edges.csv／Knowledge-Release-Manifest.md | ffb7a2602b51／c8a8108af55c／198eaff28483 | NEEDS REVIEW（Phase 2 gate 未 PASS） |
+| INT-007 Knowledge-Nodes.csv／Knowledge-Edges.csv／Knowledge-Release-Manifest.md | 5f44bae32859／1183ebdf8867／9598dcffee47 | NEEDS REVIEW（Phase 2 gate 未 PASS） |
 | 衝突對照：docs/curriculum-map.md、docs/ssot/COMPETENCY-FRAMEWORK.md、docs/ssot/CURRICULUM-ARCHITECTURE.md、docs/system-03-instructional-system.md、knowledge-graph.json（v0.2.0，63 節點／57 邊） | —（唯讀對照） | 見 QA §5 |
 
 原始檔未覆寫；網站程式與資料未修改；未 push；未新增概念／能力／課程／單元，未重編既有 ID；僅新配 backlog `content_id`（OEW-CONT-0001–0610）。排除範圍全數適用。
@@ -63,7 +63,7 @@ Phase 4 硬煞車（同步 COMP-005 v0.2）：Phase 2／3／4 gate 通過前本�
 
 | 產出 | 指紋 |
 |---|---|
-| Master-Curriculum-Blueprint.md | `18a830b39868` |
+| Master-Curriculum-Blueprint.md | `f3e0b7f9537f` |
 | Curriculum-Traceability.csv | `7fa7fe87828b` |
-| Content-Development-Backlog.csv | `d14a128e6e55` |
-| Curriculum-QA-and-Handoff.md | `c6a65015e341` |
+| Content-Development-Backlog.csv | `20d69a9cc012`（GOV-001.1 將 P0 32 列改 `approved-for-draft-pilot` 後；fix log 表列 `d14a128e6e55` 為更名前歷史值） |
+| Curriculum-QA-and-Handoff.md | `128a625ba2d0` |
