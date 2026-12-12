@@ -13,8 +13,17 @@ export const WORKSPACE_IDS = new Set([
   "assistant",
 ]);
 
+function fragmentId(hash) {
+  try {
+    return decodeURIComponent(String(hash).replace(/^#/, ""));
+  } catch {
+    return null;
+  }
+}
+
 export function routeForHash(hash = "") {
-  const id = decodeURIComponent(String(hash).replace(/^#/, ""));
+  const id = fragmentId(hash);
+  if (!id) return "home";
   if (id.startsWith("course=")) return "workspace";
   if (WORKSPACE_IDS.has(id)) return "workspace";
   return "home";
@@ -30,7 +39,7 @@ export function mountViews(doc = document, win = window) {
     workspace.hidden = route !== "workspace";
     doc.body.dataset.view = route;
     if (scroll) {
-      const id = decodeURIComponent(win.location.hash.replace(/^#/, ""));
+      const id = fragmentId(win.location.hash);
       const target = id && !id.startsWith("course=") ? doc.getElementById(id) : null;
       if (target) target.scrollIntoView?.({ block: "start" });
       else win.scrollTo?.(0, 0);

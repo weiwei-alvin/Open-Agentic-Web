@@ -56,15 +56,16 @@ export function buildContinueJourney({ cycles = [], courseProgress = {}, studioD
     });
   }
 
-  if (wizardDraft) {
-    const step = Number.isInteger(wizardDraft.wizardStep)
+  const wizardStep =
+    wizardDraft && Number.isInteger(wizardDraft.wizardStep)
       ? Math.min(4, Math.max(0, wizardDraft.wizardStep))
-      : 0;
+      : -1;
+  if (wizardStep >= 1) {
     cards.push({
       kind: "cycle",
       eyebrow: "Continue your growth cycle",
       title: "Review classroom evidence and reflect.",
-      detail: `You left the example case at step ${step + 1} of 5. Your place is saved in this browser.`,
+      detail: `You left the example case at step ${wizardStep + 1} of 5. Your place is saved in this browser.`,
       href: "#example-case",
       cta: "Continue your growth cycle",
     });

@@ -17,6 +17,16 @@ export function neighbours(courseId) {
   };
 }
 
+// One display label per reference. Content stores either a `citation`
+// string or title/publisher fields; never render "undefined" to readers.
+export function formatReference(ref) {
+  if (typeof ref === "string") return ref.trim();
+  if (!ref || typeof ref !== "object") return "";
+  const citation = typeof ref.citation === "string" ? ref.citation.trim() : "";
+  if (citation) return citation;
+  return [ref.title, ref.publisher].filter(Boolean).join(" — ").trim();
+}
+
 // Normalise the two real content shapes into reader sections.
 export function normaliseCourse(raw) {
   if (!raw) return null;
@@ -216,15 +226,17 @@ export function mountCourseReader(root, { storage = globalThis.localStorage, loa
       article.append(el("h4", "", "Further reading"));
       const refs = el("ul");
       for (const ref of course.references) {
+        const label = formatReference(ref);
+        if (!label) continue;
         const item = el("li");
-        if (ref.url) {
-          const link = el("a", "", `${ref.title} — ${ref.publisher || ""}`.trim());
+        if (ref.url && /^https?:\/\//i.test(ref.url)) {
+          const link = el("a", "", label);
           link.href = ref.url;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           item.append(link);
         } else {
-          item.textContent = ref.title || String(ref);
+          item.textContent = label;
         }
         refs.append(item);
       }
