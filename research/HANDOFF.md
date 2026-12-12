@@ -85,3 +85,7 @@ Last updated: 2026-12-12
 - Creator override "都推送": research/ pushed to public GitHub main by parent; recorded, not undone.
 - Open (not decided by DEC file): D15 name, Open Educator OS branding, 7 subsystems vs 8 areas final, ENG/EDU phase mapping, paid pricing, real-teacher pilot, hold-scaling release.
 - B-P0-2 decision needed: obtain UbD etc. originals for verification OR accept authoritative secondary support with per-item disclosure; approve per-concept traceability repair to unlock 8 NO-GO items.
+
+## 2026-12-12 創作者裁決：維持公開
+
+創作者確認「都推送」為覆寫 DEC-03「研究暫留內部」之裁決，research/ 維持公開於 GitHub main。

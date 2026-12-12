@@ -103,3 +103,5 @@ All Phase gates: NEEDS REVIEW (not PASS). Author ≠ reviewer for acceptance.
 - DEC-01..07 recorded; pipeline already executed GOV-001/QA-001/QA-003/MAP-001-003/QA-002/PILOT-001/GOV-002; PILOT-002 in progress.
 - Corrections vs earlier working assumptions: 32 candidates NOT blanket-approved — only QA-002 eligible 24 GO-CONDITIONAL entered draft, 8 NO-GO excluded; D15 name, Open Educator OS branding, 7-vs-8 areas, phase mapping NOT decided by DEC file (remain open, reversible work only).
 - OVERRIDE: creator explicitly ordered "都推送" after directive; parent pushed research/ to public GitHub main. Recorded, not undone. This supersedes DEC-03 internal-only handling for that push; future public releases still need review per GOV-002.
+
+- 2026-12-12 創作者確認維持公開：research/ 公開推送為覆寫裁決。
